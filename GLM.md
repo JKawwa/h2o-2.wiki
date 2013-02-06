@@ -1,7 +1,49 @@
 Also see: [Using GLM REST-API](https://github.com/0xdata/h2o/blob/master/docs/using_glm_h2o_REST-API.pdf?raw=true)
-## Logistic Regression
-Logistic Regression can be invoked on h2o via simple REST API.
 
+GLM is generalized linear model implementation on h2o. Our implementation includes L1,L2 and elastic net (combination of L1 and L2) penalties and support for cross-validation.
+
+## Logistic Regression
+Logistic regression is invoked via GLM by supplying family=binomial. For family=binomial, response variable has to be within range <0,1> or user has to supply a predicate (currently comparison to a number) turning the column into boolean (0,1).  
+
+### Validation
+In addition to standard validation variables (residual deviance, AIC coefficient), binomial family validation contains evaluation of expected classification performance of the obtained model. For this purpose, we compute confusion matrices for different decision thresholds (typically 100 values from 0..1) and compute AUC (are under curve) coefficient. Each confusion matrix gives a point on ROC curve, which we use to compute AUC (area under curve) by summing areas of trapezoids defined by each neighboring pair of points.
+
+The confusion matrix for the "best" decision threshold is also displayed. Currently, the metric for picking the best threshold is set to the  "false positive rate" + "false negative rate".
+
+#### Cross Validation
+For cross validation, we report validation of each of nfold individual models and also aggregated information based on all the models. 
+
+Aggregated values are computed as follows. We add together confusion matrices from cross validation models for each threshold. Thus the resulting matrix includes all the rows from
+the training set, however, each row is classified only by the model
+which did not have it in its training set.
+
+For example, assume you do a 3 fold cross validation,then for each
+threshold t you get 3 confusion matrices.
+
+let's assume you have these 3 matrices for some t:
+
+cm1:
+[5,3]
+[2,4]
+
+cm2:
+[4,2]
+[2,6]
+cm3:
+[7,0]
+[1,6]
+
+Then you add them up together to get aggregated cm which gives you a
+point in the ROC for threshold=t:
+[16,5]
+[5,16]
+
+There are 42 rows in this hypothetical dataset and all are included in
+the aggregated matrix, however each row in the final CM is decided by
+the cross validation model which did not include this row in its
+training set.
+
+### Usage examples
 Here are a few simple examples:
 #### family=binomial, LASSO
          http://localhost:54321/GLM?Key=140k_train_anonymised.hex&Y=Converted&norm=L1&family=binomial
