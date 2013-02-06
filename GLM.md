@@ -5,9 +5,27 @@ P(&beta;) = 0.5*(1 - &alpha;)*||&beta;||<sub>2</sub><sup>2</sup> + &alpha;*||&be
 
 By setting &alpha; to 0, we get ridge regression, setting it to 1 gets us lasso. 
 
-###Details
-The penalized maximum likelihood problem is solved by re-weighted iterative least squares algorithm (IRLSM) (except gaussian family which is solved directly in the first iteration). 
-
+##Usage
+To run logistic/linear regression either go to http://CLOUD_IP:API_PORT/GLM or launch directly via REST API, and supply all the arguments.
+### Arguments
+* **Key** _(required)_ <br/> 
+Key of the .hex data to run regression on.
+* **Y** _(required)_ <br/> 
+Column id / name of the response variable, if you run logistic regression it's values either must be from <0,1> range or you have to supply case predicate (currently comparison to a number) turning the column into boolean (0,1).
+* **X** _(optional,**default:**all the non-constant columns except the one selected as response variable.)_ <br/>  Set of columns used as regressors. Regressor columns must not be constant. Constant columns will be ignored. Values from columns marked as enumeration are expanded into a boolean vector having a single 1 for the particular value and the rest 0s. (Assume column with values from {red,green,blue}: red will be encoded as 1,0,0 green will be 0,1,0 and blue will be 0,0,1.).
+* **family** _(optional, **default:**gaussian.)_<br/> GLM family. Currently one of "gaussian","binomial",poisson"
+* **link** _(optional, **default:**family default.)_ <br/>Link function to be used.
+* **lambda** _(optional, **default:** 1e-5)_ <br/> Penalty argument
+* **alpha** _(optional, **default:** 0.5)_ <br/> Distribution of the penalty between L1 and L2 penalty. 
+* **Beta epsilon** _(optional, **default:** 1e-4)_ <br/> Precision of the vector of coefficients. Computation stops when the maximal difference between two beta vectors is below than Beta epsilon.
+* **Max iter** _(optional, **default:**50)_<br/>Number of maximum iterations. 
+* **Weight** _(optional, only used with the case predicate, **default:** 1)_ <br/>All rows for which the predicate is true will be weighted by weight. Weight=1 is neutral. Weight = 0.5 treats negative examples as twice more important than positive ones. Weight = 2.0 does the opposite.
+* **Case mode** _(optional, only used with family=binomial, **default:**none for boolean columns, gt (>) for non-booleans)_ - Predicate selection, available is none (not used), lt (<) lte (<=), eq (=), gte (>=) and gt(>). <br/>
+* **Case** _(optional, only used with family=binomial, **default:** mean of the response variable column.)_ <br/>
+Value to be used with the predicate. Must be within range of response variable column. 
+* **Thresholds** _(optional, only used with family=binomial, **default:** 0.0,0.01,0.02,...,1.0)_ <br/>
+Only used with famly=binomial. Specifies a vector if decision thresholds for binomial validation (used for computation of confusion matrices and AUC coefficient). 
+* **Num cross validation folds** _(optional, **default:**10)_ <br/> Number of folds to be computed for cross-validation. 0 or 1 means no cross validation. 
 
 ## Logistic Regression
 Logistic regression is invoked via GLM by supplying family=binomial. For family=binomial, response variable has to be within range <0,1> or user has to supply a predicate (currently comparison to a number) turning the column into boolean (0,1).  
@@ -48,27 +66,6 @@ the aggregated matrix, however each row in the final CM is decided by
 the cross validation model which did not include this row in its
 training set.
 
-##Usage
-To run logistic/linear regression either go to http://CLOUD_IP:API_PORT/GLM or launch directly via REST API, and supply all the arguments.
-### Arguments
-* **Key** _(required)_ <br/> 
-Key of the .hex data to run regression on.
-* **Y** _(required)_ <br/> 
-Column id / name of the response variable, if you run logistic regression it's values either must be from <0,1> range or you have to supply case predicate (currently comparison to a number) turning the column into boolean (0,1).
-* **X** _(optional,**default:**all the non-constant columns except the one selected as response variable.)_ <br/>  Set of columns used as regressors. Regressor columns must not be constant. Constant columns will be ignored. Values from columns marked as enumeration are expanded into a boolean vector having a single 1 for the particular value and the rest 0s. (Assume column with values from {red,green,blue}: red will be encoded as 1,0,0 green will be 0,1,0 and blue will be 0,0,1.).
-* **family** _(optional, **default:**gaussian.)_<br/> GLM family. Currently one of "gaussian","binomial",poisson"
-* **link** _(optional, **default:**family default.)_ <br/>Link function to be used.
-* **lambda** _(optional, **default:** 1e-5)_ <br/> Penalty argument
-* **alpha** _(optional, **default:** 0.5)_ <br/> Distribution of the penalty between L1 and L2 penalty. 
-* **Beta epsilon** _(optional, **default:** 1e-4)_ <br/> Precision of the vector of coefficients. Computation stops when the maximal difference between two beta vectors is below than Beta epsilon.
-* **Max iter** _(optional, **default:**50)_<br/>Number of maximum iterations. 
-* **Weight** _(optional, only used with the case predicate, **default:** 1)_ <br/>All rows for which the predicate is true will be weighted by weight. Weight=1 is neutral. Weight = 0.5 treats negative examples as twice more important than positive ones. Weight = 2.0 does the opposite.
-* **Case mode** _(optional, only used with family=binomial, **default:**none for boolean columns, gt (>) for non-booleans)_ - Predicate selection, available is none (not used), lt (<) lte (<=), eq (=), gte (>=) and gt(>). <br/>
-* **Case** _(optional, only used with family=binomial, **default:** mean of the response variable column.)_ <br/>
-Value to be used with the predicate. Must be within range of response variable column. 
-* **Thresholds** _(optional, only used with family=binomial, **default:** 0.0,0.01,0.02,...,1.0)_ <br/>
-Only used with famly=binomial. Specifies a vector if decision thresholds for binomial validation (used for computation of confusion matrices and AUC coefficient). 
-* **Num cross validation folds** _(optional, **default:**10)_ <br/> Number of folds to be computed for cross-validation. 0 or 1 means no cross validation. 
 
 ### Examples
 Here are a few simple examples:
