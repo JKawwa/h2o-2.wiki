@@ -27,6 +27,38 @@ Value to be used with the predicate. Must be within range of response variable c
 Only used with famly=binomial. Specifies a vector if decision thresholds for binomial validation (used for computation of confusion matrices and AUC coefficient). 
 * **Num cross validation folds** _(optional, **default:**10)_ <br/> Number of folds to be computed for cross-validation. 0 or 1 means no cross validation. 
 
+### Return value
+Following variables are returned:
+* **&beta;** - vector of model coefficients
+* **Null Deviance** - deviance of the null model
+* **Residual Deviance** - remaining deviance when using the model
+* **AIC** - AIC coefficient
+
+Each model can be validated on several datasets (and/or crossvalidated). All validations are attached to the model and returned as a result.
+
+#### Example json output
+
+`{"key":"prostate.hex","h2o":"/192.168.1.11:54321","GLMModel":{"time":2,"isDone":true,"dataset":"prostate.hex","column_names":["AGE","RACE","DPROS","DCAPS","PSA","VOL","GLEASON","CAPSULE"],"model_key":"__GLMModel_653a0df4-65f7-47f4-a82e-2aaaa2941d7e","coefficients":{"AGE":-0.001868637366809671,"RACE":-0.0827355953084243,"DPROS":0.09249568475744215,"DCAPS":0.0975537236187248,"PSA":0.0037003790618739007,"VOL":-0.002006248653544448,"GLEASON":0.14639170477169133,"Intercept":-0.6620744781564479},"LSMParams":{"lambda":1.0E-5,"alpha":1.0},"GLMParams":{"family":"gaussian","link":"identity","betaEps":1.0E-4,"maxIter":50},"iterations":1,"validations":[{"dataset":"prostate.hex","nrows":380,"dof":371.0,"resDev":65.36472280349977,"nullDev":91.39736842105282,"auc":0.0,"err":65.36472280349977}]},"response":{"status":"done","h2o":"tomasnykodym","node":"/192.168.1.11:54321","time":8}`
+
+### JSON Result format
+Return JSON object with following attributes:
+* **column names** - column names in the result coefficient vector
+* **coefficients** - dictionary containing model coefficients (&beta;) for regressors and intercept, indexed by column names
+
+### Examples
+Here are a few simple examples:
+#### family=gaussian, LASSO       
+`http://localhost:54323/GLM.html?key=prostate.hex&y=CAPSULE&family=gaussian&lambda=1.0E-5&alpha=1.0&beta_epsilon=1.0E-4&max_iter=50&num_cross_validation_folds=1`
+
+#### family=binomial, ridge regression
+`http://localhost:54323/GLM.html?key=prostate.hex&y=CAPSULE&family=binomial&lambda=1.0E-5&alpha=0&beta_epsilon=1.0E-4&max_iter=50&num_cross_validation_folds=1`
+
+#### JSON
+The same commands can be used with GLM.json?Key=data.key&Y=Converted to get the JSON output of the model.
+`http://localhost:54323/GLM.json?key=prostate.hex&y=CAPSULE&family=binomial&lambda=1.0E-5&alpha=0&beta_epsilon=1.0E-4&max_iter=50&num_cross_validation_folds=1`
+
+
+
 ## Logistic Regression
 Logistic regression is invoked via GLM by supplying family=binomial. For family=binomial, response variable has to be within range <0,1> or user has to supply a predicate (currently comparison to a number) turning the column into boolean (0,1).  
 
@@ -65,17 +97,3 @@ There are 42 rows in this hypothetical dataset and all are included in
 the aggregated matrix, however each row in the final CM is decided by
 the cross validation model which did not include this row in its
 training set.
-
-
-### Examples
-Here are a few simple examples:
-#### family=gaussian, LASSO       
-`http://localhost:54323/GLM.html?key=prostate.hex&y=CAPSULE&family=gaussian&lambda=1.0E-5&alpha=1.0&beta_epsilon=1.0E-4&max_iter=50&num_cross_validation_folds=1`
-
-#### family=binomial, ridge regression
-`http://localhost:54323/GLM.html?key=prostate.hex&y=CAPSULE&family=binomial&lambda=1.0E-5&alpha=0&beta_epsilon=1.0E-4&max_iter=50&num_cross_validation_folds=1`
-
-#### JSON
-The same commands can be used with GLM.json?Key=data.key&Y=Converted to get the JSON output of the model.
-`http://localhost:54323/GLM.json?key=prostate.hex&y=CAPSULE&family=binomial&lambda=1.0E-5&alpha=0&beta_epsilon=1.0E-4&max_iter=50&num_cross_validation_folds=1`
-
