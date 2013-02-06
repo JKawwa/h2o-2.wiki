@@ -13,7 +13,7 @@ The confusion matrix for the "best" decision threshold is also displayed. Curren
 #### Cross Validation
 For cross validation, we report validation of each of nfold individual models and also aggregated information based on all the models. 
 
-Aggregated values are computed as follows. We add together confusion matrices from cross validation models for each threshold. Thus the resulting matrix includes all the rows from
+In order to compute aggregated values, we add together confusion matrices from cross validation models for each threshold. Thus the resulting matrix includes all the rows from
 the training set, however, each row is classified only by the model
 which did not have it in its training set.
 
