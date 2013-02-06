@@ -1,5 +1,3 @@
-Also see: [Using GLM REST-API](https://github.com/0xdata/h2o/blob/master/docs/using_glm_h2o_REST-API.pdf?raw=true)
-
 GLM is generalized linear model implementation on h2o. Our implementation includes L1,L2 and elastic net (combination of L1 and L2) penalties and support for cross-validation.
 
 ## Logistic Regression
