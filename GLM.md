@@ -45,24 +45,23 @@ training set.
 
 To run logistic/linear regression via REST API, and supply following arguments:
          http://localhost:54321/GLM? 
+*        Key - (required) - key of the .hex data to run regression on
+*         Y - (required) - column id / name of the response variable, if you run logistic regression it's values either must be from <0,1> range or you have to supply case predicate (currently comparison to a number) turning the column into boolean (0,1).
 
-         Key - (required) - key of the .hex data to run regression on
-         Y - (required) - column id / name of the response variable, if you run logistic regression it's values either must be from <0,1> range or you have to supply case predicate (currently comparison to a number) turning the column into boolean (0,1).
-
-         X - (optional) - columns used as regressors. Regressor columns must not be constant. Constant columns will be ignored. Values from columns marked as enumeration are expanded into a boolean vector having a single 1 for the particular value and the rest 0s. (Assume column with values from {red,green,blue}: red will be encoded as 1,0,0 green will be 0,1,0 and blue will be 0,0,1.
+*         X - (optional) - columns used as regressors. Regressor columns must not be constant. Constant columns will be ignored. Values from columns marked as enumeration are expanded into a boolean vector having a single 1 for the particular value and the rest 0s. (Assume column with values from {red,green,blue}: red will be encoded as 1,0,0 green will be 0,1,0 and blue will be 0,0,1.
        family - (optional) - either "binomial" for logistic regression or "gaussian" for linear regression or "poisson". 
          Default is gaussian.
 
-       link - link function to be used.
-       lambda - penalty argument
-       alpha  - distribution of the penalty between L1 and L2 penalty
-       Beta epsilon - (optional) - precision of the vector of coefficients. Computation stops when the maximal difference between two beta vectors is below than Beta epsilon. 
-      Max iter - Number of maximum iterations.
-      Weight  - Only used with the case predicate. All rows for which the predicate is true will be weighted by weight. 
-      Case mode - Only used with family=binomial. Predicate selection, available is lt (<) lte (<=), eq (=), gte (>=) and gt(>).
-      Case - value to be used with the predicate. Must be within range of response variable column.
-      Thresholds - (optional) - Only used with famly=binomial. Specifies a vector if decision thresholds for binomial validation (used for computation of confusion matrices and AUC coefficient).
-       Num cross validation folds - Number of folds to be computed for cross-validation. 0 or 1 means no cross validation. 
+*       link - link function to be used.
+*       lambda - penalty argument
+*       alpha  - distribution of the penalty between L1 and L2 penalty
+*       Beta epsilon - (optional) - precision of the vector of coefficients. Computation stops when the maximal difference between two beta vectors is below than Beta epsilon. 
+*      Max iter - Number of maximum iterations.
+*      Weight  - Only used with the case predicate. All rows for which the predicate is true will be weighted by weight. 
+*      Case mode - Only used with family=binomial. Predicate selection, available is lt (<) lte (<=), eq (=), gte (>=) and gt(>).
+*      Case - value to be used with the predicate. Must be within range of response variable column.
+*      Thresholds - (optional) - Only used with famly=binomial. Specifies a vector if decision thresholds for binomial validation (used for computation of confusion matrices and AUC coefficient).
+*       Num cross validation folds - Number of folds to be computed for cross-validation. 0 or 1 means no cross validation. 
 
 ### Examples
 Here are a few simple examples:
