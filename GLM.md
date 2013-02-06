@@ -3,8 +3,12 @@ Compute generalized linear model with penalized maximum likelihood. Penalties in
 
 P(&beta;) = 0.5*(1 - &alpha;)*||&beta;||<sub>2</sub><sup>2</sup> + &alpha;*||&beta;||<sub>1</sub>
 
+By setting &alpha; to 0, we get ridge regression, setting it to 1 gets us lasso. 
+
 ###Details
-The penalized maximum likelihood problem is solved by re-weighted iterative least squares algorithm (IRLSM). 
+The penalized maximum likelihood problem is solved by re-weighted iterative least squares algorithm (IRLSM) (except gaussian family which is solved directly in the first iteration). 
+
+
 ## Logistic Regression
 Logistic regression is invoked via GLM by supplying family=binomial. For family=binomial, response variable has to be within range <0,1> or user has to supply a predicate (currently comparison to a number) turning the column into boolean (0,1).  
 
