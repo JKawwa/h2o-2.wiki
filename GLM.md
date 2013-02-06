@@ -48,11 +48,11 @@ To run logistic/linear regression either go to http://CLOUD_IP:API_PORT/GLM or l
 * **Y** _(required)_ <br/> - column id / name of the response variable, if you run logistic regression it's values either must be from <0,1> range or you have to supply case predicate (currently comparison to a number) turning the column into boolean (0,1).
 * **X** _(optional)_ <br/>  Set of columns used as regressors. Regressor columns must not be constant. Constant columns will be ignored. Values from columns marked as enumeration are expanded into a boolean vector having a single 1 for the particular value and the rest 0s. (Assume column with values from {red,green,blue}: red will be encoded as 1,0,0 green will be 0,1,0 and blue will be 0,0,1.). **Default value:** all the non-constant columns except the one selected as response variable.
 * **family** _(optional, **default:**gaussian.)_<br/> either "binomial" for logistic regression or "gaussian" for linear regression or "poisson". 
-* **link**         - _(optional)_ <br/>link function to be used. **Default value**: family family default.
-* **lambda**       - _(optional)_ <br/> penalty argument
-* **alpha**        - _(optional, **default value:** 0.5)_ <br/> distribution of the penalty between L1 and L2 penalty. 
-* **Beta epsilon** - _(optional)_ <br/> precision of the vector of coefficients. Computation stops when the maximal difference between two beta vectors is below than Beta epsilon. **Default value:** 1e-4
-* **Max iter**     - _(optional)_ - Number of maximum iterations. <br/>**Default value:** 50
+* **link** _(optional, **default:**family default.)_ <br/>link function to be used.
+* **lambda** _(optional, **default:** 1e-5)_ <br/> penalty argument
+* **alpha** _(optional, **default:** 0.5)_ <br/> distribution of the penalty between L1 and L2 penalty. 
+* **Beta epsilon** _(optional, **default:** 1e-4)_ <br/> precision of the vector of coefficients. Computation stops when the maximal difference between two beta vectors is below than Beta epsilon.
+* **Max iter** _(optional, **default:**50)_<br/>Number of maximum iterations. 
 * **Weight**       - _(optional, only used with the case predicate.)_ - All rows for which the predicate is true will be weighted by weight. Weight=1 is neutral. Weight = 0.5 treats negative examples as twice more important than positive ones. Weight = 2.0 does the opposite. <br/>**Default value:** 1
 * **Case mode**    - _(optional, only used with family=binomial.)_ - Predicate selection, available is none (not used), lt (<) lte (<=), eq (=), gte (>=) and gt(>). <br/>**Default value:** noen for boolean columns, gt (>) for non-booleans 
 * **Case**        _(optional, only used with family=binomial.)_ - value to be used with the predicate. Must be within range of response variable column. **Default value:** mean of the response variable column.
