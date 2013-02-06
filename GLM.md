@@ -21,22 +21,20 @@ For example, assume you do a 3 fold cross validation,then for each
 threshold t you get 3 confusion matrices.
 
 let's assume you have these 3 matrices for some t:
-`cm1:
-[5,3]
-[2,4]
-
-cm2:
-[4,2]
-[2,6]
-cm3:
-[7,0]
-[1,6]
+<BR/>cm1:<BR/>
+`[5,3]`<BR/>
+`[2,4]`<BR/>
+cm2: <BR/>
+`[4,2]`<BR/>
+`[2,6]`<BR/>
+cm3:<BR/>
+`[7,0]`<BR/>
+`[1,6]`<BR/>
 
 Then you add them up together to get aggregated cm which gives you a
-point in the ROC for threshold=t:
-[16,5]
-[5,16]
-`
+point in the ROC for threshold=t:<BR/>
+`[16,5]`<BR/>
+`[5,16]`<BR/>
 
 There are 42 rows in this hypothetical dataset and all are included in
 the aggregated matrix, however each row in the final CM is decided by
