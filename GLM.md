@@ -1,5 +1,10 @@
-GLM is generalized linear model implementation on h2o. Our implementation includes L1,L2 and elastic net (combination of L1 and L2) penalties and support for cross-validation.
+##Description
+Compute generalized linear model with penalized maximum likelihood. Penalties include the lasso (L! penalty), ridge regression (L2 penalty) or elastic net penalty (combination of L1 and L2) penalties.
 
+The penalty function is defined as follows: 0.5*(1 - &alpha;)*||&beta;||<sub>2</sub> + &alpha;*||&beta;||<sub>1</sub>
+
+###Details
+The penalized maximum likelihood problem is solved by re-weighted iterative least squares algorithm (IRLSM). 
 ## Logistic Regression
 Logistic regression is invoked via GLM by supplying family=binomial. For family=binomial, response variable has to be within range <0,1> or user has to supply a predicate (currently comparison to a number) turning the column into boolean (0,1).  
 
