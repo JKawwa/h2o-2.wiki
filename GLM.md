@@ -73,12 +73,12 @@ Only used with famly=binomial. Specifies a vector if decision thresholds for bin
 ### Examples
 Here are a few simple examples:
 #### family=gaussian, LASSO       
-`http://localhost:54323/GLM.html?key=prostate.hex&y=CAPSULE&family=gaussian&link=identity&lambda=1.0E-5&alpha=1.0&beta_epsilon=1.0E-4&max_iter=50&num_cross_validation_folds=1`
+`http://localhost:54323/GLM.html?key=prostate.hex&y=CAPSULE&family=gaussian&lambda=1.0E-5&alpha=1.0&beta_epsilon=1.0E-4&max_iter=50&num_cross_validation_folds=1`
 
 #### family=binomial, ridge regression
-`http://localhost:54323/GLM.html?key=prostate.hex&y=CAPSULE&family=binomial&link=identity&lambda=1.0E-5&alpha=0&beta_epsilon=1.0E-4&max_iter=50&num_cross_validation_folds=1`
+`http://localhost:54323/GLM.html?key=prostate.hex&y=CAPSULE&family=binomial&lambda=1.0E-5&alpha=0&beta_epsilon=1.0E-4&max_iter=50&num_cross_validation_folds=1`
 
 #### JSON
-    The same commands can be used with GLM.json?Key=data.key&Y=Converted to get the JSON output of the model.
-`http://localhost:54323/GLM.json?key=prostate.hex&y=CAPSULE&x=AGE%2CRACE%2CDPROS%2CDCAPS%2CPSA%2CVOL%2CGLEASON&family=binomial&link=identity&lambda=1.0E-5&alpha=0&beta_epsilon=1.0E-4&max_iter=50&num_cross_validation_folds=1`
+The same commands can be used with GLM.json?Key=data.key&Y=Converted to get the JSON output of the model.
+`http://localhost:54323/GLM.json?key=prostate.hex&y=CAPSULE&family=binomial&lambda=1.0E-5&alpha=0&beta_epsilon=1.0E-4&max_iter=50&num_cross_validation_folds=1`
 
