@@ -33,7 +33,10 @@ Following variables are returned:
 * **Null Deviance** - deviance of the null model
 * **Residual Deviance** - remaining deviance when using the model
 * **AIC** - AIC coefficient
-
+For binomial family, additional variables are returned:
+* **AUC** _(Only for family=binomial)_- Area under ROC curve
+* **Best threshold** - The threshold from the given range which gave the best results
+* **Confusion Matrix** - Confusion matrix calculated for the best threshold. 
 Each model can be validated on several datasets (and/or crossvalidated). All validations are attached to the model and returned as a result.
 
 #### Example json output
