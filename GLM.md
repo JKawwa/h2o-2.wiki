@@ -17,10 +17,10 @@ Aggregated values are computed as follows. We add together confusion matrices fr
 the training set, however, each row is classified only by the model
 which did not have it in its training set.
 
-For example, assume you do a 3 fold cross validation,then for each
-threshold t you get 3 confusion matrices.
+For example, assume we do a 3 fold cross validation,then for each
+threshold _t_ we get 3 confusion matrices.
 
-let's assume you have these 3 matrices for some t:
+Let's assume you have these 3 matrices for some _t_:
 <BR/>cm1:<BR/>
 `[5,3]`<BR/>
 `[2,4]`<BR/>
@@ -32,7 +32,7 @@ cm3:<BR/>
 `[1,6]`<BR/>
 
 Then you add them up together to get aggregated cm which gives you a
-point in the ROC for threshold=t:<BR/>
+point in the ROC for threshold=_t_:<BR/>
 `[16,5]`<BR/>
 `[5,16]`<BR/>
 
@@ -41,7 +41,7 @@ the aggregated matrix, however each row in the final CM is decided by
 the cross validation model which did not include this row in its
 training set.
 
-### Usage examples
+## Usage examples
 Here are a few simple examples:
 #### family=binomial, LASSO
          http://localhost:54321/GLM?Key=140k_train_anonymised.hex&Y=Converted&norm=L1&family=binomial
