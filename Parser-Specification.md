@@ -1,0 +1,116 @@
+# Parser Specification
+A raw data file is interpreted (parsed) to create a data .hex file. Raw data that can be parsed, doesn't necessarily meet the requirements of all algorithms. This specification only covers the H2O parsing step.
+
+Logistic regression may limit the values in output classes. Random Forest may limit the number of unique output class values, or exclude fractional values.
+
+Parsing decides how many columns a dataset has, whether the columns are numbers or strings, handles missing values, handles incorrect values for a column, and extracts column labels from an optional header row.
+
+After a parse, columns with entries that got default values or NA will be identified in red in the browser output, and counts of rows if there is a large number.
+
+Some algorithms will ignore parsed rows that have missing values. (RF). (NEED TO CLARIFY THIS)
+
+# Row format
+A row is a sequence of tokens separated by {SEP} characters, terminated with a CR, CR LF, or LF line ending.
+ 
+UPDATE: Since NUL (0x00) characters may be used for padding, NULs are allowed, and ignored after any line end, until the first non-NUL character. NUL is not a end of line character, though. verify: NUL (0x00) can be used as a character in tokens, and not be ignored.
+
+{SEP} must be space or comma. Update: Tab and | (vertical bar) are now valid for use as {SEP}, similar to comma.
+
+In this text, \<sp> will be used to identify a space character.
+
+Two adjacent {SEP} characters (,,) cause a NaN value for number column, and empty strings for string columns.   Note this is different than the default filling for missing columns at the end)
+
+If space is used as {SEP}, multiple adjacent spaces are treated as one {SEP}.
+
+Any adjacent space outside of a quoted token is illegal. Although one could argue it's whitespace, the definition of {SEP} is then complicated. And {SEP} is always a single character.
+
+If a row has a smaller number of columns than expected, the remaining columns are filled with default values. The default is 0 for number columns. For string columns, it's the first defined string (enum) for the column .
+
+Blank lines are ignored. (IS THIS TRUE? or do blank lines load NA sometimes? Are blank lines allowed before the first two non-comment lines in a file?)
+
+Update: Comments are allowed at the beginning of the file. They should start with "#" at the beginning of a line. No comments allowed after the first non-comment line.
+
+Every dataset must have a minimum of two non-comment lines.
+
+
+The last record in a file may or may not be ended with an end of line character. (Verify?)
+
+# Column detection
+Column headers, numbers of columns, and separators are detected from the first two lines. 
+This places additional constraints on the first two rows.
+
+If the first row is only string tokens and second row has at least one number token, then the first row is considered to be a header. Otherwise the first row is considered to be data.
+
+A header with  any tokens that match the number E-BNF will cause it to be treated as a data row.
+
+The first two rows should have the same number of columns and this is required to be the max numbers of columns across all lines in the data
+
+# Token parsing
+Each token can be quoted (single or double quoted). If the token is quoted then whatever lies inside the quotes (single or double) is part of the token. For instance "\<sp>1" is not the number 1, but a two character string: space followed by character 1.  
+
+"1" will be parsed as number, since there is nothing other than the 1.
+
+There are two whitespace characters: \<sp> and Tab.
+
+Leading whitespace for tokens is always ignored, trailing whitespace for numbers is ignored too. Therefore \<sp>\<sp>\<sp>123\<sp>\<sp>\<sp> is the number 123, and \<sp>\<sp>\<sp>Hello_World\<sp>\<sp>\<sp> is the string Hello_World\<sp>\<sp>\<sp>. Assuming space itself is not {SEP}. 
+
+While there is whitespace for tokens, there is no additional whitespace allowed around separators. This comes up when quoted tokens are used e.g. "string1",\<sp>"string2" is illegal. If the tokens are not quoted, the rules for whitespace around tokens covers the cases. Note extra whitespace at the beginning and end of lines with quoted tokens is illegal.
+
+The whitespace and quote stripping rules, imply that a pure number can never be used or interpreted as a string. (Question: does that mean raw numbers are illegal in string columns?)
+
+Strings can contain any character - we do not do any unicode goodness on them, so they will appear as they do in the CSV file itself.
+
+If the token needs to contain the same quote (single or double) that was used to delineate the token, you can escape it with another. For instance: "John said ""Hello there""" or 'This ain''t wrong'. Tokens with embedded commas or lineends need no special handling other than quote (single or double) around the entire token.
+
+Whatever does not parse as number is parsed as string.
+
+This is the E-BNF grammar for numbers:  
+
+
+    DIGIT = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 
+
+    NUMBER = [ '-' | '+' ] {DIGIT} FRACTION EXPONENT | 'NA' | 'NAN' | 'NaN'
+
+    FRACTION = empty | '.' DIGIT { DIGIT }
+
+    EXPONENT = empty | 'e' | 'E') [ '-' | '+' ] | DIGIT { DIGIT }
+
+Where | = choice, [ ] option and { } is repetition 0 or more. 
+
+We do not expect to see more digits than there are in the double precisions. 
+If more numbers than the double precision limit is found, they are truncated.
+
+There is no support for thousands separators in numbers, e.g. 1,000,000.
+
+# Beyond numbers and strings
+
+Added feature: spotting % as "percentage" - and auto-dividing by 100. So "100%" is parsed as 1.00.
+
+Added feature: ignore $ in numeric columns.
+
+# Comments
+
+If the document follows the above mentioned rules, we should always parse it correctly. Violations should be reported, please assign the bugs immediately to me (Peta). We will however parse a lot more than specified here, but in general when you diverge from these rules, the behavior is unspecified.
+
+# Subtle issues in other definitions 
+## For comparison and debug of compatibility issues, only
+
+There are a number of subtle variant definitions that we are currently not compatible with. I will list them here, since people may assume we are, or we may want to adopt these details in the future. (Actually, in reading them closely and our text above, I think we do support the escaping with quotes as described here?) You can read these closely and then find the text above that is not exactly the same behavior.
+
+* Unix style programs escape commas by inserting a single backslash character before each comma, i.e. a single cell with the text apples, carrots, and oranges becomes apples\, carrots\, and oranges. If a field contains a backslash character, then an additional backslash character is inserted before it.
+
+* Unix style programs have two distinct ways of escaping end of line characters within a field. Some Unix style programs use the same escape method as with commas, and just insert a single backslash before the end of line character. Other Unix style programs replace the end of line character using c style character escaping where CR becomes \r and LF becomes \n.
+
+* In an Excel escaped CSV file, in fields containing a double quote, the double quote is escaped by replacing the single double quote with two double quotes.
+   
+* Some files use an escaping format that is a mixture of the Excel escaping and Unix escaping where fields with commas are embedded in a set of double quotes like the Excel escaping, but fields containing double quotes are escaped by inserting a single backslash character before each double quote like the Unix style comma escaping.
+
+* Some trim all leading and trailing whitespace characters, commas and tab characters, adjacent to commas or record delimiters.
+
+* Excel in Northern Europe may use ; as a separator.
+
+* The end of line characters used for record delimiters are sometimes changed to other characters like a semicolon.
+
+* Non-printable characters in a field are sometimes escaped using one of several c style character escape sequences, \### and \o### Octal, \x## Hex, \d### Decimal, and \u#### Unicode.
+
+ 
