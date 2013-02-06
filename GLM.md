@@ -59,7 +59,7 @@ Column id / name of the response variable, if you run logistic regression it's v
 Value to be used with the predicate. Must be within range of response variable column. 
 * **Thresholds** _(optional, only used with family=binomial, **default:** 0.0,0.01,0.02,...,1.0)_ <br/>
 Only used with famly=binomial. Specifies a vector if decision thresholds for binomial validation (used for computation of confusion matrices and AUC coefficient). 
-* **Num cross validation folds** _(optional, **default:**10)_</br> Number of folds to be computed for cross-validation. 0 or 1 means no cross validation. 
+* **Num cross validation folds** _(optional, **default:**10)_ <br/> Number of folds to be computed for cross-validation. 0 or 1 means no cross validation. 
 
 ### Examples
 Here are a few simple examples:
