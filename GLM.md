@@ -55,9 +55,11 @@ Column id / name of the response variable, if you run logistic regression it's v
 * **Max iter** _(optional, **default:**50)_<br/>Number of maximum iterations. 
 * **Weight** _(optional, only used with the case predicate, **default:** 1)_ <br/>All rows for which the predicate is true will be weighted by weight. Weight=1 is neutral. Weight = 0.5 treats negative examples as twice more important than positive ones. Weight = 2.0 does the opposite.
 * **Case mode** _(optional, only used with family=binomial, **default:**none for boolean columns, gt (>) for non-booleans)_ - Predicate selection, available is none (not used), lt (<) lte (<=), eq (=), gte (>=) and gt(>). <br/>
-* **Case** _(optional, only used with family=binomial.)_ - value to be used with the predicate. Must be within range of response variable column. **Default value:** mean of the response variable column.
-* **Thresholds** - _(optional, only used with family=binomial)_ - Only used with famly=binomial. Specifies a vector if decision thresholds for binomial validation (used for computation of confusion matrices and AUC coefficient). **Default value:** 0.0,0.01,0.02,...,1.0
-* **Num cross validation folds**                   _(optional)_ - Number of folds to be computed for cross-validation. 0 or 1 means no cross validation. <br/>**Default value:** 10
+* **Case** _(optional, only used with family=binomial, **default:** mean of the response variable column.)_ <br/>
+Value to be used with the predicate. Must be within range of response variable column. 
+* **Thresholds** _(optional, only used with family=binomial, **default:** 0.0,0.01,0.02,...,1.0)_ <br/>
+Only used with famly=binomial. Specifies a vector if decision thresholds for binomial validation (used for computation of confusion matrices and AUC coefficient). 
+* **Num cross validation folds** _(optional, **default:**10)_</br> Number of folds to be computed for cross-validation. 0 or 1 means no cross validation. 
 
 ### Examples
 Here are a few simple examples:
