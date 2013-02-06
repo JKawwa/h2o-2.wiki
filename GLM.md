@@ -50,14 +50,14 @@ To run logistic/linear regression either go to http://CLOUD_IP:API_PORT/GLM or l
 * **family** - _(optional)_ - either "binomial" for logistic regression or "gaussian" for linear regression or "poisson". **Default value:**gaussian.
 * **link** - _(optional)_ - link function to be used. **Default value**: family family default.
 * **lambda** - _(optional)_ - penalty argument
-* **alpha** - distribution of the penalty between L1 and L2 penalty
-* **Beta epsilon** - (optional) - precision of the vector of coefficients. Computation stops when the maximal difference between two beta vectors is below than Beta epsilon. 
-* **Max iter** - Number of maximum iterations.
-* **Weight** - Only used with the case predicate. All rows for which the predicate is true will be weighted by weight. 
-* **Case mode** - Only used with family=binomial. Predicate selection, available is lt (<) lte (<=), eq (=), gte (>=) and gt(>).
-* **Case** - value to be used with the predicate. Must be within range of response variable column.
-* **Thresholds** - (optional) - Only used with famly=binomial. Specifies a vector if decision thresholds for binomial validation (used for computation of confusion matrices and AUC coefficient).
-* **Num cross validation folds** - Number of folds to be computed for cross-validation. 0 or 1 means no cross validation. 
+* **alpha** - _(optional)_ - distribution of the penalty between L1 and L2 penalty. **Default value:** 0.5
+* **Beta epsilon** - _(optional)_ - precision of the vector of coefficients. Computation stops when the maximal difference between two beta vectors is below than Beta epsilon. **Default value:** 1e-4
+* **Max iter** - _(optional)_ - Number of maximum iterations. **Default value:** 50
+* **Weight** - - _(optional, only used with the case predicate.)_ - All rows for which the predicate is true will be weighted by weight. Weight=1 is neutral. Weight = 0.5 treats negative examples as twice more important than positive ones. Weight = 2.0 does the opposite. **Default value:** 1
+* **Case mode** - _(optional, only used with family=binomial.)_ - Predicate selection, available is none (not used), lt (<) lte (<=), eq (=), gte (>=) and gt(>). **Default value:** noen for boolean columns, gt (>) for non-booleans 
+* **Case** _(optional, only used with family=binomial.)_ - value to be used with the predicate. Must be within range of response variable column. **Default value:** mean of the response variable column.
+* **Thresholds** - _(optional, only used with family=binomial)_ - Only used with famly=binomial. Specifies a vector if decision thresholds for binomial validation (used for computation of confusion matrices and AUC coefficient). **Default value:** 0.0,0.01,0.02,...,1.0
+* **Num cross validation folds**  _(optional)_ - Number of folds to be computed for cross-validation. 0 or 1 means no cross validation. **Default value:** 10
 
 ### Examples
 Here are a few simple examples:
