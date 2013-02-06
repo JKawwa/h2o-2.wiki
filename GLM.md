@@ -44,10 +44,10 @@ training set.
 ##Usage
 To run logistic/linear regression either go to http://CLOUD_IP:API_PORT/GLM or launch directly via REST API, and supply all the arguments.
 ### Arguments
-* **Key** _(required)_ - key of the .hex data to run regression on.
-* **Y** _(required)_ - column id / name of the response variable, if you run logistic regression it's values either must be from <0,1> range or you have to supply case predicate (currently comparison to a number) turning the column into boolean (0,1).
-* **X** - _(optional)_ - Set of columns used as regressors. Regressor columns must not be constant. Constant columns will be ignored. Values from columns marked as enumeration are expanded into a boolean vector having a single 1 for the particular value and the rest 0s. (Assume column with values from {red,green,blue}: red will be encoded as 1,0,0 green will be 0,1,0 and blue will be 0,0,1.). **Default value:** all the non-constant columns except the one selected as response variable.
-* **family**       - _(optional)_ - either "binomial" for logistic regression or "gaussian" for linear regression or "poisson". **Default value:**gaussian.
+* **Key** _(required)_ <br/> key of the .hex data to run regression on.
+* **Y** _(required)_ <br/> - column id / name of the response variable, if you run logistic regression it's values either must be from <0,1> range or you have to supply case predicate (currently comparison to a number) turning the column into boolean (0,1).
+* **X** _(optional)_ <br/>  Set of columns used as regressors. Regressor columns must not be constant. Constant columns will be ignored. Values from columns marked as enumeration are expanded into a boolean vector having a single 1 for the particular value and the rest 0s. (Assume column with values from {red,green,blue}: red will be encoded as 1,0,0 green will be 0,1,0 and blue will be 0,0,1.). **Default value:** all the non-constant columns except the one selected as response variable.
+* **family** _(optional)_<br/> either "binomial" for logistic regression or "gaussian" for linear regression or "poisson". **Default value:**gaussian.
 * **link**         - _(optional)_ - link function to be used. **Default value**: family family default.
 * **lambda**       - _(optional)_ - penalty argument
 * **alpha**        - _(optional)_ - distribution of the penalty between L1 and L2 penalty. **Default value:** 0.5
