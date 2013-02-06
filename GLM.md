@@ -1,7 +1,7 @@
 ##Description
-Compute generalized linear model with penalized maximum likelihood. Penalties include the lasso (L! penalty), ridge regression (L2 penalty) or elastic net penalty (combination of L1 and L2) penalties.
+Compute generalized linear model with penalized maximum likelihood. Penalties include the lasso (L! penalty), ridge regression (L2 penalty) or elastic net penalty (combination of L1 and L2) penalties. The penalty function is defined as follows: 
 
-The penalty function is defined as follows:The penalty function is defined as follows: 0.5*(1 - &alpha;)*||&beta;||<sub>2</sub><sup>2</sup> + &alpha;*||&beta;||<sub>1</sub>
+0.5*(1 - &alpha;)*||&beta;||<sub>2</sub><sup>2</sup> + &alpha;*||&beta;||<sub>1</sub>
 
 ###Details
 The penalized maximum likelihood problem is solved by re-weighted iterative least squares algorithm (IRLSM). 
