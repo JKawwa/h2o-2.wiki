@@ -41,7 +41,41 @@ the aggregated matrix, however each row in the final CM is decided by
 the cross validation model which did not include this row in its
 training set.
 
-## Usage examples
+##Usage
+
+To run logistic/linear regression via REST API, and supply following arguments:
+         http://localhost:54321/GLM? 
+
+         Key - (required) - key of the .hex data to run regression on
+         Y - (required) - column id / name of the response variable, if you run logistic regression it's values currently MUST be from {0,1}
+
+         X - (optional) - list of columns used as an input vector, either names or column indexes (or mixture of both), separated by ','. 
+           Ranges can be provided by supplying two values separated by ':', 
+           e.g. X=1:3,5:10 is equivalent to X=1,2,3,5,6,7,8,9,10. Default is all columns except for Y.
+
+        -X - (optional) - negative X, these columns will be subtracted from the set of selected columns.
+              Thus, selected columns = X \ -X. Default is empty set.
+
+       family - (optional) - either "binomial" for logistic regression or "gaussian" for linear regression. 
+                 Default is gaussian.
+
+       xval - (optional) - cross validation factor. suply 10 for 10fold cross validation. 
+                Default is 0 (no crossvalidation). Currently supported only for logistic regression.
+
+      threshold - (optional) - decision threshold used for prediction error rate computation. 
+                Only used by logistic regression. Default is 0.5.
+
+      norm - (optional) - norm for regularized regression. Possible values "L1", "L2", "NONE". 
+               Default is "NONE". If regularization is used, data will be REGULARIZED 
+               (so that it has zero mean and unit variance.)
+
+      lambda - (optional) - argument affecting the regularization, Default is 0.1.
+
+      rho - (optional) - used only with L1. Enhanced Lagrangian parameter. Default is 1.0.
+
+      alpha - (optional) - used only with L1. Over-relaxation parameter 
+             (typical values for alpha are between 1.0 and 1.8). Default is 1.0.
+### Examples
 Here are a few simple examples:
 #### family=binomial, LASSO
          http://localhost:54321/GLM?Key=140k_train_anonymised.hex&Y=Converted&norm=L1&family=binomial
