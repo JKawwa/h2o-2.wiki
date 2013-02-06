@@ -72,26 +72,12 @@ Only used with famly=binomial. Specifies a vector if decision thresholds for bin
 
 ### Examples
 Here are a few simple examples:
-#### family=binomial, LASSO
-         http://localhost:54321/GLM?Key=140k_train_anonymised.hex&Y=Converted&norm=L1&family=binomial
+#### family=gaussian, LASSO       `http://localhost:54323/GLM.html?key=prostate.hex&y=CAPSULE&x=AGE%2CRACE%2CDPROS%2CDCAPS%2CPSA%2CVOL%2CGLEASON&family=gaussian&link=identity&lambda=1.0E-5&alpha=1.0&beta_epsilon=1.0E-4&max_iter=50&num_cross_validation_folds=1`
 
-#### family=gaussian, linear regression
-         http://localhost:54321/GLM?Key=140k_train_anonymised.hex&Y=Converted&family=gaussian
-
-#### L2 regularization, Linear Regression, lambda=1e-5
-         http://localhost:54321/GLM?Key=140k_train_anonymised.hex&Y=Converted&family=gaussian&norm=L2&lambda=1e-5
-
-#### 10-fold cross validation
-         http://localhost:54321/GLM.json?Key=140k_train_anonymised.hex&Y=Converted&norm=L1&family=binomial&xval=10
+#### family=binomial, ridge regression
+`http://localhost:54323/GLM.html?key=prostate.hex&y=CAPSULE&x=AGE%2CRACE%2CDPROS%2CDCAPS%2CPSA%2CVOL%2CGLEASON&family=binomial&link=identity&lambda=1.0E-5&alpha=0&beta_epsilon=1.0E-4&max_iter=50&num_cross_validation_folds=1`
 
 #### JSON
     The same commands can be used with GLM.json?Key=data.key&Y=Converted to get the JSON output of the model.
-      http://localhost:54321/GLM.json?Key=140k_train_anonymised.hex&Y=Converted&norm=L1&family=binomial&xval=10
+`http://localhost:54323/GLM.json?key=prostate.hex&y=CAPSULE&x=AGE%2CRACE%2CDPROS%2CDCAPS%2CPSA%2CVOL%2CGLEASON&family=binomial&link=identity&lambda=1.0E-5&alpha=0&beta_epsilon=1.0E-4&max_iter=50&num_cross_validation_folds=1`
 
-example URLs:
-
-http://127.0.0.1:54321/GLM?Key=____prostate.hex&X=6,3&Y=1&family=binomial 
-runs logistic regression using columns # 6 and #3 as X vector and column # 1 as response variable
-
-http://127.0.0.1:54321/GLM?Key=____prostate.hex&Y=CAPSULE&family=binomial&xval=10&threshold=0.4
-All the columns are used for regression, except for Y (CAPSULE). 10 fold crossvalidation will be produced using decision threhsold 0.4.
