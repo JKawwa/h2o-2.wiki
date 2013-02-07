@@ -21,6 +21,9 @@ Plan as of Jan 23.
 
     Begin adding multi-host tests to the nightly backed by EC2.  This is the lowest priority of the above, but needs to happen eventually.  Strong progress on this front has already been made.
 
+4. Make a separate EC2 job for testdir_multi_jvm tests (Kevin)
+All current tests are in testdir_single_jvm.
+Run as another nightly
 ## Internal Code Clean Up
 
 6. Typed Values (Matt)
