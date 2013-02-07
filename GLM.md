@@ -56,6 +56,7 @@ GLMModel json format:
 * **time**: computation time
 * **LSMParams**: Object containing parameters related to Least square solver.
 * **GLMPArams**: Object containing glm parameters.
+
 #### Example json output
 `{"key":"prostate.hex","h2o":"/192.168.1.11:54321","GLMModel":{"time":2,"isDone":true,"dataset":"prostate.hex","column_names":["AGE","RACE","DPROS","DCAPS","PSA","VOL","GLEASON","CAPSULE"],"model_key":"__GLMModel_653a0df4-65f7-47f4-a82e-2aaaa2941d7e","coefficients":{"AGE":-0.001868637366809671,"RACE":-0.0827355953084243,"DPROS":0.09249568475744215,"DCAPS":0.0975537236187248,"PSA":0.0037003790618739007,"VOL":-0.002006248653544448,"GLEASON":0.14639170477169133,"Intercept":-0.6620744781564479},"LSMParams":{"lambda":1.0E-5,"alpha":1.0},"GLMParams":{"family":"gaussian","link":"identity","betaEps":1.0E-4,"maxIter":50},"iterations":1,"validations":[{"dataset":"prostate.hex","nrows":380,"dof":371.0,"resDev":65.36472280349977,"nullDev":91.39736842105282,"auc":0.0,"err":65.36472280349977}]},"response":{"status":"done","h2o":"tomasnykodym","node":"/192.168.1.11:54321","time":8}`
 
