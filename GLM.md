@@ -71,7 +71,7 @@ Here are a few simple examples:
 The same commands can be used with GLM.json?Key=data.key&Y=Converted to get the JSON output of the model.
 `http://localhost:54323/GLM.json?key=prostate.hex&y=CAPSULE&family=binomial&lambda=1.0E-5&alpha=0&beta_epsilon=1.0E-4&max_iter=50&num_cross_validation_folds=1`
 
-## Details
+<h2 id="Details">Details</h2>
 ### Maximum Likelihood Solver
 Maximum likelihood problem is solved by iteratively generating penalized least square problems using previous solution to generate next LSM problem. Each LSM instance is solved either by ADMM or generalized gradient solver. For further details see [glmnet](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=6&cad=rja&ved=0CF0QFjAF&url=http%3A%2F%2Fwww.jstatsoft.org%2Fv33%2Fi01%2Fpaper&ei=LfISUeyzNoHoiQLvgIGICA&usg=AFQjCNEHiTrirITAlESPVPCAh83ht4xLzg&sig2=6LdFj4W_EdqLt-XzlQS6fQ&bvm=bv.42080656,d.cGE) and [ADMM](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=3&cad=rja&ved=0CEsQFjAC&url=http%3A%2F%2Fwww.stanford.edu%2F~boyd%2Fpapers%2Fpdf%2Fadmm_slides.pdf&ei=XPISUcLJG4_oiALyv4DYCQ&usg=AFQjCNFnpVi9cmHBRP7GZNfghaBC-CU93g&sig2=8mMkJh6jk9SVEfLRUkHaew&bvm=bv.42080656,d.cGE)
 
