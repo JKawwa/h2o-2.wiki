@@ -103,7 +103,7 @@ cm3:<BR/>
 `[1,6]`<BR/>
 
 Then you add them up together to get aggregated cm which gives you a
-point in the ROC for threshold=_t_:<BR/>
+point in the ROC for threshold= _t_ :<BR/>
 `[16,5]`<BR/>
 `[5,16]`<BR/>
 
