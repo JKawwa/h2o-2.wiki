@@ -41,14 +41,20 @@ For binomial family, additional variables are returned:
 * **Confusion Matrix** - Confusion matrix calculated for the best threshold. 
 Each model can be validated on several datasets (and/or crossvalidated). All validations are attached to the model and returned as a result.
 
-#### Example json output
-
-`{"key":"prostate.hex","h2o":"/192.168.1.11:54321","GLMModel":{"time":2,"isDone":true,"dataset":"prostate.hex","column_names":["AGE","RACE","DPROS","DCAPS","PSA","VOL","GLEASON","CAPSULE"],"model_key":"__GLMModel_653a0df4-65f7-47f4-a82e-2aaaa2941d7e","coefficients":{"AGE":-0.001868637366809671,"RACE":-0.0827355953084243,"DPROS":0.09249568475744215,"DCAPS":0.0975537236187248,"PSA":0.0037003790618739007,"VOL":-0.002006248653544448,"GLEASON":0.14639170477169133,"Intercept":-0.6620744781564479},"LSMParams":{"lambda":1.0E-5,"alpha":1.0},"GLMParams":{"family":"gaussian","link":"identity","betaEps":1.0E-4,"maxIter":50},"iterations":1,"validations":[{"dataset":"prostate.hex","nrows":380,"dof":371.0,"resDev":65.36472280349977,"nullDev":91.39736842105282,"auc":0.0,"err":65.36472280349977}]},"response":{"status":"done","h2o":"tomasnykodym","node":"/192.168.1.11:54321","time":8}`
-
 ### JSON Result format
-Return JSON object with following attributes:
-* **column names** - column names in the result coefficient vector
-* **coefficients** - dictionary containing model coefficients (&beta;) for regressors and intercept, indexed by column names
+Return JSON object with following structure:
+* **key** - key of the training dataset
+* **h2o** - cloud identifier
+* **GLModel** - object containing the resulting model (described below)
+
+GLMModel json format:
+* **column_names**: Array of column names of the regressors(&beta;).
+* **coefficients**: Dictionary containing model coefficients indexed by column name ( + Intercept)
+* **time**: computation time
+* **LSMParams**: Object containing parameters related to Least square solver.
+* **GLMPArams**: Object containing glm parameters.
+#### Example json output
+`{"key":"prostate.hex","h2o":"/192.168.1.11:54321","GLMModel":{"time":2,"isDone":true,"dataset":"prostate.hex","column_names":["AGE","RACE","DPROS","DCAPS","PSA","VOL","GLEASON","CAPSULE"],"model_key":"__GLMModel_653a0df4-65f7-47f4-a82e-2aaaa2941d7e","coefficients":{"AGE":-0.001868637366809671,"RACE":-0.0827355953084243,"DPROS":0.09249568475744215,"DCAPS":0.0975537236187248,"PSA":0.0037003790618739007,"VOL":-0.002006248653544448,"GLEASON":0.14639170477169133,"Intercept":-0.6620744781564479},"LSMParams":{"lambda":1.0E-5,"alpha":1.0},"GLMParams":{"family":"gaussian","link":"identity","betaEps":1.0E-4,"maxIter":50},"iterations":1,"validations":[{"dataset":"prostate.hex","nrows":380,"dof":371.0,"resDev":65.36472280349977,"nullDev":91.39736842105282,"auc":0.0,"err":65.36472280349977}]},"response":{"status":"done","h2o":"tomasnykodym","node":"/192.168.1.11:54321","time":8}`
 
 ### Examples
 Here are a few simple examples:
