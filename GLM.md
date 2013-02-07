@@ -5,6 +5,9 @@ P(&beta;) = 0.5*(1 - &alpha;)*||&beta;||<sub>2</sub><sup>2</sup> + &alpha;*||&be
 
 By setting &alpha; to 0, we get ridge regression, setting it to 1 gets us lasso. 
 
+### Logistic regression
+Logistic regression is invoked via GLM by supplying family=binomial. For family=binomial, response variable has to be within range <0,1> or user has to supply a predicate (currently comparison to a number) turning the column into boolean (0,1).  
+
 ##Usage
 To run logistic/linear regression either go to http://CLOUD_IP:API_PORT/GLM or launch directly via REST API, and supply all the arguments.
 ### Arguments
@@ -71,15 +74,13 @@ The same commands can be used with GLM.json?Key=data.key&Y=Converted to get the 
 ## Details
 ### Maximum Likelihood Solver
 Maximum likelihood problem is solved by iteratively generating penalized least square problems using previous solution to generate next LSM problem. Each LSM instance is solved either by ADMM or generalized gradient solver. For further details see [glmnet](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=6&cad=rja&ved=0CF0QFjAF&url=http%3A%2F%2Fwww.jstatsoft.org%2Fv33%2Fi01%2Fpaper&ei=LfISUeyzNoHoiQLvgIGICA&usg=AFQjCNEHiTrirITAlESPVPCAh83ht4xLzg&sig2=6LdFj4W_EdqLt-XzlQS6fQ&bvm=bv.42080656,d.cGE) and [ADMM](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=3&cad=rja&ved=0CEsQFjAC&url=http%3A%2F%2Fwww.stanford.edu%2F~boyd%2Fpapers%2Fpdf%2Fadmm_slides.pdf&ei=XPISUcLJG4_oiALyv4DYCQ&usg=AFQjCNFnpVi9cmHBRP7GZNfghaBC-CU93g&sig2=8mMkJh6jk9SVEfLRUkHaew&bvm=bv.42080656,d.cGE)
-### Logistic Regression
-Logistic regression is invoked via GLM by supplying family=binomial. For family=binomial, response variable has to be within range <0,1> or user has to supply a predicate (currently comparison to a number) turning the column into boolean (0,1).  
 
-#### Validation
+### Logistic Regression Validation
 In addition to standard validation variables (residual deviance, AIC coefficient), binomial family validation contains evaluation of expected classification performance of the obtained model. For this purpose, we compute confusion matrices for different decision thresholds (typically 100 values from 0..1) and compute AUC (are under curve) coefficient. Each confusion matrix gives a point on ROC curve, which we use to compute AUC (area under curve) by summing areas of trapezoids defined by each neighboring pair of points.
 
 The confusion matrix for the "best" decision threshold is also displayed. Currently, the metric for picking the best threshold is set to the  "false positive rate" + "false negative rate".
 
-##### Cross Validation
+#### Cross Validation
 For cross validation, we report validation of each of nfold individual models and also aggregated information based on all the models. 
 
 In order to compute aggregated values, we add together confusion matrices from cross validation models for each threshold. Thus the resulting matrix includes all the rows from
