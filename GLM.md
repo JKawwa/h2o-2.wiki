@@ -68,9 +68,8 @@ Here are a few simple examples:
 The same commands can be used with GLM.json?Key=data.key&Y=Converted to get the JSON output of the model.
 `http://localhost:54323/GLM.json?key=prostate.hex&y=CAPSULE&family=binomial&lambda=1.0E-5&alpha=0&beta_epsilon=1.0E-4&max_iter=50&num_cross_validation_folds=1`
 
-
-
-## Logistic Regression
+## Details
+### Logistic Regression
 Logistic regression is invoked via GLM by supplying family=binomial. For family=binomial, response variable has to be within range <0,1> or user has to supply a predicate (currently comparison to a number) turning the column into boolean (0,1).  
 
 ### Validation
