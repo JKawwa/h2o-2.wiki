@@ -8,29 +8,11 @@ http://192.168.1.151:7180
 <tt>password: admin</tt>
 
 click thru on hdfs
- http://192.168.1.151:7180/cmf/services/4/status
+
+    http://192.168.1.151:7180/cmf/services/4/status
+
 you should see everything listed as healthy and started
 notify kevin@0xdata.com if anything looks odd     
-
-
-                                              
-### Building
-<tt>hexbase/build.sh</sh>
-
-is the approved build right now
-
-also does junit and python test.py. 
-
-<tt>ant clean; ant</tt> seems to work?
-
-We are supposed to only require Java JRE. not JDK.
-
-Anything we do has to work in windows 7, ubuntu (on virtualbox), mac environments.
-Cygwin not supported.
-
-Any python installs should ideally be thru easy_install, with no local compiler needed.
-
-Apparently either java 1.7 or 1.6 is okay so far?
 
 ### Datasets
 /home/hduser/datasets on 192.168.1.151
