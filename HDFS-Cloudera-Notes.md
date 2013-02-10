@@ -1,3 +1,7 @@
+### Using HDFS in H2O
+Versions: 0.20.0, cdh3, cdh4
+Default namenode port is: 8020, but version 0.20.0 can use port 54310
+
 ### Using HDFS
 To check the state of the Cloudera hdfs 
 
