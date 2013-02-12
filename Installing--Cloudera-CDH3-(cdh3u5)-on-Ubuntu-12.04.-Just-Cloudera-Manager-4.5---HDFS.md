@@ -7,3 +7,51 @@ This assumes you know how to run cloudera manager through the browser after ever
 
 There are many Cloudera web pages that address these issues. These notes are very brief for redoing the install at 0xdata or home machines. You should make sure any previous hadoop, cloudera or mapr hadoop packages are fully uninstalled before doing this install. I don't know if multiple hadoop versions on a box work.
 
+### Java
+CDH3 looks for java in /usr/lib/jvm. If you have something that matches this check, you're fine. Otherwise you have to add an env variable to point to your java, separately for the cloudera server and agent.
+
+per https://ccp.cloudera.com/display/ENT41DOC/Using+Custom+Java+Home+Locations
+To see how Cloudera Manager chooses a default JDK, review the contents of /usr/lib64/cmf/service/common/cloudera-config.sh. 
+
+    if [ -z "$JAVA_HOME" ]; then
+      for candidate in \
+        /usr/lib/jvm/java-6-sun \
+        /usr/lib/jvm/java-1.6.0-sun-1.6.0.*/jre/ \
+        /usr/lib/jvm/java-1.6.0-sun-1.6.0.* \
+        /usr/lib/jvm/j2sdk1.6-oracle/jre \
+        /usr/lib/jvm/j2sdk1.6-oracle \
+        /usr/lib/j2sdk1.6-sun \
+        /usr/java/jdk1.6* \
+        /usr/java/jre1.6* \
+        /Library/Java/Home \
+        /usr/java/default \
+        /usr/lib/jvm/default-java \
+        /usr/lib/jvm/java-openjdk \
+        /usr/lib/jvm/jre-openjdk \
+        /usr/lib/jvm/java-1.6.0-openjdk-1.6.* \
+        /usr/lib/jvm/jre-1.6.0-openjdk* ; do
+        if [ -e $candidate/bin/java ]; then
+          export JAVA_HOME=$candidate
+
+If you installed java with the excellent java-6-installer or java-7-installer ppa, your /usr/lib/jvm/<java> dir will not have a name that matches the above. You can cp -r the dir to 'java-default' and work, but better to put the path names in the config files as described below.
+
+If you don't have any java, you can install as noted elsewhere using the ppa. It will handle updates for you then.
+as per http://www.webupd8.org/2012/01/install-oracle-java-jdk-7-in-ubuntu-via.html
+
+   sudo add-apt-repository ppa:webupd8team/java
+   sudo add-apt-repository ppa:webupd8team/java
+   sudo apt-get update
+   sudo apt-get install oracle-java7-installer
+   or
+   sudo apt-get install oracle-java6-installer
+
+Even if you set JAVA_HOME in /etc/profile to point to /usr/lib/jvm/<java> after this, or .bashrc for root, that won't be enough for the CDH manager server/agent. See instructions below to fix.
+I still update /etc/profile with 
+
+    export JAVA_HOME=<jdk-install-dir>
+    export PATH=$JAVA_HOME/bin:$PATH
+
+
+
+
+
