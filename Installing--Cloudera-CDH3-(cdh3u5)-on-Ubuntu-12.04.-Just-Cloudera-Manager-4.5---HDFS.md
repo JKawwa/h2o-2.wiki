@@ -7,6 +7,29 @@ This assumes you know how to run cloudera manager through the browser after ever
 
 There are many Cloudera web pages that address these issues. These notes are very brief for redoing the install at 0xdata or home machines. You should make sure any previous hadoop, cloudera or mapr hadoop packages are fully uninstalled before doing this install. I don't know if multiple hadoop versions on a box work.
 
+### Working on all nodes at once.
+Most of these things want to be the same on all nodes (except only one gets the cloudera manager server)
+
+Use a tabbed ssh tool like 'clusterssh' to do them all at the same time (including 'vi')
+
+### Resolving unmet dependencies
+It's good to start out with a clean apt-get install..i.e. no unmet dependencies
+
+resolving unmet dependencies
+
+If you see "not upgraded" after apt-get install like this:
+
+    0 upgraded, 0 newly installed, 0 to remove and 8 not upgraded.
+
+you can fix with a couple of the things mentioned here:
+http://askubuntu.com/questions/140246/how-do-i-resolve-unmet-dependencies
+
+but it's probably faster to install 'aptitude" and use it
+
+sudo apt-get install aptitude
+sudo aptitude update && sudo aptitude full-upgrade
+
+
 ### Java
 CDH3 looks for java in /usr/lib/jvm. If you have something that matches this check, you're fine. Otherwise you have to add an env variable to point to your java, separately for the cloudera server and agent.
 
@@ -52,6 +75,54 @@ I still update /etc/profile with
     export PATH=$JAVA_HOME/bin:$PATH
 
 
+### Modifying CMF_AGENT_JAVA_HOME
+
+    sudo vi /etc/default/cloudera-scm-agent.
+
+Set the CMF_AGENT_JAVA_HOME environment variable to the java home in your environment. For example, you might modify the file to include the following line:
+    
+    export CMF_AGENT_JAVA_HOME=/usr/lib/jvm/java-7-oracle
+
+Save and close the cloudera-scm-agent file. Then:
+
+    sudo service cloudera-scm-agent restart
+
+### Getting the CDH3 packages
+
+Do this on all nodes. Using a tabbed ssh tool like 'clusterssh' makes this easy
+
+This should work, but you'd have to add the repo for the cloudera manager too (the latest)
+
+    sudo add-apt-repository "deb http://archive.cloudera.com/debian maverick-cdh3u5 contrib"
+
+But I like to just add the two files to /etc/apt/sources.list.d per
+
+https://ccp.cloudera.com/display/CDHDOC/CDH3+Installation
 
 
+    cd /etc/apt/sources.list.d
+    sudo vi cloudera.list
+       deb http://archive.cloudera.com/debian maverick-cdh3u5 contrib
+       deb-src http://archive.cloudera.com/debian maverick-cdh3u5 contrib
 
+
+    sudo vi cloudera-cm4.list
+       deb [arch=amd64] http://archive.cloudera.com/cm45beta/ubuntu/precise/amd64/cm precise-cm4 contrib
+       deb-src http://archive.cloudera.com/cm45beta/ubuntu/precise/amd64/cm precise-cm4 contri
+
+add the GPG key for confirming good downloads
+
+    apt-get install curl
+    curl -s http://archive.cloudera.com/debian/archive.key | sudo apt-key add -
+    sudo apt-get update
+
+Now just get these packages. 
+
+     sudo apt-get install hadoop-0.20-namenode
+     sudo apt-get install hadoop-0.20-datanode
+     sudo apt-get install hadoop-0.20-secondarynamenode
+
+for potential mapreduce use:
+
+     sudo apt-get install hadoop-0.20-jobtracker
+     sudo apt-get install hadoop-0.20-tasktracker
