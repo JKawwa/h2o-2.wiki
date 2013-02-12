@@ -126,3 +126,55 @@ for potential mapreduce use:
 
      sudo apt-get install hadoop-0.20-jobtracker
      sudo apt-get install hadoop-0.20-tasktracker
+
+
+### On all nodes
+
+    apt-get install cloudera-manager-agent
+    apt-get install cloudera-manager-daemons
+
+### On the cloudera manager server you'll point your browser to <url>:7180
+
+You need to install the little postgresql db it uses
+
+    apt-get install cloudera-manager-server (on one machine only)
+    apt-get install cloudera-manager-server-db
+
+    sudo service  cloudera-scm-server-db initdb
+
+If you get this error:
+
+    /usr/share/cmf/bin/initialize_embedded_db.sh line 178:
+    cd: /var/run/cloudera-scm-server
+
+just continue and run the server-db start below, then stop it, and redo the initdb and start. You need both of these service commands in all cases.
+
+    sudo service cloudera-scm-server-db start
+
+### Starting the Cloudera Manager Server
+Make sure you point to java home 
+
+
+Open /etc/default/cloudera-scm-agent.
+
+Set the CMF_AGENT_JAVA_HOME environment variable to the java home in your environment. For example, you might modify the file to include the following line:
+
+    export CMF_AGENT_JAVA_HOME=/usr/lib/jvm/java-7-oracle
+
+then
+ 
+    sudo service cloudera-scm-server start
+
+### To start the Cloudera Manager Agent
+
+
+On every Cloudera Manager Agent host machine, configure the Cloudera Manager Agent to point to the Cloudera Manager Server by setting the following properties in the <tt>/etc/cloudera-scm-agent/config.ini</tt> configuration file:
+
+    Property 	        Description
+    server_host 	Name of host machine where the Server is running
+    server_port 	Port on host machine where the Server is running 
+
+
+Run this command on each Agent machine. You'll typically also have an agent on the cloudera-scm-server machine
+
+    sudo /sbin/service cloudera-scm-agent start
