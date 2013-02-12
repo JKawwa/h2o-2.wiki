@@ -24,8 +24,8 @@ http://askubuntu.com/questions/140246/how-do-i-resolve-unmet-dependencies
 
 but it's probably faster to install 'aptitude" and use it
 
-sudo apt-get install aptitude
-sudo aptitude update && sudo aptitude full-upgrade
+    sudo apt-get install aptitude
+    sudo aptitude update && sudo aptitude full-upgrade
 
 
 ### Java
