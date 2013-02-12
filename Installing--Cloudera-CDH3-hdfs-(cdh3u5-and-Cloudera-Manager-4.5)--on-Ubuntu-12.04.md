@@ -13,9 +13,7 @@ Most of these things want to be the same on all nodes (except only one gets the 
 Use a tabbed ssh tool like 'clusterssh' to do them all at the same time (including 'vi')
 
 ### Resolving unmet dependencies
-It's good to start out with a clean apt-get install..i.e. no unmet dependencies
-
-resolving unmet dependencies
+It's good to start out with a clean apt-get install..i.e. no unmet dependencies.
 
 If you see "not upgraded" after apt-get install like this:
 
