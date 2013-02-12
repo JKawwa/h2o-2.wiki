@@ -75,17 +75,6 @@ I still update /etc/profile with
     export PATH=$JAVA_HOME/bin:$PATH
 
 
-### Modifying CMF_AGENT_JAVA_HOME
-
-    sudo vi /etc/default/cloudera-scm-agent.
-
-Set the CMF_AGENT_JAVA_HOME environment variable to the java home in your environment. For example, you might modify the file to include the following line:
-    
-    export CMF_AGENT_JAVA_HOME=/usr/lib/jvm/java-7-oracle
-
-Save and close the cloudera-scm-agent file. Then:
-
-    sudo service cloudera-scm-agent restart
 
 ### Getting the CDH3 packages
 
@@ -166,6 +155,18 @@ then
     sudo service cloudera-scm-server start
 
 ### To start the Cloudera Manager Agent
+
+#### Modifying CMF_AGENT_JAVA_HOME
+
+    sudo vi /etc/default/cloudera-scm-agent.
+
+Set the CMF_AGENT_JAVA_HOME environment variable to the java home in your environment. For example, you might modify the file to include the following line:
+    
+    export CMF_AGENT_JAVA_HOME=/usr/lib/jvm/java-7-oracle
+
+Save and close the cloudera-scm-agent file. Then:
+
+    sudo service cloudera-scm-agent restart
 
 
 On every Cloudera Manager Agent host machine, configure the Cloudera Manager Agent to point to the Cloudera Manager Server by setting the following properties in the <tt>/etc/cloudera-scm-agent/config.ini</tt> configuration file:
