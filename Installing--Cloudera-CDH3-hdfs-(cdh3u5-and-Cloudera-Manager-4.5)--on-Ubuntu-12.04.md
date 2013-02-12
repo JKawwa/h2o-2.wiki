@@ -163,9 +163,7 @@ Set the CMF_AGENT_JAVA_HOME environment variable to the java home in your enviro
     
     export CMF_AGENT_JAVA_HOME=/usr/lib/jvm/java-7-oracle
 
-Save and close the cloudera-scm-agent file. Then:
-
-    sudo service cloudera-scm-agent restart
+Save and close the cloudera-scm-agent file.
 
 
 On every Cloudera Manager Agent host machine, configure the Cloudera Manager Agent to point to the Cloudera Manager Server by setting the following properties in the <tt>/etc/cloudera-scm-agent/config.ini</tt> configuration file:
@@ -175,6 +173,6 @@ On every Cloudera Manager Agent host machine, configure the Cloudera Manager Age
     server_port 	Port on host machine where the Server is running 
 
 
-Run this command on each Agent machine. You'll typically also have an agent on the cloudera-scm-server machine
+NOw run this command on each Agent machine. You'll typically also have an agent on the cloudera-scm-server machine
 
     sudo /sbin/service cloudera-scm-agent start
