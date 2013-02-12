@@ -71,7 +71,11 @@ I still update /etc/profile with
     export JAVA_HOME=<jdk-install-dir>
     export PATH=$JAVA_HOME/bin:$PATH
 
+### libzip1
+needed for CDH3, but removed from ubuntu 12.04
 
+    wget http://launchpadlibrarian.net/48191694/libzip1_0.9.3-1_amd64.deb
+    sudo dpkg -i libzip1_0.9.3-1_amd64.deb
 
 ### Getting the CDH3 packages
 
