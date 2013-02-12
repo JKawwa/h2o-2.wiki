@@ -59,12 +59,12 @@ If you installed java with the excellent java-6-installer or java-7-installer pp
 If you don't have any java, you can install as noted elsewhere using the ppa. It will handle updates for you then.
 as per http://www.webupd8.org/2012/01/install-oracle-java-jdk-7-in-ubuntu-via.html
 
-   sudo add-apt-repository ppa:webupd8team/java
-   sudo add-apt-repository ppa:webupd8team/java
-   sudo apt-get update
-   sudo apt-get install oracle-java7-installer
-   or
-   sudo apt-get install oracle-java6-installer
+    sudo add-apt-repository ppa:webupd8team/java
+    sudo add-apt-repository ppa:webupd8team/java
+    sudo apt-get update
+    sudo apt-get install oracle-java7-installer
+    or
+    sudo apt-get install oracle-java6-installer
 
 Even if you set JAVA_HOME in /etc/profile to point to /usr/lib/jvm/<java> after this, or .bashrc for root, that won't be enough for the CDH manager server/agent. See instructions below to fix.
 I still update /etc/profile with 
