@@ -143,11 +143,11 @@ just continue and run the server-db start below, then stop it, and redo the init
 Make sure you point to java home 
 
 
-Open /etc/default/cloudera-scm-agent.
+Open /etc/default/cloudera-scm-server.
 
-Set the CMF_AGENT_JAVA_HOME environment variable to the java home in your environment. For example, you might modify the file to include the following line:
+Set the JAVA_HOME environment variable to the java home in your environment. For example, you might modify the file to include the following line:
 
-    export CMF_AGENT_JAVA_HOME=/usr/lib/jvm/java-7-oracle
+    export JAVA_HOME=/usr/lib/jvm/java-7-oracle
 
 then
  
