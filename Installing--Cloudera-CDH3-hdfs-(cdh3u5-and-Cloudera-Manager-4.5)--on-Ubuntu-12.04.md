@@ -104,6 +104,8 @@ add the GPG key for confirming good downloads
 
 Now just get these packages. 
 
+     sudo apt-get install hadoop-0.20
+     sudo apt-get install hadoop-0.20-native
      sudo apt-get install hadoop-0.20-namenode
      sudo apt-get install hadoop-0.20-datanode
      sudo apt-get install hadoop-0.20-secondarynamenode
