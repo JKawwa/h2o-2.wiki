@@ -227,3 +227,14 @@ Review the section above called "hadoop creates this in /tmp when you do the fir
     hadoop dfs -chmod 777 hdfs://192.168.0.37/tmp/mapred/system
 
 If you create directories for datasets in the hdfs system, you may need to do it as user 'hdfs' first or change the write permissions on the top level "/". The default acls when you setup hdfs are 022 for hadoop (can change that in the cloudera manager configuration)
+
+    hadoop dfs -chmod 777 hdfs://192.168.0.37/
+
+If you don't deal with that issue, you'll see stuff like this:
+
+    hadoop dfs -mkdir /datasets
+      mkdir: org.apache.hadoop.security.AccessControlException: 
+      Permission denied: user=hduser,    access=WRITE, 
+      inode="/":hdfs:supergroup:drwxr-xr-x
+
+
