@@ -129,27 +129,6 @@ You will also need log4j jars and guava jar in addition to the core hadoop jar, 
      sudo apt-get install hadoop-0.20-jobtracker
      sudo apt-get install hadoop-0.20-tasktracker
 
-#### Background: Hadoop creates this in /tmp when you do the first h2o ImportHdfs
-
-The /tmp is created when you add the hdfs service
-
-    drwxrwxrwt   - mapred hdfs          0 2013-02-13 21:43 /tmp/mapred
-    hadoop dfs -ls hdfs://192.168.0.37/tmp/mapred
-    drwx------   - mapred hdfs          0 2013-02-13 21:43 /tmp/mapred/system
-
-Note that only the hdfs user has access to this system dir (not the groups)
-
-    hadoop dfs -ls hdfs://192.168.0.37/tmp/mapred/system
-    ls: could not get get listing for 'hdfs://192.168.0.37/tmp/mapred/system' : 
-    org.apache.hadoop.security.AccessControlException: 
-      Permission denied: user=kevin, access=READ_EXECUTE, 
-      inode="/tmp/mapred/system":mapred:hdfs:drwx------
-
-Rather than requiring the user to be 'mapred', I'll open this up to everyone with a hadoop chmod.
-I guess I could have changed the owner to be 'hduser' since that's a common user we use.
-
-    hadoop dfs -chmod 777 hdfs://192.168.0.37/tmp/mapred/system
-
 
 ### On all nodes
 
@@ -229,7 +208,7 @@ That user may need to be added to all hosts with:
 
     adduser <username>
 
-Review the section above called "Hadoop creates this in /tmp when you do the first h2o ImportHdfs". You probably will need to change permissions or owner or both, to this dir, to get H2O to be able to ImportHdfs without permission problems:
+Review the section below called "Hadoop creates this in /tmp when you do the first h2o ImportHdfs". You probably will need to change permissions or owner or both, to this dir, to get H2O to be able to ImportHdfs without permission problems:
 
     hadoop dfs -chmod 777 hdfs://192.168.0.37/tmp/mapred/system
 
@@ -248,4 +227,26 @@ There is a configuration variable that purports to turn off permission checks. Y
 
     Check HDFS Permissions
     dfs.permissions 
+
+#### Background: Hadoop creates this in /tmp when you do the first h2o ImportHdfs
+
+The /tmp is created when you add the hdfs service
+
+    drwxrwxrwt   - mapred hdfs          0 2013-02-13 21:43 /tmp/mapred
+    hadoop dfs -ls hdfs://192.168.0.37/tmp/mapred
+    drwx------   - mapred hdfs          0 2013-02-13 21:43 /tmp/mapred/system
+
+Note that only the hdfs user has access to this system dir (not the groups)
+
+    hadoop dfs -ls hdfs://192.168.0.37/tmp/mapred/system
+    ls: could not get get listing for 'hdfs://192.168.0.37/tmp/mapred/system' : 
+    org.apache.hadoop.security.AccessControlException: 
+      Permission denied: user=kevin, access=READ_EXECUTE, 
+      inode="/tmp/mapred/system":mapred:hdfs:drwx------
+
+Rather than requiring the user to be 'mapred', I'll open this up to everyone with a hadoop chmod.
+I guess I could have changed the owner to be 'hduser' since that's a common user we use.
+
+    hadoop dfs -chmod 777 hdfs://192.168.0.37/tmp/mapred/system
+
 
