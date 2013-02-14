@@ -7,6 +7,13 @@ This assumes you know how to run cloudera manager through the browser after ever
 
 There are many Cloudera web pages that address these issues. These notes are very brief for redoing the install at 0xdata or home machines. You should make sure any previous hadoop, cloudera or mapr hadoop packages are fully uninstalled before doing this install. I don't know if multiple hadoop versions on a box work.
 
+### Apache Hadoop 0.20.2 and Cloudera cdh3u5 are not the same
+If you type "hadoop version" at the command line after installing cdh3u5, you'll see version numbers that say 0.20.2 
+
+But Cloudera modified some things. They added security methods. Notably the ipc server version number got bumped. You'll see ipc server version mismatches in the cdh3u5 logs when h2o talks to it, if you try to use apache 0.20.2 jars in h2o to talk to a cdh3u5 cluster.
+
+The right h2o hdfs_version is "cdh3u5"
+
 ### Working on all nodes at once.
 Most of these things want to be the same on all nodes (except only one gets the cloudera manager server)
 
