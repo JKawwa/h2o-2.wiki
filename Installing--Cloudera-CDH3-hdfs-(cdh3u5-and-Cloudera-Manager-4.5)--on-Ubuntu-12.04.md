@@ -114,10 +114,34 @@ Now just get these packages.
      sudo apt-get install hadoop-0.20-datanode
      sudo apt-get install hadoop-0.20-secondarynamenode
 
-for potential mapreduce use:
+#### WARNING: apparently CDH3 uses mapred to do some group permission authorization work
+
+So you need to install these, and get mapred up as a service on top of hdfs, even if you don't plan on using mapred (apparently: weird stack traces when H2O does access if you don't?)
+You will also need log4j jars and guava jar in addition to the core hadoop jar, from cdh3u5 for h2o. H2O handles that for you.
 
      sudo apt-get install hadoop-0.20-jobtracker
      sudo apt-get install hadoop-0.20-tasktracker
+
+#### hadoop creates this in /tmp when you do the first h2o ImportHdfs
+
+The /tmp is created when you add the hdfs service
+
+    drwxrwxrwt   - mapred hdfs          0 2013-02-13 21:43 /tmp/mapred
+    hadoop dfs -ls hdfs://192.168.0.37/tmp/mapred
+    drwx------   - mapred hdfs          0 2013-02-13 21:43 /tmp/mapred/system
+
+Note that only the hdfs user has access to this system dir (not the groups)
+
+    hadoop dfs -ls hdfs://192.168.0.37/tmp/mapred/system
+    ls: could not get get listing for 'hdfs://192.168.0.37/tmp/mapred/system' : 
+    org.apache.hadoop.security.AccessControlException: 
+      Permission denied: user=kevin, access=READ_EXECUTE, 
+      inode="/tmp/mapred/system":mapred:hdfs:drwx------
+
+Rather than requiring the user to be 'mapred', I'll open this up to everyone with a hadoop chmod.
+I guess I could have changed the owner to be 'hduser' since that's a common user we use.
+
+    hadoop dfs -chmod 777 hdfs://192.168.0.37/tmp/mapred/system
 
 
 ### On all nodes
@@ -180,3 +204,20 @@ On every Cloudera Manager Agent host machine, configure the Cloudera Manager Age
 NOw run this command on each Agent machine. You'll typically also have an agent on the cloudera-scm-server machine
 
     sudo service cloudera-scm-agent start
+
+### Add hdfs and mapred services using <cloudera server ip>:7180 and browser
+admin/admin is user/password
+best to start with fresh dirs for all the dfs namenode and datanode directories. There can be odd behaviors with namespace ids getting out of sync on namenode vs datanode when you format otherwise. They don't format the datanodes.
+
+### user permissions
+It's useful to have just one username (hduser) for everyone to use, so that file permissions inside hdfs are good. (root can't override them). But the single and multi jvm python tests run h2o as current user, so you may want a particular user to have the right group permission
+
+Best to put the user running h2o in mapred, hadoop, hdfs (and hduser) groups like this on all hosts
+
+    sudo usermod -a -G mapred,hadoop,hdfs,hduser
+
+Logout and in again and user 'groups' to verify
+
+That user may need to be added to all hosts with:
+
+   adduser <username>
