@@ -255,7 +255,7 @@ CDH3 doesn't expose this configuration variable in the cloudera manager, and CDH
 
 It's useful to change the core-site.xml so you can use relative URIs on the machines. You'll have to change core-site.xml on all machines you want to use hadoop command line commands. This is useful for moving things to and from hdfs, and manipulating dirs and permissions
 
-vi /etc/alternatives/hadoop-0.20.2-conf/core-site.xml to look like this:
+vi /etc/alternatives/hadoop-0.20.2-conf/core-site.xml to look like this. Replace 192.168.1.176 with the name node IP. Cloudera says it should be a hostname rather than an IP but this seems to work. Add :<port> if you don't use default port. (8020 is the default port for this)
 
     <?xml version="1.0"?>
     <?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
