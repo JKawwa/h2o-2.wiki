@@ -174,7 +174,7 @@ On every Cloudera Manager Agent host machine, configure the Cloudera Manager Age
 
     Property 	        Description
     server_host 	Name of host machine where the Server is running
-    server_port 	Port on host machine where the Server is running 
+    server_port 	Port on host machine where the Server is running (default: 7182)
 
 
 NOw run this command on each Agent machine. You'll typically also have an agent on the cloudera-scm-server machine
