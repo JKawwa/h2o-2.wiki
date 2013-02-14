@@ -109,7 +109,7 @@ https://ccp.cloudera.com/display/CDHDOC/CDH3+Installation
 
 add the GPG key for confirming good downloads
 
-    apt-get install curl
+    sudo apt-get install curl
     curl -s http://archive.cloudera.com/debian/archive.key | sudo apt-key add -
     sudo apt-get update
 
