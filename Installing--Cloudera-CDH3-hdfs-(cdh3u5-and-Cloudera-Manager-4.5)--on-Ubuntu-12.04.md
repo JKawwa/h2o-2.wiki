@@ -122,7 +122,7 @@ You will also need log4j jars and guava jar in addition to the core hadoop jar, 
      sudo apt-get install hadoop-0.20-jobtracker
      sudo apt-get install hadoop-0.20-tasktracker
 
-#### hadoop creates this in /tmp when you do the first h2o ImportHdfs
+#### Background: Hadoop creates this in /tmp when you do the first h2o ImportHdfs
 
 The /tmp is created when you add the hdfs service
 
@@ -201,7 +201,7 @@ On every Cloudera Manager Agent host machine, configure the Cloudera Manager Age
     server_port 	Port on host machine where the Server is running (default: 7182)
 
 
-NOw run this command on each Agent machine. You'll typically also have an agent on the cloudera-scm-server machine
+Now run this command on each Agent machine. You'll typically also have an agent on the cloudera-scm-server machine
 
     sudo service cloudera-scm-agent start
 
@@ -209,7 +209,7 @@ NOw run this command on each Agent machine. You'll typically also have an agent 
 admin/admin is user/password
 best to start with fresh dirs for all the dfs namenode and datanode directories. There can be odd behaviors with namespace ids getting out of sync on namenode vs datanode when you format otherwise. They don't format the datanodes.
 
-### user permissions
+### User permissions
 It's useful to have just one username (hduser) for everyone to use, so that file permissions inside hdfs are good. (root can't override them). But the single and multi jvm python tests run h2o as current user, so you may want a particular user to have the right group permission
 
 Best to put the user running h2o in mapred, hadoop, hdfs (and hduser) groups like this on all hosts
@@ -222,7 +222,7 @@ That user may need to be added to all hosts with:
 
     adduser <username>
 
-Review the section above called "hadoop creates this in /tmp when you do the first h2o ImportHdfs". You probably will need to change permissions or owner or both, to this dir, to get H2O to be able to ImportHdfs without permission problems:
+Review the section above called "Hadoop creates this in /tmp when you do the first h2o ImportHdfs". You probably will need to change permissions or owner or both, to this dir, to get H2O to be able to ImportHdfs without permission problems:
 
     hadoop dfs -chmod 777 hdfs://192.168.0.37/tmp/mapred/system
 
