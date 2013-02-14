@@ -220,4 +220,8 @@ Logout and in again and user 'groups' to verify
 
 That user may need to be added to all hosts with:
 
-   adduser <username>
+    adduser <username>
+
+Review the section above called "hadoop creates this in /tmp when you do the first h2o ImportHdfs". You probably will need to change permissions or owner or both, to this dir, to get H2O to be able to ImportHdfs without permission problems:
+
+    hadoop dfs -chmod 777 hdfs://192.168.0.37/tmp/mapred/system
