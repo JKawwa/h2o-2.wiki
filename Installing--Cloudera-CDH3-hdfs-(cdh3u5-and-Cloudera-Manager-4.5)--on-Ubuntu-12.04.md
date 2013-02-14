@@ -225,3 +225,5 @@ That user may need to be added to all hosts with:
 Review the section above called "hadoop creates this in /tmp when you do the first h2o ImportHdfs". You probably will need to change permissions or owner or both, to this dir, to get H2O to be able to ImportHdfs without permission problems:
 
     hadoop dfs -chmod 777 hdfs://192.168.0.37/tmp/mapred/system
+
+If you create directories for datasets in the hdfs system, you may need to do it as user 'hdfs' first or change the write permissions on the top level "/". The default acls when you setup hdfs are 022 for hadoop (can change that in the cloudera manager configuration)
