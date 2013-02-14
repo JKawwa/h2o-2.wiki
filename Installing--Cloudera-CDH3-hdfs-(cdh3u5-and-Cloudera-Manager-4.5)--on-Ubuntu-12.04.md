@@ -237,4 +237,8 @@ If you don't deal with that issue, you'll see stuff like this:
       Permission denied: user=hduser,    access=WRITE, 
       inode="/":hdfs:supergroup:drwxr-xr-x
 
+There is a configuration variable that purports to turn off permission checks. You can clear the permission check in the cloudera manager, but I wasn't successful with that. It's good to get the permission stuff above sorted out correctly, I think, anyhow.
+
+    Check HDFS Permissions
+    dfs.permissions 
 
