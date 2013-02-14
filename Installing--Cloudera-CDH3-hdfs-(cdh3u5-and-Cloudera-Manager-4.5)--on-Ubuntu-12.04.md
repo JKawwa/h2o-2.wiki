@@ -255,6 +255,18 @@ CDH3 doesn't expose this configuration variable in the cloudera manager, and CDH
 
 It's useful to change the core-site.xml so you can use relative URIs on the machines. You'll have to change core-site.xml on all machines you want to use hadoop command line commands. This is useful for moving things to and from hdfs, and manipulating dirs and permissions
 
+vi /etc/alternatives/hadoop-0.20.2-conf/core-site.xml to look like this:
+
+    <?xml version="1.0"?>
+    <?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+    <!-- Put site-specific property overrides in this file. -->
+    <configuration>
+      <property>
+        <name>fs.default.name</name>
+        <value>hdfs://192.168.1.176</value>
+      </property>
+    </configuration>
+
 
 #### Example hadoop command line. (changed to hdfs dfs in CDH4)
 
