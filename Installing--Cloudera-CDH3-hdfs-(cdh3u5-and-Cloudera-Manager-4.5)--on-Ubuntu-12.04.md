@@ -179,4 +179,4 @@ On every Cloudera Manager Agent host machine, configure the Cloudera Manager Age
 
 NOw run this command on each Agent machine. You'll typically also have an agent on the cloudera-scm-server machine
 
-    sudo /sbin/service cloudera-scm-agent start
+    sudo service cloudera-scm-agent start
