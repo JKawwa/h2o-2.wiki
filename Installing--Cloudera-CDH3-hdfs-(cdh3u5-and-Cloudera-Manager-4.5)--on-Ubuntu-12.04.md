@@ -250,3 +250,19 @@ I guess I could have changed the owner to be 'hduser' since that's a common user
     hadoop dfs -chmod 777 hdfs://192.168.0.37/tmp/mapred/system
 
 
+### Adding to core_site.xml to be able to use hdfs-relative path names
+CDH3 doesn't expose this configuration variable in the cloudera manager, and CDH4 has a different name so it's deprecated there, but still works.
+
+It's useful to change the core-site.xml so you can use relative URIs on the machines. You'll have to change core-site.xml on all machines you want to use hadoop command line commands. This is useful for moving things to and from hdfs, and manipulating dirs and permissions
+
+
+#### Example hadoop command line. (changed to hdfs dfs in CDH4)
+
+    hadoop dfs -ls <URI>
+    hadoop dfs -mkdir <URI>
+    hadoop dfs -copyFromLocal <URI>
+    hadoop dfs -copyToLocal <URI>
+    hadoop dfs -chgrp hdfs <URI>
+    hadoop dfs -chown hdfs <URI>
+    hadoop dfs -chmod 777 <URI>
+
