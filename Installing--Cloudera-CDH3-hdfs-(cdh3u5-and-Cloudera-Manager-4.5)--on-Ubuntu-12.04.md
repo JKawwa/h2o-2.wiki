@@ -288,11 +288,38 @@ I was able to restart the mapred service after creating this. Interestingly when
     chown: changing ownership of 'hdfs://192.168.1.176     
         /mapred':org.apache.hadoop.security.AccessControlException: Non-super user cannot change owner.
 
-I had changed the local file permissions on the /home/cdh3 I created as the dir for all mapred related files (set in configuration when setting up the mapred service in cdh3). Not sure what chown and chgrp it should have, but I used "mapred" and "hadoop"
+at the top of the hdfs filesystem now:
+    hadoop dfs -ls /
+    drwxrwxrwx   - hdfs   supergroup          0 2013-02-14 12:12 /datasets
+    drwxr-xr-x   - hduser supergroup          0 2013-02-18 13:11 /mapred
+    drwxr-xr-x   - mapred supergroup          0 2013-02-18 13:12 /tmp
+ 
+    hadoop dfs -ls /tmp
+    drwxr-xr-x   - mapred supergroup          0 2013-02-18 13:12 /tmp/mapred
+
+#### Local file system permissions for the dirs that hold the mapred and hdfs files
+I had changed the local file permissions on the /home/cdh3 I created as the dir for all mapred related files (set in configuration when setting up the mapred service in cdh3). Not sure what chown and chgrp it should have, but I used "mapred" and "hadoop". I did a chmod 777 on that dir too. I guess I setup /home/cdh3 for both hdfs and mapred. Under that is dfs and mapred
  
     hduser@mr-0x6:~$ cd /home
     hduser@mr-0x6:/home$ ls -ltr | grep cdh3
     drwxrwxrwx  4 mapred  hadoop   4096 Feb 18 12:48 cdh3
+
+    hduser@mr-0x6:/home/cdh3$ ls -ltr
+    drwxr-xr-x 4 hdfs   hadoop 4096 Feb 14 11:33 dfs
+    drwxrwxrwx 3 mapred hadoop 4096 Feb 18 12:48 mapred
+
+    hduser@mr-0x6:/home/cdh3$ cd mapred
+    hduser@mr-0x6:/home/cdh3/mapred$ ls -ltr
+    drwxr-xr-x 7 mapred hadoop 4096 Feb 18 13:12 local
+
+    hduser@mr-0x6:/home/cdh3/mapred/local$ ls -ltr
+    drwxr-xr-x 2 mapred mapred 4096 Feb 18 12:48 userlogs
+    drwx------ 2 mapred mapred 4096 Feb 18 13:12 ttprivate
+    drwxr-xr-x 2 mapred mapred 4096 Feb 18 13:12 tt_log_tmp
+    drwxr-xr-x 2 mapred mapred 4096 Feb 18 13:12 toBeDeleted
+    drwxr-xr-x 2 mapred mapred 4096 Feb 18 13:12 taskTracker
+
+
 
 #### Example hadoop command line. (changed to hdfs dfs in CDH4)
 
