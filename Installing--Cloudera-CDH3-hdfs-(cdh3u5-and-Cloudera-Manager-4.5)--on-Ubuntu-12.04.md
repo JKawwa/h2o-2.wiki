@@ -267,6 +267,32 @@ vi /etc/alternatives/hadoop-0.20.2-conf/core-site.xml to look like this. Replace
       </property>
     </configuration>
 
+### Security issues when starting the mapred service
+
+Apparently /mapred is needed in the hdfs filesystem
+
+I had usergroup exceptions reported in the logs when trying to start mapred service. Finally I made myself hduser, and created /mapred, which ended up with these permissions:
+
+    hadoop dfs -mkdir /mapred
+    hadoop dfs -ls /
+        drwxr-xr-x   - hduser supergroup          0 2013-02-18 13:11 /mapred
+
+hduser had these groups permission on the client machine (my laptop) that had cdh3 installed but was not part of the cluster:
+
+    hduser@Kevin-Ubuntu4:~$ groups hduser
+        hduser : hduser sudo kevin 0xdiag hadoop hdfs mapred mapr
+
+I was able to restart the mapred service after creating this. Interestingly when I did the mkdir, it created with group supergroup. It wouldn't let me change ownder without being a "superuser" (is that local su, or a member of hdfs supergroup?)
+
+    hduser@Kevin-Ubuntu4:~$ hadoop dfs -chown mapred /mapred
+    chown: changing ownership of 'hdfs://192.168.1.176     
+        /mapred':org.apache.hadoop.security.AccessControlException: Non-super user cannot change owner.
+
+I had changed the local file permissions on the /home/cdh3 I created as the dir for all mapred related files (set in configuration when setting up the mapred service in cdh3). Not sure what chown and chgrp it should have, but I used "mapred" and "hadoop"
+ 
+    hduser@mr-0x6:~$ cd /home
+    hduser@mr-0x6:/home$ ls -ltr | grep cdh3
+    drwxrwxrwx  4 mapred  hadoop   4096 Feb 18 12:48 cdh3
 
 #### Example hadoop command line. (changed to hdfs dfs in CDH4)
 
