@@ -37,11 +37,15 @@ If you have multiple internet interfaces you will be prompted for -ip
 ## Launch with HDFS
   
      parameters: 
-       -hdfs -hdfs_version -hdfs_root
+       -hdfs=<namenode URI> -hdfs_version=<version> -hdfs_config=<file>
+
+     hdfs_config is normally not required. It is used for passing a subset of the hadoop core-site.xml for situations that need extra information to hadoop. Typically this is the "client" level of information
 
     1. Input the following command in your terminal window 
-       java -Xmx1g -jar h2o.jar -hdfs hdfs://192.168.1.151 -hdfs_version cdh4 -hdfs_root /datasets 
+       (There is a current issue where the parameter name and argument need to be connected by '=' not space)
+       java -Xmx1g -jar h2o.jar -hdfs=hdfs://192.168.1.151 -hdfs_version=cdh4
        Note: The h2o.jar should look like this h2o-12.29.10-121812.jar
+       Note: If the h2o is not the default, it should be added to the -hdfs argument as :<port_number>
 
     2. The terminal should respond with the following 
        [h2o] HTTP listening on port: 54321, UDP port: 54322, TCP port: 54323
