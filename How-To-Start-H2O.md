@@ -53,7 +53,6 @@ If you have multiple internet interfaces you will be prompted for -ip
        Nov 28, 2012 3:41:25 PM org.apache.hadoop.util.NativeCodeLoader <clinit>
        WARNING: Unable to load native-hadoop library for your platform... using builtin-java classes where 
        applicable
-       [h2o,hdfs] hdfs://192.168.1.151/datasets loaded 51 keys
        [h2o] Paxos Cloud of size 1 formed: [/192.168.1.90:54321]
 
     3. Open browser to <code>http://localhost:54321/</code> and start playing with your data!
