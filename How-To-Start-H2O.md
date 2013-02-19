@@ -128,12 +128,8 @@ You will want to make sure the **--port** is an unused port, and the three addre
 If you have aggressive firewalling, either hardware or software, you may need to open the ports used. 
 
 
-
-If the **-hdfs** arg is used, then the **-hdfs_version** and **-hdfs_root** must also be given.
-H2O supports cdh4 and mapr. Other vanilla hadoop hdfs distributions should also work
-(UPDATE: what are the exact args?)
-
-**-hdfs_root** is interrogated at h2o boot time, for files that get keys that point to them for possible loading. If the -hdfs arg is used, and the ip address doesn't exist, or the hdfs_root doesn't exist, or there are other problems with hdfs accessiblity, h2o will report problems and not start. 
-
+If the **-hdfs** arg is used, then the **-hdfs_version** must also be given.
+H2O supports cdh3u5, 0.20.1, cdh4, mapr and others.
+ 
 
 Not all errors in h2o are currently reported to the browser. Some show up in the stdout and more likely the stderr. Both files should be examined for information.
