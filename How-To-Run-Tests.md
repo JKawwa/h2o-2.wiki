@@ -158,6 +158,10 @@ Then easy_install should work:
 
     easy_install paramiko
 
+There are also precompiled binaries from 2011 here, which should be fine?
+http://blog.victorjabur.com/2011/06/08/modules-python-library-compiled-for-windows-32-and-64-unofficial-windows-binaries-for-python/
+
+
 Otherwise may need to do this:
 
     Download paramiko package from: http://www.lag.net/paramiko/
