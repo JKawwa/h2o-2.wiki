@@ -26,4 +26,5 @@ For example (be aware of fact that the machine can be changed in the future):
         python test_cloud_static.py -cj ec2-hosts-r-*.json
 
 5. To terminate machines run:
+
         python ec2_cmd terminate --hosts ec2-hosts-*.json
