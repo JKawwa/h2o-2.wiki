@@ -170,7 +170,8 @@ Otherwise may need to do this:
 
 
 ### Verify the versions of your python packages
-at the command line (Using cmd window in windows should work, if you did a windows python install correctly with PATH environment variable updated) 
+
+At the command line (Using cmd window in windows should work, if you did a windows python install correctly with PATH environment variable updated) 
 
     pip freeze
 
@@ -180,15 +181,6 @@ returns on my windows machine. pcrypto was installed as a dependency for paramik
     psutil==0.6.1
     pycrypto==2.6
     requests=0.14.2
-
-Apparently we currently have a dependency on requests 0.14.2. Latest should be okay for others
-(should fix the dependency)
-
-    easy_install requests==0.14.2
-
-On Centos, apparently it needs to go back to 0.14.1 ... 0.14.2 fails
-
-    easy_install requests==0.14.2
 
 You can uninstall a package:
 
