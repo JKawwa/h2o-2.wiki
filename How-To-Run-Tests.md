@@ -244,11 +244,11 @@ build_cloud() inside a tests specifies how many jvms are built on the local host
 
 After that, you can explore tests in these dirs:
 
-    hexbase/py/testdir_single_jvm
+    h2o/py/testdir_single_jvm
 
-    hexbase/py/testdir_multi_jvm
+    h2o/py/testdir_multi_jvm
 
-    hexbase/py/testdir_hosts
+    h2o/py/testdir_hosts
 
 The tests in testdir_single_jvm all create a single jvm on the local host.
 
