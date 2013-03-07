@@ -87,7 +87,7 @@ Then use "easy_install requests" for instance, to install whatever packages are 
 They will be
 - requests
 - psutil (or install http://www.lfd.uci.edu/~gohlke/pythonlibs/#psutil if fails)
-- paramiko
+- paramiko. Most people won't need ** Paramiko is only used for multi-machine tests, and probably only at 0xdata!**
 - maybe one or two more... you'll be able to tell, trying to run test.py
 
 ### Just fixed so we are compatible with latest 'requests' now, not old rev
@@ -119,7 +119,7 @@ To install pip if you want:
 or as root:
    easy_install pip
 
-
+### Paramiko is only used for multi-machine testing at 0xdata. Most people won't need.
 ### Issues that might happen with paramiko (compiling)
 psutil and paramiko may require easy_install to do some compilation, so you should have gcc installed. If you are on windows and don't want to deal with having a compiler available, there is a binary for psutil available from google that can be used that works. paramiko is unix specific for doing ssh/ftp to remote machines for multi-machine testing. We only support that in a linux/unix/mac environment.
 
