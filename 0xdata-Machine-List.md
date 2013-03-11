@@ -1,9 +1,13 @@
 External ip addresses:
 DemoURL 50.0.250.3
 
-### Current Centos 6.3 boxes
+### Current Centos 6.4 (Final) boxes
+linux kernel 2.6.32-358.0.1.el6.x86_64
 
-HP DL380
+HP DL380 G4
+
+Two cpus per server, 1 core per cpu. 2 threads per cpu.
+90nm?
 
     processor	: 3
     vendor_id	: GenuineIntel
@@ -12,7 +16,7 @@ HP DL380
     model name	: Intel(R) Xeon(TM) CPU 3.20GHz
     stepping	: 3
     cpu MHz	: 3200.000
-    cache size	: 2048 KB
+    cache size	: 2048 KB (shared L2? no L3)
 
 
 
@@ -25,9 +29,11 @@ HP DL380
 
 Each have 12GB dram.
 hdfs/mapreduce CDH4 cluster exists here.
-h2o "hdfs_version='cdh4"
-h2o "-hdfs=hdfs://192.168.1.151"
-default hdfs ports for namenode.
+
+    h2o "hdfs_version='cdh4"
+    h2o "-hdfs=hdfs://192.168.1.151"
+
+    default hdfs ports for namenode.
 
 cloudera manager: point browser to 192.168.1.151:7180
 (admin/admin)
@@ -68,10 +74,9 @@ both java and javac
     javac 1.6.0_24
  
 
-Sun Oracle java 1.6 is installed and visible with 
+Sun Oracle java 1.6 is installed, but not used. Can be selected. Visible with 
 
     rpm -qa  | grep jdk
-
 
     alternatives --config java
     alternatives --config javac
