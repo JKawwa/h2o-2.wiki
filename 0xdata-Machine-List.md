@@ -4,6 +4,7 @@ DemoURL 50.0.250.3
 ### Ubuntu 12.04 LTS boxes
 
 192.168.1.171-175: Intel(R) Core(TM) i5-3550 CPU @ 3.30GHz
+
 192.168.1.176-180: Intel(R) Core(TM) i7-3770 CPU @ 3.40GHz
 
 oracle 1.7 java is installed via ppa in the repo
