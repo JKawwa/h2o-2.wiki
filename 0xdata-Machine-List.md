@@ -105,5 +105,7 @@ There is a jenkins installed at http://192.168.1.171:8080
 
 ### Snowball is the Windows Server which is being used as DHCP and DNS box.
 
-### 192.168.1.99 is the new "Black Knight" 2.5G and 5G access point (admin/admin)
+### Wireless Access Points
+
+192.168.1.99 is the new "Black Knight" 2.5G and 5G access point (admin/admin)
 HEXADATA_2G and HEXDATA_5G SSIDs.
