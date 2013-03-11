@@ -125,7 +125,7 @@ hdfs dirs are in /home/cdh3
     192.168.1.179
     192.168.1.180
 
-# i5 cluster
+### i5 cluster
 All have 32GB dram 3+ghz i5. 4 cores/4 threads. /home disk (RE4) is identical to the i7 machines. 250GB RE3
 /home/0xdiag/datasets should be used for datasets.
 192.168.1.171 only has one 1TB disk, slightly slower.
