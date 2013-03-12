@@ -16,16 +16,19 @@ cloudera manager: point browser to 192.168.1.151:7180
 
 hdfs dirs are in /home/data/5 and /home/data/mapred.
 
-### cdh3u5 cluster (i7 cluster)
-All have 32GB dram. 3+ghz i7. 4 cores/ 8 threads. 250GB (RE4) system disk. 
-1TB disk (RE4 for /home and /home2)
-hdfs dirs are in /home/cdh3
-    
-    192.168.1.176
-    192.168.1.177
-    192.168.1.178
-    192.168.1.179
-    192.168.1.180
+### cdh3u5 cluster 
+hdfs/mapreduce CDH4 cluster exists here.
+
+    h2o "hdfs_version='cdh3u5"
+    h2o "-hdfs=hdfs://192.168.1.176"
+
+    default hdfs ports for namenode.
+
+
+cloudera manager: point browser to 192.168.1.176:7180
+(admin/admin)
+
+hdfs dirs are in /home/cdh3/dfs and /home/cdh3/mapred
 
 ### i5 cluster
 All have 32GB dram 3+ghz i5. 4 cores/4 threads. /home disk (RE4) is identical to the i7 machines. 250GB RE3
@@ -38,6 +41,16 @@ All have 32GB dram 3+ghz i5. 4 cores/4 threads. /home disk (RE4) is identical to
     192.168.1.174
     192.168.1.175
 
+### i7 cluster
+All have 32GB dram. 3+ghz i7. 4 cores/ 8 threads. 250GB (RE4) system disk. 
+1TB disk (RE4 for /home and /home2)
+hdfs dirs are in /home/cdh3
+    
+    192.168.1.176
+    192.168.1.177
+    192.168.1.178
+    192.168.1.179
+    192.168.1.180
   
 
 ### jenkins
