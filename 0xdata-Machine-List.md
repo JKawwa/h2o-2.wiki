@@ -1,6 +1,57 @@
 External ip addresses:
 DemoURL 50.0.250.3
 
+
+### cdh4 cluster
+hdfs/mapreduce CDH4 cluster exists here.
+
+    h2o "hdfs_version='cdh4"
+    h2o "-hdfs=hdfs://192.168.1.151"
+
+    default hdfs ports for namenode.
+
+
+cloudera manager: point browser to 192.168.1.151:7180
+(admin/admin)
+
+hdfs dirs are in /home/data/5 and /home/data/mapred.
+
+### cdh3u5 cluster (i7 cluster)
+All have 32GB dram. 3+ghz i7. 4 cores/ 8 threads. 250GB (RE4) system disk. 
+1TB disk (RE4 for /home and /home2)
+hdfs dirs are in /home/cdh3
+    
+    192.168.1.176
+    192.168.1.177
+    192.168.1.178
+    192.168.1.179
+    192.168.1.180
+
+### i5 cluster
+All have 32GB dram 3+ghz i5. 4 cores/4 threads. /home disk (RE4) is identical to the i7 machines. 250GB RE3
+/home/0xdiag/datasets should be used for datasets.
+192.168.1.171 only has one 1TB disk, slightly slower.
+
+    192.168.1.171
+    192.168.1.172
+    192.168.1.173
+    192.168.1.174
+    192.168.1.175
+
+  
+
+### jenkins
+There is a jenkins installed at http://192.168.1.150:8080
+There is a jenkins installed at http://192.168.1.171:8080
+
+### Snowball is the Windows Server which is being used as DHCP and DNS box.
+192.168.1.200
+
+### Wireless Access Points
+
+192.168.1.99 is the new "Black Knight" 2.5G and 5G access point (admin/admin)
+HEXADATA_2G and HEXDATA_5G SSIDs.
+
 ### Ubuntu 12.04 LTS boxes
 
 192.168.1.171-175: Intel(R) Core(TM) i5-3550 CPU @ 3.30GHz
@@ -99,53 +150,3 @@ Sun Oracle java 1.6 is installed/available, but not used as default. Can be sele
     alternatives --config java
     alternatives --config javac
 
-
-### cdh4 cluster
-hdfs/mapreduce CDH4 cluster exists here.
-
-    h2o "hdfs_version='cdh4"
-    h2o "-hdfs=hdfs://192.168.1.151"
-
-    default hdfs ports for namenode.
-
-
-cloudera manager: point browser to 192.168.1.151:7180
-(admin/admin)
-
-hdfs dirs are in /home/data/5 and /home/data/mapred.
-
-### cdh3u5 cluster (i7 cluster)
-All have 32GB dram. 3+ghz i7. 4 cores/ 8 threads. 250GB (RE4) system disk. 
-1TB disk (RE4 for /home and /home2)
-hdfs dirs are in /home/cdh3
-    
-    192.168.1.176
-    192.168.1.177
-    192.168.1.178
-    192.168.1.179
-    192.168.1.180
-
-### i5 cluster
-All have 32GB dram 3+ghz i5. 4 cores/4 threads. /home disk (RE4) is identical to the i7 machines. 250GB RE3
-/home/0xdiag/datasets should be used for datasets.
-192.168.1.171 only has one 1TB disk, slightly slower.
-
-    192.168.1.171
-    192.168.1.172
-    192.168.1.173
-    192.168.1.174
-    192.168.1.175
-
-  
-
-### jenkins
-There is a jenkins installed at http://192.168.1.150:8080
-There is a jenkins installed at http://192.168.1.171:8080
-
-### Snowball is the Windows Server which is being used as DHCP and DNS box.
-192.168.1.200
-
-### Wireless Access Points
-
-192.168.1.99 is the new "Black Knight" 2.5G and 5G access point (admin/admin)
-HEXADATA_2G and HEXDATA_5G SSIDs.
