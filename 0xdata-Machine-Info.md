@@ -1,6 +1,12 @@
 External ip addresses:
 DemoURL 50.0.250.3
 
+### Snowball is the Windows Server which is being used as DHCP and DNS box.
+192.168.1.200
+
+### Wireless Access Points
+192.168.1.99 is the new "Black Knight" 2.5G and 5G access point (admin/admin)
+HEXADATA_2G and HEXDATA_5G SSIDs.
 
 ### cdh4 cluster
 hdfs/mapreduce CDH4 cluster exists here.
@@ -81,14 +87,6 @@ Each have 12GB dram.
 ### jenkins
 There is a jenkins installed at http://192.168.1.150:8080
 There is a jenkins installed at http://192.168.1.171:8080
-
-### Snowball is the Windows Server which is being used as DHCP and DNS box.
-192.168.1.200
-
-### Wireless Access Points
-
-192.168.1.99 is the new "Black Knight" 2.5G and 5G access point (admin/admin)
-HEXADATA_2G and HEXDATA_5G SSIDs.
 
 ### Ubuntu 12.04 LTS boxes
 
