@@ -11,7 +11,7 @@ hdfs/mapreduce CDH4 cluster exists here.
     default hdfs ports for namenode.
 
 
-cloudera manager: point browser to 192.168.1.151:7180
+cloudera manager: point browser to http://192.168.1.151:7180
 (admin/admin)
 
 hdfs dirs are in /home/data/5 and /home/data/mapred.
@@ -25,7 +25,7 @@ hdfs/mapreduce CDH4 cluster exists here.
     default hdfs ports for namenode.
 
 
-cloudera manager: point browser to 192.168.1.176:7180
+cloudera manager: point browser to http://192.168.1.176:7180
 (admin/admin)
 
 hdfs dirs are in /home/cdh3/dfs and /home/cdh3/mapred
@@ -51,6 +51,31 @@ hdfs dirs are in /home/cdh3
     192.168.1.178
     192.168.1.179
     192.168.1.180
+
+### HP DL380 G4 (Centos) Cluster
+
+Two cpus per server, 1 core per cpu. 2 threads per cpu.
+90nm?
+
+    processor	: 3
+    vendor_id	: GenuineIntel
+    cpu family	: 15
+    model	: 4
+    model name	: Intel(R) Xeon(TM) CPU 3.20GHz
+    stepping	: 3
+    cpu MHz	: 3200.000
+    cache size	: 2048 KB (shared L2? no L3?)
+
+
+
+    192.168.1.150
+    192.168.1.151
+    192.168.1.152
+    192.168.1.153
+    192.168.1.154
+    192.168.1.155
+
+Each have 12GB dram.
   
 
 ### jenkins
@@ -97,30 +122,7 @@ It's possible to go backwards or forwards with these installers and apt-get inst
 ### HP DL380 G4 Centos 6.4 boxes
 linux kernel 2.6.32-358.0.1.el6.x86_64
 
-HP DL380 G4
 
-Two cpus per server, 1 core per cpu. 2 threads per cpu.
-90nm?
-
-    processor	: 3
-    vendor_id	: GenuineIntel
-    cpu family	: 15
-    model	: 4
-    model name	: Intel(R) Xeon(TM) CPU 3.20GHz
-    stepping	: 3
-    cpu MHz	: 3200.000
-    cache size	: 2048 KB (shared L2? no L3?)
-
-
-
-    192.168.1.150
-    192.168.1.151
-    192.168.1.152
-    192.168.1.153
-    192.168.1.154
-    192.168.1.155
-
-Each have 12GB dram.
 
 The openjdk 1.6 is cleanly installed with yum
 both java and javac
