@@ -13,6 +13,7 @@ For TCP stack tuning see here:
 * http://fasterdata.es.net/TCP-tuning/
  
 Simple option for increasing OS TCP buffers:
+
     sudo sysctl -w net.core.rmem_max="16777216" 
     sudo sysctl -w net.core.wmem_max="16777216"  
     sudo sysctl -w net.ipv4.tcp_rmem="4096 87380 16777216"  
