@@ -1,21 +1,25 @@
 ### Assumption
 The assumption is you want to be able to run tests on your laptop. While you'll be able to do something with just 4GB dram, typically you'll want 16GB to run big RF tests. Since we chunk data at 1Mbyte boundaries, chunk boundaries are interesting, and we tend to run with larger datasets, and some bugs only show up with larger datasets.
 
-That said, you can also just run h2o.jars on 192.168.1.151-154, or newer/faster 192.168.1.171-175
-Those 17* machines are modern 4-core i5s, with 32 GB dram. You can add a user account.
+That said, you can also just run h2o.jars on 192.168.1.151-154, or newer/faster 192.168.1.171-180.
+The 171-175 machines are modern 4-core i5s, with 32 GB dram, the 176-180 are 8 thread, 4 core, i7s. You can add a user account.
 
 Many people just copy jars to other machines, and start a H2O cloud, and then use the browser to do testing. This assumes you want to do junit and python testing. (no details on writing junit tests.
 
 ### get setup with git
 typically you'll want to put the ssh key of your machine in the git profile.
 
+Install git from here:
     https://help.github.com/articles/set-up-git
 
+If you don't want to always type in passwords when pulling from git:
     https://help.github.com/articles/generating-ssh-keys
 
 This will create 'h2o' dir (legacy: was hexbase?)
 
     git clone git@github.com:0xdata/h2o.git
+or thru http
+    git clone https://github.com/0xdata/h2o.git
 
 datasets can be slow to pull. we don't update it often.
 
@@ -48,26 +52,30 @@ http://www3.ntu.edu.sg/home/ehchua/programming/howto/JDK_Howto.html#zz-1.
 We use some features in unittest that are not available in python 2.6
 so you need python 2.7.
 
-on ubuntu
+#### on ubuntu
 
     sudo apt-get install python-setuptools python-dev build-essential
 
-on mac
-
-    tbd
-
-on windows 
-
-    they provide an msi
-
-#### Centos details
-Note that centos requires python 2.6 as default. There are instructions elsewhere if you need to install both 2.7 and 2.6 on a centos machine. No one should be using centos? so no problems.
-
-#### Mac details
+#### on Mac
 mac os x may already have python 2.7. Snow Leopard may only be python 2.6.
 I've not done python on a Mac, but here's a recent page that seems to cover the bases:
 
     http://wolfpaulus.com/journal/mac/installing_python_osx
+    mac os x comes with python 2.7 already installed?
+
+#### on Windows 
+
+    Check if your os is 32-bit or 64-bit. Windows 7 has this in control panel, system ...
+
+    get the right one (python 2.7.3 and 32 or 64-bit) from http://www.python.org/getit/
+    ie.  
+    http://www.python.org/ftp/python/2.7.3/python-2.7.3.amd64.msi or 
+    http://www.python.org/ftp/python/2.7.3/python-2.7.3.msi
+
+
+#### Centos details
+Centos requires python 2.6 as default. There are instructions on another h2o wiki page if you need to install both 2.7 and 2.6 on a centos machine. python 2.7 is already installed on the 0xdata centos machines, and should be the default if you execute "python" at the command line. Python 2.6 is still on those machines, with a path that yum apparently is satisfied with.
+
 
 ### Install easy_install
 Install Setup Tools (this includes easy_install)
@@ -79,15 +87,36 @@ Download the egg file for your version of python (for this example, 2.7) from th
 To install setup tools just run the egg file like any other shell script:
 
     sudo sh setuptools-0.6c11-py2.7.egg
+For windows, you can download the setuptools*exe for python 2.7 at that link and install it.
+i.e 
+    http://pypi.python.org/packages/2.7/s/setuptools/setuptools-0.6c11.win32-py2.7.exe
 
-We use easy_install for maintaining python packages.
+Looks like you need to add the path to the install dir (C:\Python27) to PATH 
 
-Then use "easy_install requests" for instance, to install whatever packages are missing when you try running the first tests.
+Open the Command Prompt
+Goto your Start Menu. Start > All Programs > Accessories > Command Prompt
+
+Type into the Command Prompt window:
+
+    set path=%path%;C:\Python27\
+    set path=%path%;C:\Python27\scripts
+
+And hit enter.
+You only need to do this once and never again. Read about it here: http://docs.python.org/tutorial/interpreter.html
+
+    python --version
+
+should now return the python version.
+"easy_install.exe" is in the scripts dir on windows.
+
+We use easy_install for maintaining python packages. 
+
+Then use "easy_install requests" for instance, to install whatever packages are missing when you try running the first tests. 
 
 They will be
 - requests
 - psutil (or install http://www.lfd.uci.edu/~gohlke/pythonlibs/#psutil if fails)
-- paramiko. Most people won't need ** Paramiko is only used for multi-machine tests, and probably only at 0xdata!**
+- paramiko. Most people won't need ** Paramiko is only used for multi-machine tests, and probably only at 0xdata!** I hand mingw gcc installed on windows, and paramiko/pycrypto successfully installed via "easy_install paramiko"
 - maybe one or two more... you'll be able to tell, trying to run test.py
 
 ### Just fixed so we are compatible with latest 'requests' now, not old rev
