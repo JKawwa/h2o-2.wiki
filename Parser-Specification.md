@@ -5,9 +5,11 @@ Logistic regression may limit the values in output classes. Random Forest may li
 
 Parsing decides how many columns a dataset has, whether the columns are numbers or strings, handles missing values, handles incorrect values for a column, and extracts column labels from an optional header row.
 
-After a parse, columns with entries that got default values or NA will be identified in red in the browser output, and counts of rows if there is a large number.
+After a Parse, columns with entries that got default values or NA will be identified by "num_missing_values" in the result of an Inspect.
 
 Some algorithms will ignore parsed rows that have missing values. (RF). (NEED TO CLARIFY THIS)
+Some algorithms will ignore columns that are all the same value.
+In some cases, H2O will translate a column to all NA's, if it has mixed strings and numbers (likely error).
 
 # Row format
 A row is a sequence of tokens separated by {SEP} characters, terminated with a CR, CR LF, or LF line ending.
