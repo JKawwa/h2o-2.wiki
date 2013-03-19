@@ -1,5 +1,8 @@
 #H2O and S3
 
+## S3 general information
+* S3 bucket name should not contain underscore 
+
 ## S3 command line parameters
 * `--aws_credentials` - define a location of file with AWS access credentials (access key and secret key)
      
