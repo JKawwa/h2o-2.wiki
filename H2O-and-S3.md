@@ -14,24 +14,25 @@ The `AwsCredentials.properties` should have following format:
     accessKey=<put here your access key>
     secretKey=<put here your secret key>
 
-## S3N via Hadoop
-From netflix comunication:
-```none
-Antonio,
-As it turns out - core-site.xml is pointing to hdfs://<namenode>:port & that's taking precedence.
+## Access S3N via Hadoop HDFS
 
-1. We have made some changes to bypass default fs in that configuration -
-
-Here's the latest drop:
- https://www.dropbox.com/s/9w8tqeqvi1o31h9/h2o-13.17.38-021113.jar
-Use same commandline as before
-
-Alternatively:
-
-2. Using hdfs as the default filesystem (which seems to be what core-site.xml is pointing to)
-    In which case we can pass:
-         -hdfs=hdfs://10.78.14.235:9000
-         -hdfs_version=0.20.2
-
-3. If security keys are in the core-site.xml use credentials to create the aws.properties with the keys.
+1. setup core-site.xml according Hadoop help http://wiki.apache.org/hadoop/AmazonS3
 ```
+<property>
+  <name>fs.default.name</name>
+  <value>s3://BUCKET</value>
+</property>
+
+<property>
+  <name>fs.s3.awsAccessKeyId</name>
+  <value>ID</value>
+</property>
+
+<property>
+  <name>fs.s3.awsSecretAccessKey</name>
+  <value>SECRET</value>
+</property>
+```
+For S3N please replace s3 by s3n.
+
+2. Append the following options to H2O command line: `-hdfs=hdfs://10.78.14.235:9000 -hdfs_version=0.20.2`:
