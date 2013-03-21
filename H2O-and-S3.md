@@ -36,3 +36,33 @@ The `AwsCredentials.properties` should have following format:
 For S3N please replace s3 by s3n.
 
 2. Append the following options to H2O command line: `-hdfs=hdfs://10.78.14.235:9000 -hdfs_version=0.20.2`:
+
+
+### The simplest to make s3n work 
+  java -Xmx4g -jar target/h2o.jar --hdfs_config=core-site.xml 
+and core-site.xml looks like this:
+
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+
+<!-- Put site-specific property overrides in this file. -->
+
+<configuration>
+
+<property>
+  <name>fs.default.name</name>
+    <value>s3n://h2o-datasets</value>
+</property>
+
+	<property>
+	  <name>fs.s3n.awsAccessKeyId</name>
+      <value>ID</value>
+	</property>
+
+	<property>
+	  <name>fs.s3n.awsSecretAccessKey</name>
+      <value>Secret</value>
+	</property>
+</configuration>
+
+Import HDFS >> type s3n:// (you should see completion of buckets in s3 over hdfs)
