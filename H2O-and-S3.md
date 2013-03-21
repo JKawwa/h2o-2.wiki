@@ -42,6 +42,7 @@ For S3N please replace s3 by s3n.
   java -Xmx4g -jar target/h2o.jar --hdfs_config=core-site.xml 
 and core-site.xml looks like this:
 
+```
 <?xml version="1.0"?>
 <?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
 
@@ -64,5 +65,6 @@ and core-site.xml looks like this:
       <value>Secret</value>
 	</property>
 </configuration>
+```
 
 Import HDFS >> type s3n:// (you should see completion of buckets in s3 over hdfs)
