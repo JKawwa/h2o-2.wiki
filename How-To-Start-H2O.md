@@ -70,6 +70,8 @@ properties file format:
     accessKey=<access key>
     secretKey=<secret key>
 
+For more information about S3 over Hadoop see [H2O and S3](https://github.com/0xdata/h2o/wiki/H2O-and-S3) page.
+
   
 ##Starting Multiple Nodes 
 
