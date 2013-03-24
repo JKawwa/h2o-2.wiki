@@ -1,30 +1,57 @@
+Hi, here is overview of EC2 *manual* test execution. -michal.
+
 ###Required configuration
  - EC2 ssh key (mrjenkins_test.pem - accessible via AWS management of ask @michal)
  - EC2 API ID and KEY (also in AWS management console or ask @michal)
  - access to EC2 machine 
 
-###Steps
-1. Connect to an EC2 machine (because transfers inside AWS are much more faster than transfers from office)
-For example (be aware of fact that the machine can be changed in the future): 
+###EC2 steps
 
-        ssh -i ~/.ec2/keys/mrjenkins_test.pem ubuntu@ec2-184-73-55-110.compute-1.amazonaws.com
+For manual run of EC2 tests you need to connect to some of running EC2 instances. I use: ec2-184-73-55-110.compute-1.amazonaws.com (key was sent in 'ec2 info' email from me)
 
-2. Clone fresh version of H2O repository (if there is no existing version)
+    ssh -i ~/.ec2/keys/mrjenkins_test.pem hduser@ec2-184-73-55-110.compute-1.amazonaws.com
 
-        mkdir my_h2o_directory; cd my_h2o_directory
-        git clone git@github.com:0xdata/h2o.git
+hduser has password less ! sudo ! so you can create your own user or ask me.
 
-2. To create 5 EC2 instances execute command:
-    
-        cd py
-        python ec2_cmd create --instance 5
+Clone h2o repository (at EC2 cloning is fast)
 
-3. ec2_cmd produce file ec2-hosts-r-*.json which contains all information about EC2 _reservation_ (= 5 created machines). It is a regular hosts file which can be used by any hosts test.
+    git clone https://github.com/0xdata/h2o.git)
 
-4. Run EC2 test - for example, go to directory testdir_ec2 and run
-   
-        python test_cloud_static.py -cj ec2-hosts-r-*.json
+Go to h2o/py/ and create your 3/4/5... EC2 instances:
 
-5. To terminate machines run:
+    python ec2_cmd.py create --instance 5
 
-        python ec2_cmd terminate --hosts ec2-hosts-*.json
+The ec2_cmd command will produce file called: ec2-config-r-<some number>.json which is a description of EC2 hosts and follows the same structure as the host file used by tests.
+
+Run some tests from testdir_ec2, testdir_hosts, testdir_multi_jvm:
+
+    python testdir_ec2/test_rf_iris.py -cj ./ec2-config-r...json
+
+or build a cloud for manual testing
+
+    python testdir_ec2/test_cloud_static.py -cj ./ec2-config-r...json
+
+After your manual testing, or before leaving the office, you should terminate the instances
+
+    python ec2_cmd.py terminate --hosts ./ec2-config-r...json
+
+###S3
+
+Existing buckets (current state):
+
+    h2o-airlines (gzipped airlines data per year)
+    h2o-airlines-unpacked (all unzipped data per year + 12GB 1988-2008 file + 120GB file)
+    h2o-datasets (plus minus content of /home/0xdiag/datasets/)
+    h2o-smalldatasets (files from smalldatasets folder)
+
+To upload files into S3 please use S3 web management console (https://console.aws.amazon.com/s3/)
+or installed *s3cmd*:
+
+    s3cmd put iris.csv s3://h2o-datasets/bflmpsvz.csv
+
+More info about S3 via HDFS: https://github.com/0xdata/h2o/wiki/H2O-and-S3
+
+More info about running EC2 tests: https://github.com/0xdata/h2o/wiki/How-to-deploy-H2O-tests-on-EC2
+
+More info about our Jenkins tests:  https://github.com/0xdata/h2o-test
+
