@@ -5,6 +5,10 @@ Hi, here is overview of EC2 *manual* test execution. -michal.
  - EC2 API ID and KEY (also in AWS management console or ask @michal)
  - access to EC2 machine 
 
+Apparently it's setup for oracle java 1.6:
+/usr/lib/jvm/java-6-sun-1.6.0.38/jre/lib/jsse.jar'
+
+
 ###EC2 steps
 
 For manual run of EC2 tests you need to connect to some of running EC2 instances. I use: ec2-184-73-55-110.compute-1.amazonaws.com (key was sent in 'ec2 info' email from me)
