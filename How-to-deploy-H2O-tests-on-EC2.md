@@ -55,3 +55,48 @@ More info about running EC2 tests: https://github.com/0xdata/h2o/wiki/How-to-dep
 
 More info about our Jenkins tests:  https://github.com/0xdata/h2o-test
 
+### Useful hints when running tests
+Sometimes you'll notice an odd "browser" window that comes up if you don't (you can exit it, it's a text based browser thing..you'll notice it's pointing to the cloud status)
+not all tests pop a browser, but some do.
+
+For instance, this is useful in testdir_multi_jvm
+
+    py test_GLM_covtype20x_hosts.py -cj ../ec2-config-r-0023e27d.json -bd
+
+../ec2-config-r-0023e27d.json  is the ec2 config json that michal's stuff created for me when I created the instances with
+
+    python ec2_cmd.py create --instance 5
+
+Also, you can always do
+
+    python test.py -h
+
+to get the available args
+
+    Running: python test.py
+    usage: test.py [-h] [-bd] [-b] [-v] [-ip IP] [-cj CONFIG_JSON] [-dbg] [-rud]
+               [unittest_args [unittest_args ...]]
+
+ 
+
+    optional arguments:
+    -h, --help            show this help message and exit
+    -bd, --browse_disable
+                          Disable any web browser stuff. Needed for batch.
+                          nosetests and jenkins disable browser through other
+                          means already, so don't need
+    -b, --browse_json     Pops a browser to selected json equivalent urls.
+                          Selective. Also keeps test alive (and H2O alive) till
+                          you ctrl-c. Then should do clean exit
+    -v, --verbose         increased output
+    -ip IP, --ip IP       IP address to use for single host H2O with psutil
+                          control
+    -cj CONFIG_JSON, --config_json CONFIG_JSON
+                          Use this json format file to provide multi-host
+                          defaults. Overrides the default file
+                          pytest_config-<username>.json. These are used only if
+                          you do build_cloud_with_hosts()
+    -dbg, --debugger      Launch java processes with java debug attach
+                          mechanisms
+    -rud, --random_udp_drop
+                          Drop 20 pct. of the UDP packets at the receive side
