@@ -35,12 +35,12 @@ be hduser for the right permissions.
 <tt>username: hduser</tt>
 <tt>password: hduser</tt>
 
-Log into a node that's currently in the hdfs cluster
+Log into a node that's currently in the hdfs cluster. Or install the right hdfs client (cdh3u5 or cdh4) on your machine. I've done this for my ubuntu 12.04 laptop. Note the clients are version checked at the api level, so you have to have the right version for the target hdfs system.
 
 
-use  a hadoop fs command like:
+use  a hadoop dfs command like:
 
-<tt> hadoop fs -ls /datasets</tt>
+<tt> hadoop dfs -ls /datasets</tt>
 
 use CDH4 Free Edition (cloudera) hadoop fs commands. CDH3 is old. make sure you search for version 4 (CDH4)
 some subtleties change between Apache Hadoop and Cloudera. Make sure you look at CDH4 documentation.
