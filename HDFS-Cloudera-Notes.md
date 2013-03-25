@@ -1,11 +1,13 @@
 ### Using HDFS in H2O
 Versions: 0.20.0, cdh3, cdh4
+
 Default namenode port is: 8020, but version 0.20.0 can use port 54310
 
 ### Using HDFS
 To check the state of the Cloudera hdfs 
 
-http://192.168.1.151:7180
+http://192.168.1.151:7180  This is the cdh4 hdfs
+http://192.168.1.176:7180  This is the cdh3u5 hdfs
 
 <tt>username: admin</tt>
 
@@ -14,6 +16,10 @@ http://192.168.1.151:7180
 click thru on hdfs
 
     http://192.168.1.151:7180/cmf/services/4/status
+
+or
+
+    http://192.168.1.176:7180/cmf/services/4/status
 
 you should see everything listed as healthy and started
 notify kevin@0xdata.com if anything looks odd     
@@ -56,7 +62,11 @@ check the link above, but here's a taste:
 
 The File System (FS) shell includes various shell-like commands that directly interact with the Hadoop Distributed File System (HDFS) as well as other file systems that Hadoop supports, such as Local FS, HFTP FS, S3 FS, and others. The FS shell is invoked by:
 
-<tt>hadoop fs <args></tt>
+for cdh3u5:
+<tt>hadoop dfs <args></tt>
+
+for cdh4:
+<tt>hdfs dfs <args></tt>
 
 All FS shell commands take path URIs as arguments. The URI format is scheme://autority/path. For HDFS the scheme is hdfs, and for the Local FS the scheme is file. The scheme and authority are optional. If not specified, the default scheme specified in the configuration is used. An HDFS file or directory such as /parent/child can be specified as hdfs://namenodehost/parent/child or simply as /parent/child (given that your configuration is set to point to hdfs://namenodehost).
 
@@ -64,11 +74,11 @@ Most of the commands in FS shell behave like corresponding Unix commands. Differ
 
 <tt>copyFromLocal</tt>
 
-<tt>Usage: hadoop fs -copyFromLocal <localsrc> URI</tt>
+<tt>Usage: hadoop dfs -copyFromLocal <localsrc> URI</tt>
 
 Similar to put command, except that the source is restricted to a local file reference.
 copyToLocal
 
-Usage: <tt>hadoop fs -copyToLocal  URI <localdst></tt>
+Usage: <tt>hadoop dfs -copyToLocal  URI <localdst></tt>
 
 Similar to get command, except that the destination is restricted to a local file reference.
