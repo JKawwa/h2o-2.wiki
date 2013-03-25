@@ -15,7 +15,7 @@ hduser has password less ! sudo ! so you can create your own user or ask me.
 
 Clone h2o repository (at EC2 cloning is fast)
 
-    git clone https://github.com/0xdata/h2o.git)
+    git clone https://github.com/0xdata/h2o.git
 
 Go to h2o/py/ and create your 3/4/5... EC2 instances:
 
