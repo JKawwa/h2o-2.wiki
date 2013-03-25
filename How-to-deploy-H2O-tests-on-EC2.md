@@ -13,7 +13,7 @@ For manual run of EC2 tests you need to connect to some of running EC2 instances
 
 hduser has password less ! sudo ! so you can create your own user or ask me.
 
-Clone h2o repository (at EC2 cloning is fast)
+Clone h2o repository (at EC2 cloning is fast). There is not much space on / (do df). But if you go to /tmp and create /tmp/<username> you can clone there?
 
     git clone https://github.com/0xdata/h2o.git
 
