@@ -35,6 +35,27 @@ After your manual testing, or before leaving the office, you should terminate th
 
     python ec2_cmd.py terminate --hosts ./ec2-config-r...json
 
+### Detail on ec2_cmd.py args
+
+    $ py ec2_cmd.py -h
+    usage: ec2_cmd.py [-h] [--config CONFIG] [--instances INSTANCES] [--hosts HOSTS]
+                  {create,terminate,stop,reboot,start,distribute_h2o,start_h2o,stop_h2o,show_defaults}
+
+    H2O EC2 instances launcher
+
+    positional arguments:
+      {create,terminate,stop,reboot,start,distribute_h2o,start_h2o,stop_h2o,show_defaults}
+                          EC2 instances action
+
+    optional arguments:
+    -h, --help            show this help message and exit
+    --config CONFIG       Configuration file to configure NEW EC2 instances (if
+                          not specified default is used - see "show_defaults")
+    --instances INSTANCES
+                          Number of instances to launch
+    --hosts HOSTS         Hosts file describing existing "EXISTING" EC2
+                          instances
+
 ###S3
 
 Existing buckets (current state):
