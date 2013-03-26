@@ -149,6 +149,7 @@ or as root:
    easy_install pip
 
 ### Paramiko is only used for multi-machine testing at 0xdata. Most people won't need.
+
 ### Issues that might happen with paramiko (compiling)
 psutil and paramiko may require easy_install to do some compilation, so you should have gcc installed. If you are on windows and don't want to deal with having a compiler available, there is a binary for psutil available from google that can be used that works. paramiko is unix specific for doing ssh/ftp to remote machines for multi-machine testing. We only support that in a linux/unix/mac environment.
 
@@ -165,8 +166,13 @@ Paramiko on windows apparently can work:
 
     http://vijaymurthy.blogspot.com/2011/03/installing-paramiko-for-windows.html
 
+I have done windows by installing the mingw gcc but that's a lengthy install. It's faster to install the PyCrypto executable as described in the prior link. MAKE SURE YOU PICK THE RIGHT binary..for example you want python 2.7 and windows 32 bit or 64 bit...from here. Cliffc has shown this works on a 32-bit windows machine.
 
-That link points to places to download installs, rather than builds, so maybe works without a compile. As he notes you pick the right version: python 2.7/64.bit which you should have installed. Verify that you really have that python with just this at the commandline:
+    http://www.voidspace.org.uk/python/modules.shtml#pycrypto
+
+You should then be able to do "easy_install paramiko" and no compile should be needed.
+
+To make sure you have the right version of python, type this at the commandline (windows: run cmd). (not cygwin!)
 
     python
 
@@ -174,28 +180,27 @@ you'll get back something like this (windows example)
 
     Python 2.7.3 (default, Apr 10 2012, 23:24:47) [MSC v.1500 64 bit (AMD64)] on win32
 
-### installing paramiko on windows, apparently pre-compiled binaries are available
+
+### installing paramiko on windows, pre-compiled PyCrypto binaries are available
 	
-Here's another suggestion from http://stackoverflow.com/questions/2964658/installing-paramiko-on-windows
+There are precompiled binaries from 2011 here, which should be fine?
 
-Apparently this worked on windows 7
+    http://blog.victorjabur.com/2011/06/08/modules-python-library-compiled-for-windows-32-and-64-unofficial-windows-binaries-for-python/
 
-    Download 64bit PyCrypto installation package from: 
-    http://www.dragffy.com/posts/ython-pycrypto-2-4-1-32-and-64-bit-windows-32x64-amdintel-installers
 
 Then easy_install should work:
 
     easy_install paramiko
-
-There are also precompiled binaries from 2011 here, which should be fine?
-http://blog.victorjabur.com/2011/06/08/modules-python-library-compiled-for-windows-32-and-64-unofficial-windows-binaries-for-python/
-
 
 Otherwise may need to do this:
 
     Download paramiko package from: http://www.lag.net/paramiko/
     extract paramiko package
     start a command line terminal from the extracted paramiko package, run "python setup.py install"
+
+I'm leaving an old stackoverflow post here for reference to the windows issues, but you shouldn't have to look here:
+
+    http://stackoverflow.com/questions/2964658/installing-paramiko-on-windows
 
 
 ### Verify the versions of your python packages
