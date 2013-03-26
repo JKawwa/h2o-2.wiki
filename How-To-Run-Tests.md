@@ -225,7 +225,9 @@ Otherwise may need to do this:
 
     Download paramiko package from: http://www.lag.net/paramiko/
     extract paramiko package
-    start a command line terminal from the extracted paramiko package, run "python setup.py install"
+    start a command line terminal from the extracted paramiko package, run "python setup.py install". 
+
+I've never had to do this, but it's the standard low level way to install a package distribution.
 
 I'm leaving an old stackoverflow post here for reference to the windows issues, but you shouldn't have to look here:
 
