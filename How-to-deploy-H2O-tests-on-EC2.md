@@ -9,7 +9,7 @@ Apparently it's setup for oracle java 1.6:
 /usr/lib/jvm/java-6-sun-1.6.0.38/jre/lib/jsse.jar
 
 ### Pro Tip
-Once you get used to knowing what files are where, use pattern matching regex's freely, so minimize typing
+Once you get used to knowing what files are where, use pattern matching regex's freely, so minimize typing.
 Just make sure patterns match one thing. And end your python patterns with .py so you don't match the .pyc files python creates. For example, when I'm in testdir_multi_jvm:
 
     ../jy *browser*py -cj ../*1824*json
