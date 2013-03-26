@@ -93,6 +93,7 @@ i.e
 
     http://pypi.python.org/packages/2.7/s/setuptools/setuptools-0.6c11.win32-py2.7.exe
 
+####Windows issues with path and finding python and easy_install from the cmd prompt.
 You may need to add the path to the install dir (C:\Python27) to PATH, if typing 'python" at the cmd commandline results in 'python not found'. 
 
 Windows has a built-in dialog for changing environment variables (following guide applies to XP classical view): Right-click the icon for your machine (usually located on your Desktop and called “My Computer”) and choose Properties there. Then, open the Advanced tab and click the Environment Variables button.
@@ -104,6 +105,7 @@ In short, your path is:
 In this dialog, you can add or modify User and System variables. To change System variables, you need non-restricted access to your machine (i.e. Administrator rights).
 
 Another way of adding variables to your environment is using the set command:
+
     Open the Command Prompt
     Goto your Start Menu. Start > All Programs > Accessories > Command Prompt
 
