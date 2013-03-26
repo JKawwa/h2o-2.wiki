@@ -125,7 +125,7 @@ There are microsoft links at that page with more detail.
 
 should now return the python version.
 
-"easy_install.exe" is in the scripts dir on windows.
+"easy_install.exe" is in the scripts dir on windows. When you type 'easy_install' windows should find it. So should linux systems.
 
 We use easy_install for maintaining python packages. 
 
