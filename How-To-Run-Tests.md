@@ -122,7 +122,9 @@ Type into the Command Prompt window:
     set path=%path%;C:\Python27\scripts
 
 And hit enter.  The above method may not be sticky and you may need to set the windows environment 
-To make this setting permanent, you could add the corresponding command line to your autoexec.bat. msconfig is a graphical interface to this file. This info is from:
+To make this setting permanent, you could add the corresponding command line to your autoexec.bat. msconfig is a graphical interface to this file. I think that's what the first gui method above does. In short it's best to use the gui method above.
+
+ This info is from:
 
     http://docs.python.org/2/using/windows.html#setting-envvars
 
