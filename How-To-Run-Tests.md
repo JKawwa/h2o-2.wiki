@@ -96,7 +96,13 @@ i.e
 ####Windows issues with path and finding python and easy_install from the cmd prompt.
 You may need to add the path to the install dir (C:\Python27) to PATH, if typing 'python" at the cmd commandline results in 'python not found'. 
 
-Windows has a built-in dialog for changing environment variables (following guide applies to XP classical view): Right-click the icon for your machine (usually located on your Desktop and called “My Computer”) and choose Properties there. Then, open the Advanced tab and click the Environment Variables button.
+Windows has a built-in dialog for changing environment variables (following guide applies to XP classical view): 
+
+1) Right-click the icon for your machine (usually located on your Desktop and called “My Computer”) 
+
+2) choose Properties there. 
+
+3) Then, open the Advanced tab and click the Environment Variables button.
 
 In short, your path is:
 
