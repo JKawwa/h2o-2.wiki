@@ -87,26 +87,44 @@ Download the egg file for your version of python (for this example, 2.7) from th
 To install setup tools just run the egg file like any other shell script:
 
     sudo sh setuptools-0.6c11-py2.7.egg
+
 For windows, you can download the setuptools*exe for python 2.7 at that link and install it.
 i.e 
+
     http://pypi.python.org/packages/2.7/s/setuptools/setuptools-0.6c11.win32-py2.7.exe
 
-Looks like you need to add the path to the install dir (C:\Python27) to PATH 
+You may need to add the path to the install dir (C:\Python27) to PATH, if typing 'python" at the cmd commandline results in 'python not found'. 
 
-Open the Command Prompt
-Goto your Start Menu. Start > All Programs > Accessories > Command Prompt
+Windows has a built-in dialog for changing environment variables (following guide applies to XP classical view): Right-click the icon for your machine (usually located on your Desktop and called “My Computer”) and choose Properties there. Then, open the Advanced tab and click the Environment Variables button.
+
+In short, your path is:
+
+    My Computer ‣ Properties ‣ Advanced ‣ Environment Variables
+
+In this dialog, you can add or modify User and System variables. To change System variables, you need non-restricted access to your machine (i.e. Administrator rights).
+
+Another way of adding variables to your environment is using the set command:
+    Open the Command Prompt
+    Goto your Start Menu. Start > All Programs > Accessories > Command Prompt
 
 Type into the Command Prompt window:
 
     set path=%path%;C:\Python27\
     set path=%path%;C:\Python27\scripts
 
-And hit enter.
-You only need to do this once and never again. Read about it here: http://docs.python.org/tutorial/interpreter.html
+And hit enter.  The above method may not be sticky and you may need to set the windows environment 
+To make this setting permanent, you could add the corresponding command line to your autoexec.bat. msconfig is a graphical interface to this file. This info is from:
+
+    http://docs.python.org/2/using/windows.html#setting-envvars
+
+There are microsoft links at that page with more detail.
+
+### Run python at the commandline (cmd on windows)
 
     python --version
 
 should now return the python version.
+
 "easy_install.exe" is in the scripts dir on windows.
 
 We use easy_install for maintaining python packages. 
