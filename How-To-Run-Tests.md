@@ -16,8 +16,8 @@ If you don't want to always type in passwords when pulling from git:
     https://help.github.com/articles/generating-ssh-keys
 
 This will create 'h2o' dir (legacy: was hexbase?)
-
     git clone git@github.com:0xdata/h2o.git
+
 or thru http
     git clone https://github.com/0xdata/h2o.git
 
@@ -106,8 +106,9 @@ In this dialog, you can add or modify User and System variables. To change Syste
 
 Another way of adding variables to your environment is using the set command:
 
-    Open the Command Prompt
-    Goto your Start Menu. Start > All Programs > Accessories > Command Prompt
+Open the Command Prompt
+
+Goto your Start Menu. Start > All Programs > Accessories > Command Prompt
 
 Type into the Command Prompt window:
 
