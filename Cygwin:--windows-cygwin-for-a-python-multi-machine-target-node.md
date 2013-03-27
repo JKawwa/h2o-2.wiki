@@ -39,4 +39,5 @@ http://publib.boulder.ibm.com/infocenter/tivihelp/v21r1/index.jsp?topic=%2Fcom.i
 ###Firewall stuff
 For  Windows XP SP2, you have to tweak the "Windows Firewall" to allow TCP 22
 Click Start...Control Panel....Security Centre....Windows Firewall....Exceptions....Add
-(Thanks to Stefano of Sardegna, Italy  for his Windows XP Firewall reminder).
+
+http://www.lee.org/reading/computers/sshd/cygwin-sshd.html
