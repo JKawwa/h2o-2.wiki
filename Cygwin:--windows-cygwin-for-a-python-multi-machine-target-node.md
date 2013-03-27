@@ -1,6 +1,8 @@
-some quick notes. If you don't know about putting ip addresses in a file like pytest-config_kevin.json for a multi-machine python test, this info is not useful to you.
+some quick notes. Apparently the cygwin sshd daemon can be setup to run as a service, even if cygwin isn't running? 
 
-If you add user '0xdiag" to a windows box with an existing cygwin install, you have to do some magic incantations to get the user in cygwin. Then you'll want to copy the distributed 0xdiag_rsa to authorized_keys in /home/0xdiag/.ssh
+If you don't know about putting ip addresses in a file like pytest-config_kevin.json for a multi-machine python test, this info is not useful to you. 
+
+If you add user '0xdiag" to a windows box with an existing cygwin install, you have to do some magic incantations to get the user in cygwin. Then you'll want to copy the distributed 0xdiag_rsa to authorized_keys in /home/0xdiag/.ssh 
 
 Also remember that the permissions on /home/0xdiag should be 0x755, and 600 on /home/0xdiag/.ssh and all the files in side it. (otherwise ssh might not like it)
 
