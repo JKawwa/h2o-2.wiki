@@ -30,3 +30,7 @@ Evidently there's work to do to setup cygwin ssh. The link below walks through t
 Windows 7:
 
 http://www.howtogeek.com/howto/41560/how-to-get-ssh-command-line-access-to-windows-7-using-cygwin/
+
+Windows XP:  (I found this one better)
+
+http://publib.boulder.ibm.com/infocenter/tivihelp/v21r1/index.jsp?topic=%2Fcom.ibm.tivoli.tpm.sec.doc%2Fsecurity%2Ftsec_sshxppro.html 
