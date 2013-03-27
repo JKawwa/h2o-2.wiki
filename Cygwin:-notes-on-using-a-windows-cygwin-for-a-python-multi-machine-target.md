@@ -18,3 +18,5 @@ You may want to copy /etc/passwd to passwd.old and /etc/group to group.old first
 After doing the following, try to 'su - <username>' to make sure everything works before you leave cygwin.
 
 Type mkpasswd -l > /etc/passwd and mkgroup -l > /etc/group to get all of the local users and group synced up.
+
+After that, you should be able to "su - 0xdiag" for instance. You may need to create /home/0xdiag first and then /home/0xdiag/.ssh etc. Remember the permissions issue (see above).
