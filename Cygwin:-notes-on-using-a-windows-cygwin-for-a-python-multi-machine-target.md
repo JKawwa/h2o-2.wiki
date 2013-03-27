@@ -22,7 +22,8 @@ Type mkpasswd -l > /etc/passwd and mkgroup -l > /etc/group to get all of the loc
 After that, you should be able to "su - 0xdiag" for instance. You may need to create /home/0xdiag first and then /home/0xdiag/.ssh etc. Remember the permissions issue (see above).
 
 ### Trying to ssh to a windows machine that has cygwin
-<I'm testing this at home right now>
+I'm testing this at home right now. still sorting out details.
+
 I assume after you have usernames sorted out and keys, that you can ssh into the windows machine as a test.
 Evidently there's work to do to setup cygwin ssh. The link below walks through the steps including what you need as ssh client and server from cygwin setup.
 
