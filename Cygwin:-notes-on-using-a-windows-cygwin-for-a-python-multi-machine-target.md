@@ -14,4 +14,7 @@ Cygwin does not have useradd or adduser. Instead, you should first create a user
 Create the user in Windows (Usually Start|Control Panel|Manage User Accounts|Add...)
 
 ####Link to the Windows Users
-Type mkpasswd -l > /etc/passwd and mkgroup -l > /etc/group to get all of the local users and group synced up. Otherwise, replace the -l with a -d to get all users and groups from the domain.
+You may want to copy /etc/passwd to passwd.old and /etc/group to group.old first in case of problems.
+After doing the following, try to 'su - <username>' to make sure everything works before you leave cygwin.
+
+Type mkpasswd -l > /etc/passwd and mkgroup -l > /etc/group to get all of the local users and group synced up.
