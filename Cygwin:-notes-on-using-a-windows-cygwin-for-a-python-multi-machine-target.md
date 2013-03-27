@@ -31,6 +31,6 @@ Windows 7:
 
 http://www.howtogeek.com/howto/41560/how-to-get-ssh-command-line-access-to-windows-7-using-cygwin/
 
-Windows XP:  (I found this one better)
+Windows XP:  (I found this one better. I (kevin) successfully configured sshd on my windows xp 32-bit/cygwin box using this, and was able to ssh into it)
 
 http://publib.boulder.ibm.com/infocenter/tivihelp/v21r1/index.jsp?topic=%2Fcom.ibm.tivoli.tpm.sec.doc%2Fsecurity%2Ftsec_sshxppro.html 
