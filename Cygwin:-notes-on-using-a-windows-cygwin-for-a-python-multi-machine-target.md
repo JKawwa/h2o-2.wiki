@@ -1,0 +1,17 @@
+some quick notes. If you don't know about putting ip addresses in a file like pytest-config_kevin.json for a multi-machine python test, this info is not useful to you.
+
+If you add user '0xdiag" to a windows box with an existing cygwin install, you have to do some magic incantations to get the user in cygwin. Then you'll want to copy the distributed 0xdiag_rsa to authorized_keys in /home/0xdiag/.ssh
+
+Also remember that the permissions on /home/0xdiag should be 0x755, and 600 on /home/0xdiag/.ssh and all the files in side it. (otherwise ssh might not like it)
+
+If you want to use your own username, then it's probably easiest if all your windows boxes have the same username, and you need to exchange keys (id_rsa.pub/id_rsa same everywhere and id_rsa.pub copied into authorized_keys would be easiest). This is in /home/<username>/.ssh in cygwin.
+
+### New User in Cygwin
+
+Cygwin does not have useradd or adduser. Instead, you should first create a user in Windows and run some commands in Cygwin to read the user list.
+
+####Create a Windows User
+Create the user in Windows (Usually Start|Control Panel|Manage User Accounts|Add...)
+
+####Link to the Windows Users
+Type mkpasswd -l > /etc/passwd and mkgroup -l > /etc/group to get all of the local users and group synced up. Otherwise, replace the -l with a -d to get all users and groups from the domain.
