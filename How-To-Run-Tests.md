@@ -74,7 +74,7 @@ I've not done python on a Mac, but here's a recent page that seems to cover the 
     http://www.python.org/ftp/python/2.7.3/python-2.7.3.msi
 
 ##### Using Windows machines as targets, don't need python install at all
-You don't need python or paramiko on the target machines. Only the source machine (the one you do 'python test*py' on. The other machines I guess need to support ssh and ftp. but you must be running cygwin on those? Windows doesn't have ssh naturally, although openssh can be installed on windows. cygwin might be easiest, but there's also  http://sshwindows.sourceforge.net/ or other ssh servers for windows that might work.
+You don't need python or paramiko on the target machines. Only the source machine (the one you do 'python test*py' on). The other machines I guess need to support ssh and ftp. but you must be running cygwin on those? Windows doesn't have ssh naturally, although openssh can be installed on windows. cygwin might be easiest, but there's also  http://sshwindows.sourceforge.net/ or other ssh servers for windows that might work.
 
 #### Centos details
 Centos requires python 2.6 as default. There are instructions on another h2o wiki page if you need to install both 2.7 and 2.6 on a centos machine. python 2.7 is already installed on the 0xdata centos machines, and should be the default if you execute "python" at the command line. Python 2.6 is still on those machines, with a path that yum apparently is satisfied with.
