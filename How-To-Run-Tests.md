@@ -335,6 +335,9 @@ for instance. this runs something on 192.168.1.172.json
 
 The config files have things like username/password (0xdiag/0xdiag), and ip addresses for machines, and java heap sizes, etc.
 
+#### Using windows boxes as target machines for the python tests (h2o nodes)
+If you're adventuresome:
+https://github.com/0xdata/h2o/wiki/Cygwin:--windows-cygwin-for-a-python-multi-machine-target-node
 
 ### Access to datasets
 
