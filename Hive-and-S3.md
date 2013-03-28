@@ -25,3 +25,9 @@ create external table s3iristable (sepal_len float, sepal_width float, petal_len
 ```
 insert overwrite table s3iristable select * from iris;
 ```
+
+## Loading airlines data into S3
+The objective is to load airline data into S3 bucket and split them according year and month.
+
+
+
