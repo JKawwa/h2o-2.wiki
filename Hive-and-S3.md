@@ -1,0 +1,27 @@
+# Hive 
+
+## Starting hive 
+* AWS console -> map-reduce -> start new interactive hive job
+* connect to master server (master is tagged by MASTER role tag - see EC2 management console)
+
+## Loading Iris data into S3 bucket
+
+* Create local iris table
+```
+create table iris (sepal_len float, sepal_width float, petal_len float, petal_width float, response STRING) row format delimited fields terminated by ',';
+````
+
+* Load data from local file `iris.data`
+```
+load data local inpath 'iris.data' into table iris;
+```
+
+* Create a table in S3 bucket 
+```
+create external table s3iristable (sepal_len float, sepal_width float, petal_len float, petal_width float, response STRING) ROW format DELIMITED location 's3n://hive-tests/iris';
+```
+
+* Insert data from local table
+```
+insert overwrite table s3iristable select * from iris;
+```
