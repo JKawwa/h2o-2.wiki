@@ -74,6 +74,9 @@ For more information about S3 over Hadoop see [H2O and S3](https://github.com/0x
 
   
 ##Starting Multiple Nodes 
+First make sure you start all with the same cloudname, i.e. use
+
+    -name mystats-cloud 
 
 ###Launch with FlatFile of nodes
 
