@@ -94,3 +94,10 @@ or
 There is nothing really to do.  There will be no conflicts.
  
     $ git pull
+
+### Tips
+
+* Print deleted files
+```
+git log --all --pretty=format: --name-only --diff-filter=D
+```
