@@ -1,8 +1,11 @@
 # Hive 
 
 ## Starting hive 
-* AWS console -> map-reduce -> start new interactive hive job
-* connect to master server (master is tagged by MASTER role tag - see EC2 management console)
+There are two posibilities of using Hive:
+* local installation
+* use map-reduce functionality in AWS
+  * AWS console -> map-reduce -> start new interactive hive job
+  * connect to master server (master is tagged by MASTER role tag - see EC2 management console)
 
 ## Loading Iris data into S3 bucket
 
