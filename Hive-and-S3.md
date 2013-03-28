@@ -9,7 +9,7 @@
 * Create local iris table
 ```
 create table iris (sepal_len float, sepal_width float, petal_len float, petal_width float, response STRING) row format delimited fields terminated by ',';
-````
+```
 
 * Load data from local file `iris.data`
 ```
