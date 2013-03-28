@@ -34,3 +34,6 @@ The objective is to load airline data into S3 bucket and split them according ye
 
 
 
+## Resources
+* https://forums.aws.amazon.com/message.jspa?messageID=391548
+* https://cwiki.apache.org/Hive/languagemanual-ddl.html
