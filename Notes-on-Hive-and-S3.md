@@ -40,7 +40,7 @@ The objective is to load airline data into S3 bucket and split them according ye
 ### Creating local table
 ```sql
 -- create table
-create table airlines (Year int,Month int,DayofMonth int,DayOfWeek int,DepTime int,CRSDepTime int,ArrTime int,CRSArrTime int,UniqueCarrier string,FlightNum int,TailNum string,ActualElapsedTime int,CRSElapsedTime int,AirTime int,ArrDelay int,DepDelay int,Origin string,Dest string,Distance int,TaxiIn int,TaxiOut int,Cancelled int,CancellationCode string,Diverted int,CarrierDelay int,WeatherDelay int,NASDelay int,SecurityDelay int,LateAircraftDelay int,IsArrDelayed int,IsDepDelayed int) row format delimited fields terminated by ',';
+create table airlines (Year int,Month int,DayofMonth int,DayOfWeek int,DepTime int,CRSDepTime int,ArrTime int,CRSArrTime int,UniqueCarrier string,FlightNum int,TailNum string,ActualElapsedTime int,CRSElapsedTime int,AirTime int,ArrDelay int,DepDelay int,Origin string,Dest string,Distance int,TaxiIn int,TaxiOut int,Cancelled int,CancellationCode string,Diverted int,CarrierDelay int,WeatherDelay int,NASDelay int,SecurityDelay int,LateAircraftDelay int,IsArrDelayed string,IsDepDelayed string) row format delimited fields terminated by ',';
 
 -- load data
 load data local inpath 'allyears1m.csv' into table airlines;
@@ -49,7 +49,7 @@ load data local inpath 'allyears1m.csv' into table airlines;
 ```sql
 -- create S3 table:
 -- create dynamic partition per years and months
-create external table s3airlines (Year int,Month int,DayofMonth int,DayOfWeek int,DepTime int,CRSDepTime int,ArrTime int,CRSArrTime int,UniqueCarrier string,FlightNum int,TailNum string,ActualElapsedTime int,CRSElapsedTime int,AirTime int,ArrDelay int,DepDelay int,Origin string,Dest string,Distance int,TaxiIn int,TaxiOut int,Cancelled int,CancellationCode string,Diverted int,CarrierDelay int,WeatherDelay int,NASDelay int,SecurityDelay int,LateAircraftDelay int,IsArrDelayed int,IsDepDelayed int) partitioned by (theyear int, themonth int) row format delimited location 's3n://hive-tests/airlines/allyears1m/';
+create external table s3airlines (Year int,Month int,DayofMonth int,DayOfWeek int,DepTime int,CRSDepTime int,ArrTime int,CRSArrTime int,UniqueCarrier string,FlightNum int,TailNum string,ActualElapsedTime int,CRSElapsedTime int,AirTime int,ArrDelay int,DepDelay int,Origin string,Dest string,Distance int,TaxiIn int,TaxiOut int,Cancelled int,CancellationCode string,Diverted int,CarrierDelay int,WeatherDelay int,NASDelay int,SecurityDelay int,LateAircraftDelay int,IsArrDelayed string,IsDepDelayed string) partitioned by (theyear int, themonth int) row format delimited location 's3n://hive-tests/airlines/allyears1m/';
 
 -- setup dynamic partitoning for hive queries
 set hive.optimize.s3.query=true;
@@ -65,7 +65,7 @@ insert overwrite table s3airlines partition (theyear, themonth) select a.*,a.Yea
 --
 -- Create S3 table:
 --  * cluster per year and month
-CREATE EXTERNAL TABLE s3airlines (Year int,Month int,DayofMonth int,DayOfWeek int,DepTime int,CRSDepTime int,ArrTime int,CRSArrTime int,UniqueCarrier string,FlightNum int,TailNum string,ActualElapsedTime int,CRSElapsedTime int,AirTime int,ArrDelay int,DepDelay int,Origin string,Dest string,Distance int,TaxiIn int,TaxiOut int,Cancelled int,CancellationCode string,Diverted int,CarrierDelay int,WeatherDelay int,NASDelay int,SecurityDelay int,LateAircraftDelay int,IsArrDelayed int,IsDepDelayed int) CLUSTERED BY (Year, Month) SORTED BY (Month) INTO 144 BUCKETS ROW FORMAT DELIMITED LOCATION 's3n://hive-tests-airlines/allyears10k/';
+CREATE EXTERNAL TABLE s3airlines (Year int,Month int,DayofMonth int,DayOfWeek int,DepTime int,CRSDepTime int,ArrTime int,CRSArrTime int,UniqueCarrier string,FlightNum int,TailNum string,ActualElapsedTime int,CRSElapsedTime int,AirTime int,ArrDelay int,DepDelay int,Origin string,Dest string,Distance int,TaxiIn int,TaxiOut int,Cancelled int,CancellationCode string,Diverted int,CarrierDelay int,WeatherDelay int,NASDelay int,SecurityDelay int,LateAircraftDelay int,IsArrDelayed string,IsDepDelayed string) CLUSTERED BY (Year, Month) SORTED BY (Month) INTO 144 BUCKETS ROW FORMAT DELIMITED LOCATION 's3n://hive-tests-airlines/allyears10k/';
 
 --
 -- setup dynamic partitoning for hive queries
