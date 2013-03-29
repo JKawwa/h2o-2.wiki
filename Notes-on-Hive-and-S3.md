@@ -37,14 +37,16 @@ insert overwrite table s3iristable select * from iris;
 ## Loading airlines data into S3
 The objective is to load airline data into S3 bucket and split them according year and month.
 
-### Creating tables and uploading data to S3N
+### Creating local table
 ```sql
 -- create table
 create table airlines (Year int,Month int,DayofMonth int,DayOfWeek int,DepTime int,CRSDepTime int,ArrTime int,CRSArrTime int,UniqueCarrier string,FlightNum int,TailNum string,ActualElapsedTime int,CRSElapsedTime int,AirTime int,ArrDelay int,DepDelay int,Origin string,Dest string,Distance int,TaxiIn int,TaxiOut int,Cancelled int,CancellationCode string,Diverted int,CarrierDelay int,WeatherDelay int,NASDelay int,SecurityDelay int,LateAircraftDelay int,IsArrDelayed int,IsDepDelayed int) row format delimited fields terminated by ',';
 
 -- load data
 load data local inpath 'allyears1m.csv' into table airlines;
-
+```
+### Creating partitioned S3 table and loading data
+```sql
 -- create S3 table:
 -- create dynamic partition per years and months
 create external table s3airlines (Year int,Month int,DayofMonth int,DayOfWeek int,DepTime int,CRSDepTime int,ArrTime int,CRSArrTime int,UniqueCarrier string,FlightNum int,TailNum string,ActualElapsedTime int,CRSElapsedTime int,AirTime int,ArrDelay int,DepDelay int,Origin string,Dest string,Distance int,TaxiIn int,TaxiOut int,Cancelled int,CancellationCode string,Diverted int,CarrierDelay int,WeatherDelay int,NASDelay int,SecurityDelay int,LateAircraftDelay int,IsArrDelayed int,IsDepDelayed int) partitioned by (theyear int, themonth int) row format delimited location 's3n://hive-tests/airlines/allyears1m/';
