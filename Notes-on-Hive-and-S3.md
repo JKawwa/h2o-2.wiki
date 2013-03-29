@@ -60,7 +60,22 @@ set hive.enforce.bucketing = true;
 -- insert data from local table
 insert overwrite table s3airlines partition (theyear, themonth) select a.*,a.Year,a.Month from airlines a;
 ```
+### Creating clustered table and loading data
+```sql
+--
+-- Create S3 table:
+--  * cluster per year and month
+CREATE EXTERNAL TABLE s3airlines (Year int,Month int,DayofMonth int,DayOfWeek int,DepTime int,CRSDepTime int,ArrTime int,CRSArrTime int,UniqueCarrier string,FlightNum int,TailNum string,ActualElapsedTime int,CRSElapsedTime int,AirTime int,ArrDelay int,DepDelay int,Origin string,Dest string,Distance int,TaxiIn int,TaxiOut int,Cancelled int,CancellationCode string,Diverted int,CarrierDelay int,WeatherDelay int,NASDelay int,SecurityDelay int,LateAircraftDelay int,IsArrDelayed int,IsDepDelayed int) CLUSTERED BY (Year, Month) SORTED BY (Month) INTO 144 BUCKETS ROW FORMAT DELIMITED LOCATION 's3n://hive-tests-airlines/allyears10k/';
 
+--
+-- setup dynamic partitoning for hive queries
+--
+set hive.optimize.s3.query=true;
+set hive.enforce.bucketing = true;
+
+-- insert data from local table
+INSERT OVERWRITE TABLE s3airlines SELECT a.* FROM airlines a;
+```
 ### Dropping tables
 ```sql
 drop table airlines;
