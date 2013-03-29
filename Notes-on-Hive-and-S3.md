@@ -15,7 +15,7 @@ create table iris (sepal_len float, sepal_width float, petal_len float, petal_wi
 ```
 
 * Load data from local file `iris.data`
-```
+```sql
 load data local inpath 'iris.data' into table iris;
 ```
 
