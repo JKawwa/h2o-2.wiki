@@ -83,9 +83,9 @@ drop table s3airlines;
 ```
 
 ## Notes
-* do not use only `s3` protocol but use `s3n`
-* it seems that it is not possible to specify plain s3 bucket `s3n://tests/` but the directory is required `s3n://tests/table`
-* hive does not support nested directories - do not use `s3n://tests/table/subtable/`
+* Do not use only `s3` protocol but use `s3n`
+* It seems that Hive does not like a plain s3n bucket `s3n://tests/`, but the directory is required `s3n://tests/table`
+* Hive does not support nested directories - do not use `s3n://tests/table/subtable/`
 
 
 ## Resources
