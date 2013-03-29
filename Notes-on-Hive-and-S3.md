@@ -7,6 +7,11 @@ There are two posibilities of using Hive:
   * AWS console -> map-reduce -> start new interactive hive job
   * connect to master server (master is tagged by MASTER role tag - see EC2 management console)
 
+## Using hive
+Hive supports common SQL syntax: `creata tables`, `show tables`, `describe <table>`, ...
+
+To start HQL script simply type: `hive < script.sql`
+
 ## Loading Iris data into S3 bucket
 
 * Create local iris table
