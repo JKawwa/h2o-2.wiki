@@ -10,7 +10,7 @@ There are two posibilities of using Hive:
 ## Loading Iris data into S3 bucket
 
 * Create local iris table
-```
+```sql
 create table iris (sepal_len float, sepal_width float, petal_len float, petal_width float, response STRING) row format delimited fields terminated by ',';
 ```
 
@@ -20,12 +20,12 @@ load data local inpath 'iris.data' into table iris;
 ```
 
 * Create a table in S3 bucket 
-```
+```sql
 create external table s3iristable (sepal_len float, sepal_width float, petal_len float, petal_width float, response STRING) ROW format DELIMITED location 's3n://hive-tests/iris';
 ```
 
 * Insert data from local table
-```
+```sql
 insert overwrite table s3iristable select * from iris;
 ```
 
