@@ -38,6 +38,16 @@ Go to h2o/py/ and create your 3/4/5... EC2 instances:
 
 The ec2_cmd command will produce file called: ec2-config-r-<some number>.json which is a description of EC2 hosts and follows the same structure as the host file used by tests.
 
+So if you want to change the number of jvms per machine, you can edit that json file and modify this line:
+
+    "h2o_per_host": 2,
+
+Note that tests can override the json file settings, when they build_cloud_with_hosts. Another entry in the json file that's useful to modify, (but don't exceed available dram):
+
+    "java_heap_GB": 11,
+
+Watch your commas in the json. The parser isn't user-friendly and the most common error after hand-editing is missing comma, or extra comma at the end of a list of things (json file can't tolerate the extra comma for a last entry). 
+
 Run some tests from testdir_ec2, testdir_hosts, testdir_multi_jvm:
 
     python testdir_ec2/test_rf_iris.py -cj ./ec2-config-r...json
