@@ -8,6 +8,8 @@
      
         java -Xms60G -Xmx60G -XX:MaxDirectMemorySize=1g -ea -jar h2o.jar --aws_credentials=~./ec2/AwsCredentials.properties 
 
+-XX:MaxDirectMemorySize=1G is a java parameter Michal uses but is not necessary? (someone should answer and/or delete from here?)
+
 ### Expected format of AwsCredentials
 The `AwsCredentials.properties` should have following format:
 
