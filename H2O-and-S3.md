@@ -39,6 +39,7 @@ For S3N please replace s3 by s3n.
 
 2. Append the following options to H2O command line: `-hdfs=hdfs://10.78.14.235:9000 -hdfs_version=0.20.2`:
 
+(Note: we only test hdfs+s3n URIs with hdfs_version=0.20.2 ..no other version is tested that I know of.)
 
 ### The simplest to make s3n work 
   java -Xmx4g -jar target/h2o.jar --hdfs_config=core-site.xml 
