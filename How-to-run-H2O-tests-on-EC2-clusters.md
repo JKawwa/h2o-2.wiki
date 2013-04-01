@@ -35,11 +35,14 @@ This public address doesn't work anymore but you can use the dns addresses also:
 
 hduser has passwordless <code>sudo</code> so you can create your own user or ask michal. If you created a ubuntu instance at EC2, the default username should be ubuntu, so you can try that also.
 
-another example: (This is a us-west-1 region machine, which will create hassles for you since we default all scripts to us-east-1 because it's cheaper. Better to start with a us-east-1 machine, otherwise you'll be adding '-r us-west-1' for subsequent commands)
+another example: (This is a us-west-1 region machine, which will create hassles for you since we default all scripts to us-east-1 because it's cheaper. Better to start with a us-east-1 machine, otherwise you'll be adding '-r us-west-1' for subsequent commands).
 
     ssh -l kevin -i /home/kevin/.ec2/keys/0xdata_Big.pem ec2-50-18-147-48.us-west-1.compute.amazonaws.com
 
 Note you need to know the password for the username, as well as have the pem files.
+
+#### Understand EC2 regions.
+Our test harness uses private ips and requires the cluster and the node you're dispatching from, to be in the same region. To use defaults, you want to initially ssh to a us-east-1 machine as shown above.  The s3/s3n files are accessible from either, but you don't want your cluster building/test harness to straddle regions.
 
 ### If you want your own user. 
 
