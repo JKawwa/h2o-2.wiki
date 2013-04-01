@@ -46,14 +46,14 @@ Note you need to know the password for the username, as well as have the pem fil
 Useful because clusters get created with your username for easy identification
 On Ubuntu best to use
 
-    sudo adduser \<username\>
+    sudo adduser <username>
 
 see http://www.howtogeek.com/howto/ubuntu/add-a-user-on-ubuntu-server/
 You'll want to setup ~/.ec2 and ~/.ssh also. See below.
 
 You want to be able to sudo from this user so do: 
 
-    sudo usermod -a -G sudo \<username\>
+    sudo usermod -a -G sudo <username>
 
 ### ec2_cmd.py setup
 
