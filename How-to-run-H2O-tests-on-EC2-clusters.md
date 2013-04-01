@@ -41,6 +41,21 @@ another example: (This is a us-west-1 region machine, which will create hassles 
 
 Note you need to know the password for the username, as well as have the pem files.
 
+### If you want your own user. 
+
+Useful because clusters get created with your username for easy identification
+On Ubuntu best to use
+
+    sudo adduser \<username\>
+
+see http://www.howtogeek.com/howto/ubuntu/add-a-user-on-ubuntu-server/
+You'll want to setup ~/.ec2 and ~/.ssh also. See below.
+
+You want to be able to sudo from this user so do: 
+
+    sudo usermod -a -G sudo \<username\>
+
+### ec2_cmd.py setup
 
 The ec2_cmd.py requires two environment variables to be set. Check. If not correct for the user name you're using, put the correct values in the .bashrc and <code>source .bashrc</code>. These env variables should be in the username environment (ubuntu?) that you used to ssh to the ec2 instance. The keys need to be kept out of anything that's pushed to git. They are equivalent to passwords. 
 
