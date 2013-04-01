@@ -89,7 +89,14 @@ The ec2_cmd will print some ssh commands for ssh'ing to the created instances wi
         chmod 700 ~/.ssh
         chmod 400 ~/.ssh/authorized_keys
 
-Then try the ssh with private ips (from the ec2_cmd.py create stdout) again.
+Then try the ssh with private ips (from the ec2_cmd.py create stdout) again. A useful alias in your .bashrc is:
+
+    alias essh='ssh -i ~/.ec2/keys/mrjenkins_test.pem'
+
+Then you can do things like this:
+
+    essh ubuntu@ec2-54-242-71-176.compute-1.amazonaws.com
+
 
 
 The ec2_cmd command will produce file called: ec2-config-r-<some number>.json which is a description of EC2 hosts and follows the same structure as the host file used by tests.
