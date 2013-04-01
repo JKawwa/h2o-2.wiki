@@ -121,7 +121,7 @@ or build a cloud for manual testing
     python testdir_ec2/test_cloud_static.py -cj ./ec2-config-r...json
 
 ### Or if you want to use nosetests to run tests, to limit stdout if pass
-If you prefer to use nosetests, so stdout is captured and hidden unless there is an error, then cd into one of the directories above, and cp the ec2-config-r...json to pytest_config-<username>.json, replacing usernamme with whatever you're using.
+If you prefer to use nosetests, so stdout is captured and hidden unless there is an error, then cd into one of the directories above, and cp the ../ec2-config-r...json to pytest_config-<username>.json, replacing username with whatever you're using.
 
 Nosetests doesn't pass args to unittest easily, so we recognize the existence of that json file, and use it. You should see that confirmed with a print to stdout.
 
