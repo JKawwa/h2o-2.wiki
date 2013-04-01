@@ -85,7 +85,7 @@ See https://github.com/0xdata/h2o/wiki/H2O-and-S3 for the contents of core-site.
 
 Clone h2o repository (at EC2 cloning is fast). There is not much space on / (do df). But if you go to /tmp and create /tmp/username you can clone there?
 
-    git clone https://github.com/0xdata/h2o.'~/.ec2/AwsCredentials.properties',git
+    git clone https://github.com/0xdata/h2o.git
 
 ### Creating a cluster of EC2 instances
 Go to h2o/py/ and create your 3/4/5... EC2 instances:
