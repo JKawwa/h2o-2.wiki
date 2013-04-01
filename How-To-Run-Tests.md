@@ -45,7 +45,7 @@ per http://www.webupd8.org/2012/01/install-oracle-java-jdk-7-in-ubuntu-via.html
 Installing java on windows: this url may help
 http://www3.ntu.edu.sg/home/ehchua/programming/howto/JDK_Howto.html#zz-1.
 
-Although you may just want to follow the Oracle Java 1.6 install directions (for windows or linux or mac)
+Although you may just want to follow the Oracle Java 1.6 install directions (for windows or linux or mac).
 Links are at 
 https://github.com/0xdata/h2o/wiki/Oracle-Java-install-links
 
