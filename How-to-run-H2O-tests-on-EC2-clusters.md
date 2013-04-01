@@ -19,7 +19,7 @@ Just make sure patterns match one thing. And end your python patterns with .py s
     py *browser*py -cj ../*1824*json
 
 
-###EC2 steps
+###Get setup on a single EC2 node first
 
 For manual run of EC2 tests you need to connect to some of running EC2 instances. I use: ec2-184-73-55-110.compute-1.amazonaws.com (key was sent in 'ec2 info' email from me)
 
@@ -59,9 +59,25 @@ Clone h2o repository (at EC2 cloning is fast). There is not much space on / (do 
 
     git clone https://github.com/0xdata/h2o.'~/.ec2/AwsCredentials.properties',git
 
+### Creating a cluster of EC2 instances
 Go to h2o/py/ and create your 3/4/5... EC2 instances:
 
     python ec2_cmd.py create --instance 5
+
+The ec2_cmd will print some ssh commands for ssh'ing to the created instances with private ip addresses. You should try one. If it doesn't work, there are two possibilites:
+
+1. If you are in a us-west-1 or us-west-1c region and the default creates instances in us-east-1 region, you won't be able to run the test harness. Terminate the instances you created using the created json:
+
+        python ec2_cmd.py terminate --hosts ec2-config-r-<some number>.json
+
+ and create new ones in the us-west-1 region with:
+
+        python ec2_cmd.py create --instance 5 -r us-west-1
+
+ or vice-versa if the region mismatch was the opposite case. It's okay to create us-west-1 instances if you are on an ec2 instance in us-west-1c.
+
+2. You may not have authorized_keys in your /home/<username>/.ssh. Copy authorized_keys from /home/ubuntu/.ssh on the ec2 node you are on. chmod 400 authorized_keys. Then try the ssh with private ips (from the ec2_cmd.py create stdout) again.
+
 
 The ec2_cmd command will produce file called: ec2-config-r-<some number>.json which is a description of EC2 hosts and follows the same structure as the host file used by tests.
 
@@ -75,6 +91,7 @@ Tests can override the json file settings, when they build_cloud_with_hosts. Ano
 
 Watch your commas in the json. The parser isn't user-friendly and the most common error after hand-editing is missing comma, or extra comma at the end of a list of things (json file can't tolerate the extra comma for a last entry). 
 
+### Run some tests
 Run some tests from testdir_ec2, testdir_hosts, testdir_multi_jvm:
 
     python testdir_ec2/test_rf_iris.py -cj ./ec2-config-r...json
