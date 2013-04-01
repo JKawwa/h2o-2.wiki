@@ -25,7 +25,7 @@ For manual run of EC2 tests you need to connect to some of running EC2 instances
 
     ssh -i ~/.ec2/keys/mrjenkins_test.pem hduser@ec2-184-73-55-110.compute-1.amazonaws.com
 
-hduser has password less ! sudo ! so you can create your own user or ask michal.
+hduser has passwordless <code>sudo</code> so you can create your own user or ask michal.
 
 another example is: 
 
@@ -34,7 +34,9 @@ another example is:
 Note you need to know the password for the username, as well as have the pem files.
 
 
-The ec2_cmd.py requires two environment variables to be set. Check. If not correct for the user name you're using, put the correct values in the .bashrc and source .bashrc. These env variables should be in the usernames environment (ubuntu?) that you used to ssh to the ec2 instance. The keys need to be kept out of anything that's pushed to git. They are equivalent to passwords. x's are used to obscure here:
+The ec2_cmd.py requires two environment variables to be set. Check. If not correct for the user name you're using, put the correct values in the .bashrc and <code>source .bashrc</code>. These env variables should be in the username environment (ubuntu?) that you used to ssh to the ec2 instance. The keys need to be kept out of anything that's pushed to git. They are equivalent to passwords. 
+
+x's are used to obscure here:
 
     $ printenv | grep AWS
     AWS_SECRET_ACCESS_KEY=xxxxxxxxxxxxxxxxxxxxxxxN
