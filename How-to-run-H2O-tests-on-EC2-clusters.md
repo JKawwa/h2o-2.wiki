@@ -112,13 +112,33 @@ Tests can override the json file settings, when they build_cloud_with_hosts. Ano
 Watch your commas in the json. The parser isn't user-friendly and the most common error after hand-editing is missing comma, or extra comma at the end of a list of things (json file can't tolerate the extra comma for a last entry). 
 
 ### Run some tests
-Run some tests from testdir_ec2, testdir_hosts, testdir_multi_jvm:
+You can run stests from testdir_ec2, testdir_single_jvm, testdir_multi_jvm, or testdir_hosts:
 
     python testdir_ec2/test_rf_iris.py -cj ./ec2-config-r...json
 
 or build a cloud for manual testing
 
     python testdir_ec2/test_cloud_static.py -cj ./ec2-config-r...json
+
+### Or if you want to use nosetests to run tests, to limit stdout if pass
+If you prefer to use nosetests, so stdout is captured and hidden unless there is an error, then cd into one of the directories above, and cp the ec2-config-r...json to pytest_config-<username>.json, replacing usernamme with whatever you're using.
+
+Nosetests doesn't pass args to unittest easily, so we recognize the existence of that json file, and use it. You should see that confirmed with a print to stdout.
+
+Use this if you do that (most people won't be bothered about this, but it's useful if you want to use the n0 or n1 list of tests in those directories to run a series of tests! This mimics what jenkins does, although you don't need the xml summary like jenkins does
+
+n0.doit has:
+
+    nosetests $1.py --nologcapture --with-xunit --xunit-file=$1.nosetests.xml
+
+so in n0 I can do:
+
+    ./n0.doit test_badchars.py
+    ./n0.doit test_billion_rows.py
+    ./n0.doit test_cols_enum_multi_import.py
+    ./n0.doit test_exec_covtype_cols.py
+
+
 
 ### Can use pattern match for python tests
 Once you get used to knowing what files are where, use pattern matching regex's freely, so minimize typing.
