@@ -101,3 +101,14 @@ There is nothing really to do.  There will be no conflicts.
 ```
 git log --all --pretty=format: --name-only --diff-filter=D
 ```
+
+### cherry-picking is easy
+
+Scenario: master contains commit e234f1a5c6889006978b562ca42319f48746860e which needs to be integrated into 'erdos-3' branch.
+
+    # checkout remote 'erdos-3' branch into local 'erdos-3' branch
+    git checkout -b erdos-3 origin/erdos-3
+    # cherry-pick the commit from master (the commit has 'unique' ID)
+    git cherry-pick e234f1a5c6889006978b562ca42319f48746860e
+    # the command create a new commit in your 'erdos-3' branch, so you just need to push it
+    git push 
