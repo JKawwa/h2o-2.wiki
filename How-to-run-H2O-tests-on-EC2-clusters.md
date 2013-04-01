@@ -23,9 +23,15 @@ Amazon descriptive page: http://aws.amazon.com/ec2/
 
 ###Get setup on a single EC2 node first
 
-For manual run of EC2 tests you need to connect to some of running EC2 instances. I use: ec2-184-73-55-110.compute-1.amazonaws.com (key was sent in 'ec2 info' email from me)
+For manual run of EC2 tests you need to connect to some of running EC2 instances. I use: (key was sent in 'ec2 info' email from me). This is a us-east-1 machine, which is what you want.
+
+    ssh -i ~/.ec2/keys/mrjenkins_test.pem hduser@23.21.237.69
+
+This public address doesn't work anymore but you can use the dns addresses also:
 
     ssh -i ~/.ec2/keys/mrjenkins_test.pem hduser@ec2-184-73-55-110.compute-1.amazonaws.com
+
+
 
 hduser has passwordless <code>sudo</code> so you can create your own user or ask michal. If you created a ubuntu instance at EC2, the default username should be ubuntu, so you can try that also.
 
