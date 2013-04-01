@@ -67,7 +67,7 @@ The ec2_cmd will print some ssh commands for ssh'ing to the created instances wi
 
  or vice-versa if the region mismatch was the opposite case. It's okay to create us-west-1 instances if you are on an ec2 instance in us-west-1c.
 
-2. You may not have authorized_keys in your /home/<username>/.ssh. Copy authorized_keys from /home/ubuntu/.ssh on the ec2 node you are on. Be sure to chmod correctly:
+2. You may not have authorized_keys in your ~/.ssh. Copy authorized_keys from /home/ubuntu/.ssh on the ec2 node you are on. Be sure to chmod correctly:
 
         chmod 700 ~/.ssh
         chmod 400 ~/.ssh/authorized_keys
