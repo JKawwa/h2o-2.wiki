@@ -16,7 +16,7 @@ For manual run of EC2 tests you need to connect to some of running EC2 instances
 
     ssh -i ~/.ec2/keys/mrjenkins_test.pem hduser@ec2-184-73-55-110.compute-1.amazonaws.com
 
-hduser has passwordless <code>sudo</code> so you can create your own user or ask michal.
+hduser has passwordless <code>sudo</code> so you can create your own user or ask michal. If you created a ubuntu instance at EC2, the default username should be ubuntu, so you can try that also.
 
 another example is: 
 
