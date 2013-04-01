@@ -41,8 +41,12 @@ For S3N please replace s3 by s3n.
 
 (Note: we only test hdfs+s3n URIs with hdfs_version=0.20.2 ..no other version is tested that I know of.)
 
-### The simplest to make s3n work 
-  java -Xmx4g -jar target/h2o.jar --hdfs_config=core-site.xml 
+### Customer's usecase is one with the core-site.xml 
+### It is also the simplest one
+
+``` 
+      $java -Xmx4g -jar target/h2o.jar --hdfs_config=core-site.xml 
+```
 and core-site.xml looks like this:
 
 ```
@@ -70,4 +74,8 @@ and core-site.xml looks like this:
 </configuration>
 ```
 
-Import HDFS >> type s3n:// (you should see completion of buckets in s3 over hdfs)
+```
+Then from tab, Data > Import HDFS 
+ type s3n:// 
+(you should see completion of buckets in s3 over hdfs)
+```
