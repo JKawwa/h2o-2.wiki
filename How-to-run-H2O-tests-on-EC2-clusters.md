@@ -194,7 +194,7 @@ or installed *s3cmd*:
 
 More info about S3 via HDFS: https://github.com/0xdata/h2o/wiki/H2O-and-S3
 
-More info about running EC2 tests: https://github.com/0xdata/h2o/wiki/How-to-deploy-H2O-tests-on-EC2
+More info about running EC2 tests: https://github.com/0xdata/h2o/wiki/How-to-run-H2O-tests-on-EC2-clusters
 
 More info about our Jenkins tests:  https://github.com/0xdata/h2o-test
 
