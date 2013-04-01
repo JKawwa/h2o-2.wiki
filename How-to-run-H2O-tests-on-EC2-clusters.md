@@ -67,7 +67,12 @@ The ec2_cmd will print some ssh commands for ssh'ing to the created instances wi
 
  or vice-versa if the region mismatch was the opposite case. It's okay to create us-west-1 instances if you are on an ec2 instance in us-west-1c.
 
-2. You may not have authorized_keys in your /home/<username>/.ssh. Copy authorized_keys from /home/ubuntu/.ssh on the ec2 node you are on. chmod 400 authorized_keys. Then try the ssh with private ips (from the ec2_cmd.py create stdout) again.
+2. You may not have authorized_keys in your /home/<username>/.ssh. Copy authorized_keys from /home/ubuntu/.ssh on the ec2 node you are on. Be sure to chmod correctly:
+
+        chmod 700 ~/.ssh
+        chmod 400 ~/.ssh/authorized_keys
+
+Then try the ssh with private ips (from the ec2_cmd.py create stdout) again.
 
 
 The ec2_cmd command will produce file called: ec2-config-r-<some number>.json which is a description of EC2 hosts and follows the same structure as the host file used by tests.
@@ -91,7 +96,7 @@ or build a cloud for manual testing
 
     python testdir_ec2/test_cloud_static.py -cj ./ec2-config-r...json
 
-### Pro Tip for python tests
+### Can use pattern match for python tests
 Once you get used to knowing what files are where, use pattern matching regex's freely, so minimize typing.
 Just make sure patterns match one thing. And end your python patterns with .py so you don't match the .pyc files python creates. Also: do this in your .bashrc:
 
