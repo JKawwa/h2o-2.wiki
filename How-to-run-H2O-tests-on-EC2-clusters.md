@@ -42,7 +42,7 @@ another example: (This is a us-west-1 region machine, which will create hassles 
 Note you need to know the password for the username, as well as have the pem files.
 
 #### Understand EC2 regions.
-Our test harness uses private ips and requires the cluster and the node you're dispatching from, to be in the same region. To use defaults, you want to initially ssh to a us-east-1 machine as shown above.  The s3/s3n files are accessible from either, but you don't want your cluster building/test harness to straddle regions.
+Our test harness uses private ips and requires the cluster, and the node you're dispatching from, to be in the same region. To use defaults, you want to initially ssh to a us-east-1 machine as shown above.  The s3/s3n files are accessible from either, but you don't want your cluster building/test harness to straddle regions.
 
 ### If you want your own user. 
 
