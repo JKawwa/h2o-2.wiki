@@ -70,6 +70,11 @@ in the .bashrc
     export AWS_SECRET_ACCESS_KEY=xxxxxxxxxxxxxxxxxxxxxxxN
     export AWS_ACCESS_KEY_ID=xxxxxxxxxxxxxxxxxQ
 
+or more simply, just get it from the .ec2 dir, as long as you copy it from some existing user with the right stuff:
+
+    export AWS_ACCESS_KEY_ID=`head ~/.ec2/aws_id`
+    export AWS_SECRET_ACCESS_KEY=`head ~/.ec2/aws_key`
+
 You also want these files in the right place for the username in use. You can get these files from michal or copy from an existing username.
 
     ~/.ec2/AwsCredentials.properties
