@@ -8,15 +8,6 @@ Hi, here is overview of EC2 *manual* test execution. -michal.
 Apparently it's setup for oracle java 1.6:
 /usr/lib/jvm/java-6-sun-1.6.0.38/jre/lib/jsse.jar
 
-### Pro Tip for python tests
-Once you get used to knowing what files are where, use pattern matching regex's freely, so minimize typing.
-Just make sure patterns match one thing. And end your python patterns with .py so you don't match the .pyc files python creates. Also: do this in your .bashrc:
-
-    alias py=python
-
- For example, when I'm in testdir_multi_jvm
-
-    py *browser*py -cj ../*1824*json
 
 
 ###Get setup on a single EC2 node first
@@ -99,6 +90,19 @@ Run some tests from testdir_ec2, testdir_hosts, testdir_multi_jvm:
 or build a cloud for manual testing
 
     python testdir_ec2/test_cloud_static.py -cj ./ec2-config-r...json
+
+### Pro Tip for python tests
+Once you get used to knowing what files are where, use pattern matching regex's freely, so minimize typing.
+Just make sure patterns match one thing. And end your python patterns with .py so you don't match the .pyc files python creates. Also: do this in your .bashrc:
+
+    alias py=python
+
+ For example, when I'm in testdir_multi_jvm
+
+    py *browser*py -cj ../*1824*json
+
+
+### Remember to terminate your instances
 
 After your manual testing, or before leaving the office, you should terminate the instances
 
