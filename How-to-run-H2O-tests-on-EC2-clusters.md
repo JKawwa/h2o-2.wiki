@@ -8,7 +8,7 @@ Hi, here is overview of EC2 *manual* test execution. -michal.
 Apparently it's setup for oracle java 1.6:
 /usr/lib/jvm/java-6-sun-1.6.0.38/jre/lib/jsse.jar
 
-### Pro Tip
+### Pro Tip for python tests
 Once you get used to knowing what files are where, use pattern matching regex's freely, so minimize typing.
 Just make sure patterns match one thing. And end your python patterns with .py so you don't match the .pyc files python creates. Also: do this in your .bashrc:
 
@@ -19,16 +19,22 @@ Just make sure patterns match one thing. And end your python patterns with .py s
     py *browser*py -cj ../*1824*json
 
 
-
 ###EC2 steps
 
 For manual run of EC2 tests you need to connect to some of running EC2 instances. I use: ec2-184-73-55-110.compute-1.amazonaws.com (key was sent in 'ec2 info' email from me)
 
     ssh -i ~/.ec2/keys/mrjenkins_test.pem hduser@ec2-184-73-55-110.compute-1.amazonaws.com
 
-hduser has password less ! sudo ! so you can create your own user or ask me.
+hduser has password less ! sudo ! so you can create your own user or ask michal.
 
-The ec2_cmd.py requires two environment variables to be set. Check. If not correct for the user name you're using, put the right values in the .bashrc and source .bashrc. These env variables should be in the usernames environment (ubuntu?) that you used to ssh to the ec2 instance.
+another example is: 
+
+    ssh -l kevin -i /home/kevin/.ec2/keys/0xdata_Big.pem ec2-50-18-147-48.us-west-1.compute.amazonaws.com
+
+Note you need to know the password for the username, as well as have the pem files.
+
+
+The ec2_cmd.py requires two environment variables to be set. Check. If not correct for the user name you're using, put the correct values in the .bashrc and source .bashrc. These env variables should be in the usernames environment (ubuntu?) that you used to ssh to the ec2 instance. The keys need to be kept out of anything that's pushed to git. They are equivalent to passwords. x's are used to obscure here:
 
     $ printenv | grep AWS
     AWS_SECRET_ACCESS_KEY=xxxxxxxxxxxxxxxxxxxxxxxN
@@ -61,7 +67,7 @@ So if you want to change the number of jvms per machine, you can edit that json 
 
     "h2o_per_host": 2,
 
-Note that tests can override the json file settings, when they build_cloud_with_hosts. Another entry in the json file that's useful to modify, (but don't exceed available dram). Again, some tests override the default.
+Tests can override the json file settings, when they build_cloud_with_hosts. Another entry in the json file that's useful to modify, (but don't exceed available dram). Again, some tests override the default.
 
     "java_heap_GB": 11,
 
