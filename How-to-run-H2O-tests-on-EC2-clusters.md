@@ -28,9 +28,28 @@ For manual run of EC2 tests you need to connect to some of running EC2 instances
 
 hduser has password less ! sudo ! so you can create your own user or ask me.
 
+The ec2_cmd.py requires two environment variables to be set. Check. If not correct for the user name you're using, put the right values in the .bashrc and source .bashrc. These env variables should be in the usernames environment (ubuntu?) that you used to ssh to the ec2 instance.
+
+    $ printenv | grep AWS
+    AWS_SECRET_ACCESS_KEY=xxxxxxxxxxxxxxxxxxxxxxxN
+    AWS_ACCESS_KEY_ID=xxxxxxxxxxxxxxxxxQ
+
+in the .bashrc
+
+    export AWS_SECRET_ACCESS_KEY=xxxxxxxxxxxxxxxxxxxxxxxN
+    export AWS_ACCESS_KEY_ID=xxxxxxxxxxxxxxxxxQ
+
+You also want these files in the right place for the username in use. You can get these files from michal.
+
+    ~/.ec2/AwsCredentials.properties
+    ~/.ec2/keys/mrjenkins_test.pem
+    ~/.ec2/core-site.xml'
+
+See https://github.com/0xdata/h2o/wiki/H2O-and-S3 for the contents of core-site.xml, or you can copy it from an existing user (check it has s3n info or s3 info or both, depending on what you're doing)
+
 Clone h2o repository (at EC2 cloning is fast). There is not much space on / (do df). But if you go to /tmp and create /tmp/<username> you can clone there?
 
-    git clone https://github.com/0xdata/h2o.git
+    git clone https://github.com/0xdata/h2o.'~/.ec2/AwsCredentials.properties',git
 
 Go to h2o/py/ and create your 3/4/5... EC2 instances:
 
@@ -38,11 +57,11 @@ Go to h2o/py/ and create your 3/4/5... EC2 instances:
 
 The ec2_cmd command will produce file called: ec2-config-r-<some number>.json which is a description of EC2 hosts and follows the same structure as the host file used by tests.
 
-So if you want to change the number of jvms per machine, you can edit that json file and modify this line:
+So if you want to change the number of jvms per machine, you can edit that json file and modify this line. Some tests override the config json, so this is just the default if the test doesn't specify.
 
     "h2o_per_host": 2,
 
-Note that tests can override the json file settings, when they build_cloud_with_hosts. Another entry in the json file that's useful to modify, (but don't exceed available dram):
+Note that tests can override the json file settings, when they build_cloud_with_hosts. Another entry in the json file that's useful to modify, (but don't exceed available dram). Again, some tests override the default.
 
     "java_heap_GB": 11,
 
