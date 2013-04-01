@@ -39,11 +39,11 @@ in the .bashrc
     export AWS_SECRET_ACCESS_KEY=xxxxxxxxxxxxxxxxxxxxxxxN
     export AWS_ACCESS_KEY_ID=xxxxxxxxxxxxxxxxxQ
 
-You also want these files in the right place for the username in use. You can get these files from michal.
+You also want these files in the right place for the username in use. You can get these files from michal or copy from an existing username.
 
     ~/.ec2/AwsCredentials.properties
     ~/.ec2/keys/mrjenkins_test.pem
-    ~/.ec2/core-site.xml'
+    ~/.ec2/core-site.xml
 
 See https://github.com/0xdata/h2o/wiki/H2O-and-S3 for the contents of core-site.xml, or you can copy it from an existing user (check it has s3n info or s3 info or both, depending on what you're doing)
 
