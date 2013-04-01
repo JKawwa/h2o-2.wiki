@@ -63,7 +63,7 @@ You also want these files in the right place for the username in use. You can ge
 
 See https://github.com/0xdata/h2o/wiki/H2O-and-S3 for the contents of core-site.xml, or you can copy it from an existing user (check it has s3n info or s3 info or both, depending on what you're doing)
 
-Clone h2o repository (at EC2 cloning is fast). There is not much space on / (do df). But if you go to /tmp and create /tmp/<username> you can clone there?
+Clone h2o repository (at EC2 cloning is fast). There is not much space on / (do df). But if you go to /tmp and create /tmp/username you can clone there?
 
     git clone https://github.com/0xdata/h2o.'~/.ec2/AwsCredentials.properties',git
 
