@@ -12,6 +12,10 @@ Apparently it's setup for oracle java 1.6:
 ###Review the costs
 It's good to look at the costs for node startup (you get charged for an hour minimum), so you're okay with the costs of what you're doing. Normal use is not much, so don't worry. But you do want to understand the dram, cores, and IO network bw you're getting, for H2O test reasons (behavior varies with configuration).
 
+Nice summary: http://www.ec2instances.info/
+
+Amazon descriptive page: http://aws.amazon.com/ec2/
+
     M1 Large is only 500Mbps interconnect!! (half of the typical 1GE)
     M1 Large (m1.large) has 7.5GB dram, 4 cores and 500 Mbps network. 0.24/hour
     M1 Extra Large (m1.xlarge)  has 1G network, and 15GB dram and 8 cores. 0.48/hour.
