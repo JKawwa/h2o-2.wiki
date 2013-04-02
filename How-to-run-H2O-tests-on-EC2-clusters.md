@@ -3,11 +3,17 @@ Hi, here is overview of EC2 *manual* test execution. -michal.
 ###Required configuration
  - EC2 ssh key (mrjenkins_test.pem - accessible via AWS management of ask @michal)
  - EC2 API ID and KEY (also in AWS management console or ask @michal)
- - access to EC2 machine 
+ - ssh access to EC2 machine in same region as the desired cluster (default: us-east-1)
 
-Apparently it's setup for oracle java 1.6:
+The images you'll get are setup for oracle java 1.6:
 /usr/lib/jvm/java-6-sun-1.6.0.38/jre/lib/jsse.jar
 
+And should have all required python packages installed. If not, use 'sudo easy_install'
+ 
+#### Heads up on su/sudo on ubuntu
+This machines (unlike 0xdata mr_0x*) don't have password assigned to root, so you can't type 'su' and then give a root password. You can, but it will never succeed, no matter what you type. This is the default on ubuntu. 
+
+You have to use the preferred <code>sudo</code> in front of every command that needs root permissions. Alternatively, you can use <code>sudo sh</code> and get a shell that is root.
 
 ###Review the costs
 It's good to look at the costs for node startup (you get charged for an hour minimum), so you're okay with the costs of what you're doing. Normal use is not much, so don't worry. But you do want to understand the dram, cores, and IO network bw you're getting, for H2O test reasons (behavior varies with configuration).
