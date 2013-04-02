@@ -24,6 +24,8 @@ Nice summary: http://www.ec2instances.info/
 
 Amazon descriptive page: http://aws.amazon.com/ec2/
 
+Good detail by Amazon on instance types: http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html
+
     M1 Large is only 500Mbps interconnect!! (half of the typical 1GE)
     M1 Large (m1.large) has 7.5GB dram, 4 cores and 500 Mbps network. 0.24/hour
     M1 Extra Large (m1.xlarge)  has 1G network, and 15GB dram and 8 cores. 0.48/hour.
