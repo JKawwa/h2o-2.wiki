@@ -289,3 +289,21 @@ to get the available args
                           mechanisms
     -rud, --random_udp_drop
                           Drop 20 pct. of the UDP packets at the receive side
+
+
+### Special cases that we'll simplify soon
+
+A Gentle Reader asks:
+michal: what's the right way to terminate this guy if I don't have a json file for him?
+
+    Reservation : r-10952c6d
+    Instances   : 1
+    [i-d1d761b1 : m1.xlarge] RUNNING ec2-54-242-71-176.compute-1.amazonaws.com/54.242.71.176/10.191.67.44 <node_kevin>
+
+Michal answers:
+
+     ./ec2_cmd.py dump_reservation --reservation r-10952c6d --hosts tmp.json
+
+and then
+
+    ./ec2_cmd.py terminate --host tmp.json
