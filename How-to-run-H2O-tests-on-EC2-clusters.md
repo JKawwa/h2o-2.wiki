@@ -15,6 +15,8 @@ This machines (unlike 0xdata mr_0x*) don't have password assigned to root, so yo
 
 You have to use the preferred <code>sudo</code> in front of every command that needs root permissions. Alternatively, you can use <code>sudo sh</code> and get a shell that is root. You have passwordless sudo, so you won't need to type in a password. See below for adding a user to the sudo group if you create a new user.
 
+Also, don't shutdown the initial ssh target below. Only terminate cluster nodes, using the ec2_cmd.py preferably. (although it's okay to use any method).
+
 ###Review the costs
 It's good to look at the costs for node startup (you get charged for an hour minimum), so you're okay with the costs of what you're doing. Normal use is not much, so don't worry. But you do want to understand the dram, cores, and IO network bw you're getting, for H2O test reasons (behavior varies with configuration).
 
