@@ -103,6 +103,10 @@ Go to h2o/py/ and create your 3/4/5... EC2 instances:
 
     python ec2_cmd.py create --instance 5
 
+If you're using a shared username like hduser, it's nice to use <code>--name yourname</code> so running instances from different people can be identified.
+
+    python ec2_cmd.py create --instance 5 --name kevin
+
 The ec2_cmd will print some ssh commands for ssh'ing to the created instances with private ip addresses. You should try one. If it doesn't work, there are two possibilites:
 
 1. If you are in a us-west-1 or us-west-1c region and the default creates instances in us-east-1 region, you won't be able to run the test harness. Terminate the instances you created using the created json:
@@ -127,8 +131,6 @@ Then try the ssh with private ips (from the ec2_cmd.py create stdout) again. A u
 Then you can do things like this:
 
     essh ubuntu@ec2-54-242-71-176.compute-1.amazonaws.com
-
-
 
 The ec2_cmd command will produce file called: ec2-config-r-<some number>.json which is a description of EC2 hosts and follows the same structure as the host file used by tests.
 
@@ -169,7 +171,16 @@ so in n0 I can do:
     ./n0.doit test_cols_enum_multi_import.py
     ./n0.doit test_exec_covtype_cols.py
 
+### Changing the default values used by ec2_cmd.py
 
+Just create a python dictionary in a file  with the key/value pairs you want to change. You can use <code>python ec2_cmd.py show_defaults</code> to see what names and values exist for defaults.
+i.e you can put this in my_default_conf:
+
+    {"instance_type": "cc1.4xlarge"}
+
+Then:
+
+    python ec2_cmd.py --config my_default_conf
 
 ### Can use pattern match for python tests
 Once you get used to knowing what files are where, use pattern matching regex's freely, so minimize typing.
