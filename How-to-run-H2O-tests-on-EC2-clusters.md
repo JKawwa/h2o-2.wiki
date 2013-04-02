@@ -177,7 +177,9 @@ so in n0 I can do:
 Just create a python dictionary in a file  with the key/value pairs you want to change. You can use <code>python ec2_cmd.py show_defaults</code> to see what names and values exist for defaults.
 i.e you can put this in my_default_conf:
 
-    {"instance_type": "cc1.4xlarge"}
+    {"instance_type": "m3.2xlarge"}
+
+It seems like we don't have a way of changing the virtualization type for instances that require hvm virutalization. Also note that the java heap size arg for h2o is changed for some instance_types in ec2_cmd.py. Check that you got what you expected.
 
 Then:
 
