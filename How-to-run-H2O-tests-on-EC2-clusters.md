@@ -294,7 +294,7 @@ to get the available args
 ### Special cases that we'll simplify soon
 
 A Gentle Reader asks:
-michal: what's the right way to terminate this guy if I don't have a json file for him?
+Michal: "What's the right way to terminate this guy if I don't have a json file for him?"
 
     Reservation : r-10952c6d
     Instances   : 1
