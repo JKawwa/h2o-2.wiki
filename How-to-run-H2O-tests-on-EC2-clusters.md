@@ -140,6 +140,7 @@ So if you want to change the number of jvms per machine, you can edit that json 
 
 Tests can override the json file settings, when they build_cloud_with_hosts. Another entry in the json file that's useful to modify, (but don't exceed available dram). Again, some tests override the default.
 
+
     "java_heap_GB": 11,
 
 Watch your commas in the json. The parser isn't user-friendly and the most common error after hand-editing is missing comma, or extra comma at the end of a list of things (json file can't tolerate the extra comma for a last entry). 
@@ -180,7 +181,7 @@ i.e you can put this in my_default_conf:
 
 Then:
 
-    python ec2_cmd.py --config my_default_conf
+    python ec2_cmd.py create --config my_default_conf --instances 1
 
 ### Can use pattern match for python tests
 Once you get used to knowing what files are where, use pattern matching regex's freely, so minimize typing.
@@ -229,7 +230,8 @@ Existing buckets (current state):
     h2o-datasets (plus minus content of /home/0xdiag/datasets/)
     h2o-smalldatasets (files from smalldatasets folder)
 
-To upload files into S3 please use S3 web management console (https://console.aws.amazon.com/s3/)
+To upload files into S3 please use S3 web management console (https:/
+/console.aws.amazon.com/s3/)
 or installed *s3cmd*:
 
     s3cmd put iris.csv s3://h2o-datasets/bflmpsvz.csv
