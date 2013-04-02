@@ -304,8 +304,9 @@ Michal: "What's the right way to terminate this guy if I don't have a json file 
 
 Michal answers:
 
-     ./ec2_cmd.py dump_reservation --reservation r-10952c6d --hosts tmp.json
+     ./ec2_cmd.py dump_reservation --reservation 'r-10952c6d' --hosts tmp.json
 
+(apparently the quotes around the reservation name are needed?)
 and then
 
     ./ec2_cmd.py terminate --host tmp.json
