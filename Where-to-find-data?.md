@@ -13,3 +13,6 @@
 
 ## UCI Machine Learning Library
   * http://archive.ics.uci.edu/ml/datasets.html
+
+## MLData  repository
+   * http://mldata.org/
