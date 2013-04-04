@@ -51,7 +51,7 @@ Or if you want to play with something smaller, a data set from a particular year
 Now that you have your data, lets use H2O to run GLM on your data and make some predictions! [Start H2O from the command line](https://github.com/0xdata/h2o/wiki/How-To-Start-H2O)
 
 1. Open your command line
-2. Run the H2O Jar: Java -jar ```h2o-*.jar```
+2. Run the H2O Jar: ```Java -jar h2o-*.jar```
 3. Upload your data: Once H2O is running on your browser, click on the ```Data -> Upload``` to upload your data set
 4. Parse: Once your data is uploaded you will get a look at a sample of your data. Verify that your data has headers then submit to be parsed.
 5. Parse Once your data is parsed you will see the .hex file in a spread sheet which will point out the size along with number of rows and columns. Review the your data to decide what category/column you would like to predict and which to not include in model.
