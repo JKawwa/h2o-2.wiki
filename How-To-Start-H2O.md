@@ -1,7 +1,7 @@
 ###STEP 1:###
 To start using H2O you will need the following installations:
 
-Download [the H2O Jar file](http://test.0xdata.com/view/Jobs%20top-level/job/h2o.nightly/283/artifact/target/h2o-12.01.22-031213.jar)
+Download [the H2O Jar file](http://0xdata.github.com/h2o/)
 
 Make sure you have [Java JRE or SDK installed](http://www.oracle.com/technetwork/java/javase/downloads/index.html) as H2O runs on Java
 
