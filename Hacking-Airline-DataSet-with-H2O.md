@@ -68,4 +68,5 @@ Once your on H2O and run GLM on your data set, here is what it should look like 
 http://166.78.60.210:54321/GLM.html?key=allyears2k.hex&y=IsDepDelayed&x=0%2C1%2C2%2C3%2C5%2C6%2C7%2C8%2C9%2C12%2C14%2C16%2C17%2C18%2C23%2C29&family=binomial&link=logit&lambda=1.0E-5&alpha=0.5&weight=1.0&case_mode=%3D&case=1.0&n_folds=1&expert_settings=0
 
 
-12. You can see how long it took for H2O to run your model, your coefficients, and your AUC. Once you study the coefficients you can see which affect your accuracy. In this case for example, Origin.SFO has a coefficient of 0.45980 which is quite high and means that when your Origin is SFO your chances of a delayed flight are higher. Same with ORD and ATL.
+###Review Your Model 
+You can see how long it took for H2O to run your model, your coefficients, and your AUC. Once you study the coefficients you can see which affect your accuracy. In this case for example, Origin.SFO has a coefficient of ~0.45980 which is quite high and means that when your Origin is SFO your chances of a delayed flight are higher. If you live in the SF Bay Area, you are aware of this as I am sure you have experienced multiple delays out of SFO. Same with ORD and ATL, I have gotten stuck in ATL multiple times due to delays that caused me to miss my connection.
