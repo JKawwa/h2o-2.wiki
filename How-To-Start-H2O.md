@@ -5,7 +5,7 @@ Download [http://test.0xdata.com/view/Jobs%20top-level/job/h2o.nightly/283/artif
 
 Make sure you have [Java JRE or SDK installed](http://www.oracle.com/technetwork/java/javase/downloads/index.html) as H2O runs on Java
 
-###STEP 2:### 
+###STEP 2: 
 
 ## Starting a H<sub>2</sub>O cluster from the command line
 
