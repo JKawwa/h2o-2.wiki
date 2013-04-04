@@ -47,11 +47,20 @@ https://s3.amazonaws.com/h2o-airlines-unpacked/allyears_10.csv    (120GB)
 
 Or if you want to play with something smaller, a data set from a particular year, for example year 1989:  https://s3.amazonaws.com/h2o-airlines-unpacked/year1989.csv       
 
-Now that you have your data, [Start H2O from the command line](https://github.com/0xdata/h2o/wiki/How-To-Start-H2O)
+##GLM Model## 
+Now that you have your data, lets use H2O to run GLM on your data and make some predictions! [Start H2O from the command line](https://github.com/0xdata/h2o/wiki/How-To-Start-H2O)
 
 1. Open your command line
-2. Goto the folder where you have H2O installed, identify the exact file name
-3. use the java command to run your h2o file. Example: java -jar h2o-*.jar
-4. Click on upload and file your data set
+2. Run the H2O Jar
+3. Upload your data: Once H2O is running on your browser, click on the ```Data -> Upload``` to upload your data set
+4. Parse: Once your data is uploaded you will get a look at a sample of your data. Verify that your data has headers then submit to be parsed.
+5. Parse Once your data is parsed you will see the .hex file in a spread sheet which will point out the size along with number of rows and columns. Review the your data to decide what category/column you would like to predict and which to not include in model.
+6. Build Models using [algorithm]: at the top you will have 4 choices for modeling. For this case pick ```GLM```
+7. Request GLM: First pick your "Y" which is the category/column that you want to predict. Lets try "IsDepDelayed" to predict if the departure of a flight would be delayed. Next pick the categories/columns you want to not include. In this case we want to ignore "ActualElapsedTime", "DepDelay", and "Canceled". Why? H2O can use the data in these categories to make an exact prediction (AUC =.99999). Math is smart! "CancelationCode" is recommended by H2O to be ignored since it has a lot of NAs.
+8. Pick your family: In this case we are picking Binomial since our answer is 0 or 1, delayed or ontime 
+9. H2O recommends you to use the default Alpha (small = 1) and a large Lambda. This is so that the coefficients that are bad predictors go to zero so you can find a subset of columns that are your best predictors. It makes your model generalize better.
+10. Folds: how many folds of cross validation? Run 10 since its not a big data set and the performance is reasonable. For a small data set you can essentially set the number of folds to the number or rows to get a better prediction. I would not recommend for anything beyond 300 rows.
+11. Run GLM!
 
+Once your on H2O and run GLM on your data set, here is what it should look like (you can delete the .html in the URL to see the JSON script):
 http://166.78.60.210:54321/GLM.html?key=allyears2k.hex&y=IsDepDelayed&x=0%2C1%2C2%2C3%2C5%2C6%2C7%2C8%2C9%2C12%2C14%2C16%2C17%2C18%2C23%2C29&family=binomial&link=logit&lambda=1.0E-5&alpha=0.5&weight=1.0&case_mode=%3D&case=1.0&n_folds=1&expert_settings=0
