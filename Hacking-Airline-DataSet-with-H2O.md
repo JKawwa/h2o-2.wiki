@@ -37,3 +37,19 @@ Year,Month,DayofMonth,DayOfWeek,DepTime,CRSDepTime,ArrTime,CRSArrTime,UniqueCarr
 2008,1,3,4,734,730,958,1020,WN,550,N712SW,324,350,314,-22,4,ISP,LAS,2283,2,8,0,,0,NA,NA,NA,NA,NA
 2008,1,3,4,2107,1945,2334,2230,WN,362,N798SW,147,165,134,64,82,ISP,MCO,972,6,7,0,,0,5,0,0,0,59
 ```
+
+You can also play with 
+Airlines all years 1987-2008:      
+https://s3.amazonaws.com/h2o-airlines-unpacked/allyears.csv (12GB)
+
+OR if you want something bigger here is the 10x version:   
+https://s3.amazonaws.com/h2o-airlines-unpacked/allyears_10.csv    (120GB)
+
+Or if you want to play with something smaller, a data set from a particular year, for example year 1989:  https://s3.amazonaws.com/h2o-airlines-unpacked/year1989.csv       
+
+Now that you have your data, [Start H2O from the command line](https://github.com/0xdata/h2o/wiki/How-To-Start-H2O)
+
+1. Open your command line
+2. Goto the folder where you have H2O installed, identify the exact file name
+3. use the java command to run your h2o file. Example: java -jar h2o-*.jar
+4. Click on upload and file your data set
