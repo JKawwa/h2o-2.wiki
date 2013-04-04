@@ -75,7 +75,9 @@ and core-site.xml looks like this:
 ```
 
 ```
-Then from tab, Data > Import HDFS 
- type s3n:// 
-(you should see completion of buckets in s3 over hdfs)
+Then from tab, Data > Import HDFS, type in the text box:
+
+    s3n:// 
+
+And you should see completion of buckets in s3 over hdfs. Pick one of them with the mouse or down arrow/enter to select one.
 ```
