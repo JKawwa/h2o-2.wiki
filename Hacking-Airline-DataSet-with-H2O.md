@@ -53,3 +53,5 @@ Now that you have your data, [Start H2O from the command line](https://github.co
 2. Goto the folder where you have H2O installed, identify the exact file name
 3. use the java command to run your h2o file. Example: java -jar h2o-*.jar
 4. Click on upload and file your data set
+
+http://166.78.60.210:54321/GLM.html?key=allyears2k.hex&y=IsDepDelayed&x=0%2C1%2C2%2C3%2C5%2C6%2C7%2C8%2C9%2C12%2C14%2C16%2C17%2C18%2C23%2C29&family=binomial&link=logit&lambda=1.0E-5&alpha=0.5&weight=1.0&case_mode=%3D&case=1.0&n_folds=1&expert_settings=0
