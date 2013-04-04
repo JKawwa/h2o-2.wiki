@@ -57,8 +57,8 @@ Now that you have your data, lets use H2O to run GLM on your data and make some 
 5. Parse Once your data is parsed you will see the .hex file in a spread sheet which will point out the size along with number of rows and columns. Review the your data to decide what category/column you would like to predict and which to not include in model.
 6. Build Models using [algorithm]: at the top you will have 4 choices for modeling. For this case pick ```GLM```
 7. Request GLM: First pick your "Y" which is the category/column that you want to predict. Lets try "IsDepDelayed" to predict if the departure of a flight would be delayed. Next pick the categories/columns you want to not include. In this case we want to ignore "ActualElapsedTime", "DepDelay", and "Canceled". Why? H2O can use the data in these categories to make an exact prediction (AUC =.99999). Math is smart! "CancelationCode" is recommended by H2O to be ignored since it has a lot of NAs.
-8. Pick your family: In this case we are picking Binomial since our answer is 0 or 1, delayed or ontime 
-9. H2O recommends you to use the default Alpha (small = 1) and a large Lambda. This is so that the coefficients that are bad predictors go to zero so you can find a subset of columns that are your best predictors. It makes your model generalize better.
+8. Pick your family: In this case we are picking Binomial since our answer is 0 or 1, delayed or on time 
+9. H2O recommends you to use the default Alpha (small = .5) and a large Lambda. This is so that the coefficients that are bad predictors go to zero so you can find a subset of columns that are your best predictors. It makes your model generalize better.
 10. Folds: how many folds of cross validation? Run 10 since its not a big data set and the performance is reasonable. For a small data set you can essentially set the number of folds to the number or rows to get a better prediction. I would not recommend for anything beyond 300 rows.
 11. Run GLM!
 
