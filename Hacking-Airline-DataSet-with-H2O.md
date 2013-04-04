@@ -62,5 +62,7 @@ Now that you have your data, lets use H2O to run GLM on your data and make some 
 10. Folds: how many folds of cross validation? Run 10 since its not a big data set and the performance is reasonable. For a small data set you can essentially set the number of folds to the number or rows to get a better prediction. I would not recommend for anything beyond 300 rows.
 11. Run GLM!
 
+
+
 Once your on H2O and run GLM on your data set, here is what it should look like (you can delete the .html in the URL to see the JSON script):
 http://166.78.60.210:54321/GLM.html?key=allyears2k.hex&y=IsDepDelayed&x=0%2C1%2C2%2C3%2C5%2C6%2C7%2C8%2C9%2C12%2C14%2C16%2C17%2C18%2C23%2C29&family=binomial&link=logit&lambda=1.0E-5&alpha=0.5&weight=1.0&case_mode=%3D&case=1.0&n_folds=1&expert_settings=0
