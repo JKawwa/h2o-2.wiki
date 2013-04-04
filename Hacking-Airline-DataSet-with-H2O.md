@@ -49,11 +49,11 @@ https://s3.amazonaws.com/h2o-airlines-unpacked/allyears_10.csv    (120GB)
 Or if you want to play with something smaller, a data set from a particular year, for example year 1989:  https://s3.amazonaws.com/h2o-airlines-unpacked/year1989.csv       
 
 ##GLM Model
-Now that you have your data, lets use H2O to run GLM on your data and make some predictions! In this example we will use H2O to put together a model to predict if a flight will be delayed or not. Look at the "IsDepDelayed" column/category, we will use the data we have to predict this column using a GLM model. Lets start H2O by following the simplified instructions below to get a model in less than 5 minutes. If you want more detail on multiple options like starting an H2O cluster, launching with HDFS or S3 check out this wiki link: [Start H2O from the command line](https://github.com/0xdata/h2o/wiki/How-To-Start-H2O)
+Now that you have your data, lets use H2O to run GLM on your data and make some predictions! In this example we will use H2O to put together a model to predict if a flight will be delayed or not. Look at the "IsDepDelayed" column/category, we will use the data we have to predict this column using a GLM model. Lets start H2O by following the simplified instructions below to get a model on our data in less than 5 minutes. If you want more detail on multiple options like starting an H2O cluster, launching with HDFS or S3 check out this wiki link: [Start H2O from the command line](https://github.com/0xdata/h2o/wiki/How-To-Start-H2O)
 
 1. Open your command line and run the H2O Jar: ```Java -jar h2o-*.jar```
 2. Paste the H2O URL in your browser and your on the H2O home page
-3. `Upload your data`: Once H2O is running on your browser, click on the ```Data -> Upload``` to upload your data set
+3. Upload your data: Once H2O is running on your browser, click on the ```Data -> Upload``` to upload your data set
 4. Parse: Once your data is uploaded you will get a look at a sample of your data. Verify that your data has headers then submit to be parsed.
 5. Once your data is parsed you will see the .hex file in a spread sheet which will point out the size along with number of rows and columns. Review the your data to decide what category/column you would like to predict and which to not include in model.
 6. Build Models using [algorithm]: at the top you will have 4 choices for modeling. For this case pick ```GLM```
