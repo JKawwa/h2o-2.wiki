@@ -1,3 +1,12 @@
+###STEP 1:###
+To start using H2O you will need the following installations:
+
+Download [http://test.0xdata.com/view/Jobs%20top-level/job/h2o.nightly/283/artifact/target/h2o-12.01.22-031213.jar](the H2O Jar file)
+
+Make sure you have [Java JRE or SDK installed](http://www.oracle.com/technetwork/java/javase/downloads/index.html) as H2O runs on Java
+
+###STEP 2:### 
+
 ## Starting a H<sub>2</sub>O cluster from the command line
 
     1. Open the terminal program on your computer 
