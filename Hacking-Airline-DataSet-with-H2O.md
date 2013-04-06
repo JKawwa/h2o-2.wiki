@@ -64,9 +64,9 @@ Lets start H2O by following the simplified instructions below to get a model on 
 8. Pick your ```X```:  Next pick the categories/columns you want to ignore, ```X```. In this case we want to look for the things that are not available to a traveler for more than 24 hours in advance of buying a ticket so they can predict "is my flight going to be delayed?". We want to ignore "ActualElapsedTime", "ArrDelay", "DepDelay", "Canceled", "Diverted", "IsDepDelayed". Why? Well, "ActualElapsedTime", "Canceled", and "Diverted" we would not know. And with "ArrDelay", "DepDelay", and "IsDepDelayed", H2O can use the data in these categories to make an exact prediction (AUC =.99999). Math is smart! "CancelationCode" is recommended by H2O to be ignored since it has a lot of NAs.
 9. Pick your ```Family```: In this case we are picking Binomial since our answer is 0 or 1, delayed or on time. 
 10. ```Link```: In this example we pick logit (logit regression) since its a boolean logical 0 or 1 which is due to us picking binomial.
-11. H2O recommends you to use the default Alpha (small = .5) and a large Lambda. This is so that the coefficients that are bad predictors go to zero so you can find a subset of columns that are your best predictors. It makes your model generalize better.
-12. Folds: how many folds of cross validation? Run 10 since its not a big data set and the performance is reasonable. For a small data set you can essentially set the number of folds to the number or rows to get a better prediction. I would not recommend for anything beyond 300 rows.
-12. Run GLM!
+11. H2O recommends you to use the default Alpha (small = .5) and a large Lambda. This is so that the coefficients that are bad predictors go to zero so you can find a subset of columns that are your best predictors. Basically, it makes your model generalize better.
+12. Folds: how many folds of cross validation? Run 10 since its not a big data set and the performance is reasonable. For a small data set you can essentially set the number of folds to the number or rows to get more cross validation which typically isn't useful beyond 10 or so for large data sets. 
+12. Run GLM by clicking ```Submit```.
 
 Once your on H2O and run GLM on your data set, here is what it should look like (you can delete the .html in the URL to see the JSON script):
 
