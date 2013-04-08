@@ -56,16 +56,17 @@ Lets start H2O by following the simplified instructions below to get a model on 
 
 1. Open your command line and run the H2O Jar: ```Java -jar h2o-*.jar```
 2. Paste the H2O URL in your browser and your on the H2O home page. It should look something like:  ```http://192.168.1.76:54321```
-3. Upload your data: Once H2O is running on your browser, click on the ```Data -> Upload``` to upload your data set
-4. Parse: Once your data is uploaded you will get a look at a sample of your data. Verify that your data has headers then submit to be parsed.
+3. _Upload your data_: Once H2O is running on your browser, click on the ```Data -> Upload``` to upload your data set
+4. _Parse_: Once your data is uploaded you will get a look at a sample of your data. Verify that your data has headers then submit to be parsed.
 5. Once your data is parsed you will see the .hex file in a spread sheet which will point out the size along with number of rows and columns. Review the your data to decide what category/column you would like to predict and which to not include in model.
-6. Build Models using [algorithm]: at the top you will have 4 choices for modeling. For this case pick ```GLM```
-7. Request GLM: First pick your ```Y``` which is the category/column that you want to predict. In this case we are using "IsArrDelayed" as our ```Y``` to predict if the arrival of a flight would be delayed.
-8. Pick your ```X```:  Next pick the categories/columns you want to ignore, ```X```. In this case we want to look for the things that are not available to a traveler for more than 24 hours in advance of buying a ticket so they can predict "is my flight going to be delayed?". We want to ignore "ActualElapsedTime", "ArrDelay", "DepDelay", "Canceled", "Diverted", "IsDepDelayed". Why? Well, "ActualElapsedTime", "Canceled", and "Diverted" we would not know. And with "ArrDelay", "DepDelay", and "IsDepDelayed", H2O can use the data in these categories to make an exact prediction (AUC =.99999). Math is smart! "CancelationCode" is recommended by H2O to be ignored since it has a lot of NAs.
+6. _Choose your algorithm and build models_: at the top ofthe page you will have 4 choices for modeling. For this case pick ```GLM``` and begin at the H2O request GLM page
+7. ```Y``` - _What you want to predict_: First pick your ```Y``` which is the category/column that you want to predict. In this case we are using "IsArrDelayed" as our ```Y``` to predict if the arrival of a flight would be delayed.
+8. ```X```- _What you want to ignore_:  Next pick the categories/columns you want H2O to ignore in its analysis, ```X```. In this case we want to look for the things that are not available to a traveler for more than 24 hours in advance of buying a ticket so they can predict "is my flight going to be delayed?". 
+We want to ignore "ActualElapsedTime", "ArrDelay", "DepDelay", "Canceled", "Diverted", "IsDepDelayed". Why? Well, "ActualElapsedTime", "Canceled", and "Diverted" we would not know. And with "ArrDelay", "DepDelay", and "IsDepDelayed", H2O can use the data in these categories to make an exact prediction (AUC =.99999). Math is smart! "CancelationCode" is recommended by H2O to be ignored since it has a lot of NAs.
 9. Pick your ```Family```: In this case we are picking Binomial since our answer is 0 or 1, delayed or on time. 
 10. ```Link```: In this example we pick logit (logit regression) since its a boolean logical 0 or 1 which is due to us picking binomial.
-11. H2O recommends you to use the default Alpha (small = .5) and a large Lambda. This is so that the coefficients that are bad predictors go to zero so you can find a subset of columns that are your best predictors. Basically, it makes your model generalize better.
-12. Folds: how many folds of cross validation? Run 10 since its not a big data set and the performance is reasonable. For a small data set you can essentially set the number of folds to the number or rows to get more cross validation which typically isn't useful beyond 10 or so for large data sets. 
+11. _Alpha and Lamda_: H2O defaults to a small Alpha (.5) and a large Lambda. This is so that the coefficients that are bad predictors go to zero so you can find a subset of columns that are your best predictors. Basically, it makes your model generalize better.
+12. _Folds_: how many folds of cross validation? Run 10 since its not a big data set and the performance is reasonable. For a small data set you can essentially set the number of folds to the number or rows to get more cross validation which typically isn't useful beyond 10 or so for large data sets. 
 12. Run GLM by clicking ```Submit```.
 
 Once your on H2O and run GLM on your data set, here is what it should look like (you can delete the .html in the URL to see the JSON script):
