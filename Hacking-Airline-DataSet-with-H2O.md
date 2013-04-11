@@ -41,13 +41,13 @@ Year,Month,DayofMonth,DayOfWeek,DepTime,CRSDepTime,ArrTime,CRSArrTime,UniqueCarr
 You can also play with the following data sets. You can download your data to your local machine, VM, HDFS, S3, ...
  
 Airlines all years 1987-2008:      
-https://s3.amazonaws.com/h2o-airlines-unpacked/allyears.csv (12GB)
+https://s3.amazonaws.com/h2o-airlines-unpacked/allyears.csv (12 GB)
 
 Or if you want something bigger here is the 10x version:   
-https://s3.amazonaws.com/h2o-airlines-unpacked/allyears_10.csv    (120GB)
+https://s3.amazonaws.com/h2o-airlines-unpacked/allyears_10.csv    (120 GB)
 
 Or if you want to play with something smaller collection of 2000 rows from all years airline data set. For this example we will be using this this data set:  
-https://s3.amazonaws.com/h2o-airlines-unpacked/allyears2k.csv      
+https://s3.amazonaws.com/h2o-airlines-unpacked/allyears2k.csv      (4.5 MB)
 
 ##GLM Model
 Now that you have your data, lets use H2O to run GLM on your data and make some predictions! In this example we will use H2O to put together a model to predict if a flight will arrive on time. Look at the "IsArrDelayed" column/category, we will use the data we have to predict this column using GLM (Generalized Linear Model). First off, what is GLM? Some call it logistic regression, others call it logit regression. GLM functions work better if you know something about the distribution of the variables. By definition, "In statistics, the generalized linear model (GLM) is a flexible generalization of ordinary linear regression that allows for response variables that have other than a normal distribution. The GLM generalizes linear regression by allowing the linear model to be related to the response variable via a link function and by allowing the magnitude of the variance of each measurement to be a function of its predicted value." ([Wikipedia > GLM] (http://en.wikipedia.org/wiki/Generalized_linear_model)) In short, its a good algorithm for predicting stuff. You can also get more info on [The H2O GLM and its arguments here](https://github.com/0xdata/h2o/wiki/GLM).
