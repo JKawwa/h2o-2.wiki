@@ -13,6 +13,7 @@
 
 ## UCI Machine Learning Library
   * http://archive.ics.uci.edu/ml/datasets.html
+    * _Human Activity Recognition Using Smartphones_ http://archive.ics.uci.edu/ml/datasets/Human+Activity+Recognition+Using+Smartphones
 
 ## MLData  repository
    * http://mldata.org/
