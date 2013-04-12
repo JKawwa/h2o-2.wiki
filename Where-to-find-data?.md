@@ -16,3 +16,6 @@
 
 ## MLData  repository
    * http://mldata.org/
+
+## Open flights database
+   * http://openflights.org/data.html
