@@ -20,3 +20,18 @@
 
 ## Open flights database
    * http://openflights.org/data.html
+
+## GitHub challenge
+   * https://github.com/blog/1450-the-github-data-challenge-ii
+
+## Yelp dataset challenge
+   * https://www.yelp.com/dataset_challenge
+
+## Netflix prize
+   * http://stackoverflow.com/questions/1407957/netflix-prize-dataset
+
+## Palo Alto Open Data
+   * http://www.cityofpaloalto.org/gov/depts/it/open_data/default.asp
+
+## WorldBank data
+   * http://data.worldbank.org/data-catalog
