@@ -35,3 +35,13 @@
 
 ## WorldBank data
    * http://data.worldbank.org/data-catalog
+
+## Stanford dataset library
+   * http://snap.stanford.edu/data/index.html
+
+## Million songs database
+   * http://labrosa.ee.columbia.edu/millionsong/pages/getting-dataset
+
+## Seismic data
+   * http://sioseis.ucsd.edu/segy.header.html
+
