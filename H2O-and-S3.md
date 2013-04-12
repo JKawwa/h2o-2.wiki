@@ -81,6 +81,7 @@ Then from tab, Data > Import HDFS, type in the text box:
 And you should see completion of buckets in s3 over hdfs. Pick one of them with the mouse or down arrow/enter to select one.
 
 # S3 best practices
+* Few interesting notes about S3 performance tuning http://aws.typepad.com/aws/2012/03/amazon-s3-performance-tips-tricks-seattle-hiring-event.html
 * Error handling http://docs.aws.amazon.com/AmazonS3/latest/dev/ErrorBestPractices.html
 * Best practices for using S3 http://aws.amazon.com/articles/1904?_encoding=UTF8&jiveRedirect=1
 * Designing the cloud https://jineshvaria.s3.amazonaws.com/public/cloudbestpractices-jvaria.pdf
