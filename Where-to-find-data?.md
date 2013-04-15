@@ -45,3 +45,5 @@
 ## Seismic data
    * http://sioseis.ucsd.edu/segy.header.html
 
+## Capital bikes share data
+   * https://www.capitalbikeshare.com/trip-history-data
