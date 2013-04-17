@@ -30,16 +30,16 @@ Functions, too, are supported. You can call them in R/Python way with named argu
 * **log**(src) - returns the log2 of a given column
 * **colSwap**(source,col,newCol) - returns a new dataset that looks exactly as source dataset, with the column col (column index, or string literal, !NOT! identifier) is replaced with the column specified in the newCol argument. Example: colSwap(covtype,2,cars$cylinders).
 
-* **makeEnum**(vector) - returns a new column that is the enumeration of the given column. Essentially reparses the column's double values to enumerize them. Please note that this takes awfully long time if the input column contains a lot of distinctive values!!
+* **factor**(vector) - returns a new column that is the enumeration of the given column. Essentially reparses the column's double values to enumerize them. Please note that this takes awfully long time if the input column contains a lot of distinctive values!!
 
 For replacing a column with boolean -
 
 * colSwap(all.hex,34,(all.hex[34] == 0 ? 0 : 1)
 * **randomFilter**(srcFrame,rows,seed) - randomly selects rows elements from the given value (multiple columns are possible). Seed is required.
 For allstate data
-* b=colSwap(claim.hex,34,makeEnum(claim.hex[34] == 0 ? 0 : 1))
+* b=colSwap(claim.hex,34,factor(claim.hex[34] == 0 ? 0 : 1))
 Log Transformation of Claims Column
-* e=colSwap(claim.hex,34,makeEnum(claim.hex[34] <10 ? 0 : (claim.hex[34] <100 ? 1 : (claim.hex[34] <1000 ? 2 : 3))))
+* e=colSwap(claim.hex,34,factor(claim.hex[34] <10 ? 0 : (claim.hex[34] <100 ? 1 : (claim.hex[34] <1000 ? 2 : 3))))
 
 * # R interop
 
