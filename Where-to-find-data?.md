@@ -47,3 +47,16 @@
 
 ## Capital bikes share data
    * https://www.capitalbikeshare.com/trip-history-data
+
+## European Open Data
+   * http://open-data.europa.eu/en/ - 5890 datasets !
+
+## US Open Data
+   * http://www.data.gov/ 
+   * http://www.data.gov/opendatasites
+
+## Infochips
+   * http://www.infochimps.com/
+
+
+
