@@ -90,6 +90,12 @@ Added feature: spotting % as "percentage" - and auto-dividing by 100. So "100%" 
 
 Added feature: ignore $ in numeric columns.
 
+# Some current 'issues'
+
+1) H2O thinks single character '+' and '-' are numbers.
+2) H2O thinks a string matching the regex '[0-9]*[eE]' is a number. Probably also if the number has any valid set of digits, decimal point, fraction. It should look for minimal a digit after the [eE]
+3) regex [-+][eE] seems to be considered a number
+
 # Comments
 
 If the document follows the above mentioned rules, we should always parse it correctly. Violations should be reported, please assign the bugs immediately to me (Peta). We will however parse a lot more than specified here, but in general when you diverge from these rules, the behavior is unspecified.
