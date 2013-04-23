@@ -103,11 +103,11 @@ Clone h2o repository (at EC2 cloning is fast). There is not much space on / (do 
 ### Creating a cluster of EC2 instances
 Go to h2o/py/ and create your 3/4/5... EC2 instances:
 
-    python ec2_cmd.py create --instance 5
+    python ec2_cmd.py create --instances 5
 
 If you're using a shared username like hduser, it's nice to use <code>--name yourname</code> so running instances from different people can be identified.
 
-    python ec2_cmd.py create --instance 5 --name kevin
+    python ec2_cmd.py create --instances 5 --name kevin
 
 The ec2_cmd will print some ssh commands for ssh'ing to the created instances with private ip addresses. You should try one. If it doesn't work, there are two possibilites:
 
@@ -117,7 +117,7 @@ The ec2_cmd will print some ssh commands for ssh'ing to the created instances wi
 
  and create new ones in the us-west-1 region with:
 
-        python ec2_cmd.py create --instance 5 -r us-west-1
+        python ec2_cmd.py create --instances 5 -r us-west-1
 
  or vice-versa if the region mismatch was the opposite case. It's okay to create us-west-1 instances if you are on an ec2 instance in us-west-1c.
 
@@ -207,23 +207,43 @@ After your manual testing, or before leaving the office, you should terminate th
 ### Detail on ec2_cmd.py args
 
     $ py ec2_cmd.py -h
-    usage: ec2_cmd.py [-h] [--config CONFIG] [--instances INSTANCES] [--hosts HOSTS]
-                  {create,terminate,stop,reboot,start,distribute_h2o,start_h2o,stop_h2o,show_defaults}
+
+    usage: ec2_cmd.py [-h] [-c CONFIG] [-i INSTANCES] [-H HOSTS] [-r REGION]
+                  [--reservation RESERVATION] [--name NAME]
+                  [--timeout TIMEOUT] [--instance_type INSTANCE_TYPE]
+                  [--cmd CMD]
+
+    {help,demo,create,terminate,stop,reboot,start,distribute_h2o,
+         start_h2o,show_defaults,dump_reservation,show_reservations,clean_tmp,nexec}
 
     H2O EC2 instances launcher
 
     positional arguments:
-      {create,terminate,stop,reboot,start,distribute_h2o,start_h2o,stop_h2o,show_defaults}
-                          EC2 instances action
+    {help,demo,create,terminate,stop,reboot,start,distribute_h2o,
+        start_h2o,show_defaults,dump_reservation,show_reservations,clean_tmp,nexec}
+
+                        EC2 instances action!
 
     optional arguments:
-    -h, --help            show this help message and exit
-    --config CONFIG       Configuration file to configure NEW EC2 instances (if
-                          not specified default is used - see "show_defaults")
-    --instances INSTANCES
-                          Number of instances to launch
-    --hosts HOSTS         Hosts file describing existing "EXISTING" EC2
-                          instances
+      -h, --help            show this help message and exit
+      -c CONFIG, --config CONFIG
+                        Configuration file to configure NEW EC2 instances (if
+                        not specified default is used - see "show_defaults")
+      -i INSTANCES, --instances INSTANCES
+                        Number of instances to launch
+      -H HOSTS, --hosts HOSTS
+                        Hosts file describing existing "EXISTING" EC2
+                        instances
+      -r REGION, --region REGION
+                        Specifies target create region
+      --reservation RESERVATION
+                        Reservation ID, for example "r-1824ec65"
+      --name NAME           Name for launched instances
+      --timeout TIMEOUT     Timeout in seconds.
+      --instance_type INSTANCE_TYPE
+                        Enfore a type of EC2 to launch (e.g., m2.2xlarge).
+     --cmd CMD             Shell command to be executed by nexec.
+ 
 
 ###S3
 
