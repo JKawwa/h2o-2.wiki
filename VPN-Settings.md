@@ -14,8 +14,9 @@
 
 4. Click Authentication Settings...
 
-        Shared Secret: vpn@0xdata
-        Group Name: VPNClient
+        Shared Secret: xxx
+        Group Name: xxx
+(see 0xdata team member for this)
 
 5. Click Apply
 6. Click Connect
