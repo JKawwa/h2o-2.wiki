@@ -105,7 +105,11 @@ https://ccp.cloudera.com/display/CDHDOC/CDH3+Installation
 
     sudo vi cloudera-cm4.list
        deb [arch=amd64] http://archive.cloudera.com/cm45beta/ubuntu/precise/amd64/cm precise-cm4 contrib
-       deb-src http://archive.cloudera.com/cm45beta/ubuntu/precise/amd64/cm precise-cm4 contri
+       deb-src http://archive.cloudera.com/cm45beta/ubuntu/precise/amd64/cm precise-cm4 contrib
+
+       # Packages for Cloudera's Distribution for Hadoop, Version 4, on Ubuntu 12.04 x86_64
+       deb [arch=amd64] http://archive.cloudera.com/cm4/ubuntu/precise/amd64/cm precise-cm4 contrib
+       deb-src http://archive.cloudera.com/cm4/ubuntu/precise/amd64/cm precise-cm4 contrib
 
 add the GPG key for confirming good downloads
 
