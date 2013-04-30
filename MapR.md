@@ -270,25 +270,30 @@ we were able to copy a file (-copyFromLocal) using mapr/mapr)
 watch the space on /home/mapr 
 should be able to copy up to 20GB total datasets and still have headroom
 
-*Admin*
-How to restart mapr -
-root@mr-0x1:~# service mapr-zookeeper start
-JMX enabled by default
-Using config: /opt/mapr/zookeeper/zookeeper-3.3.2/conf/zoo.cfg
-Starting zookeeper ... STARTED
-root@mr-0x1:~# service mapr-warden start
-Starting WARDEN, logging to /opt/mapr/logs/warden.log
-For diagnostics look at /opt/mapr/logs/ for createsystemvolumes.log, warden.log and configured services log files
+###Admin
+
+How to restart mapr:
+
+    # service mapr-zookeeper start
+    JMX enabled by default
+    Using config: /opt/mapr/zookeeper/zookeeper-3.3.2/conf/zoo.cfg
+    Starting zookeeper ... STARTED
+
+    # service mapr-warden start
+    Starting WARDEN, logging to /opt/mapr/logs/warden.log
+    For diagnostics look at /opt/mapr/logs/ for createsystemvolumes.log, warden.log and configured services log files
 
 Then as user mapr
-_su - mapr_
 
-mapr@mr-0x1:~$ /opt/mapr/hadoop/hadoop-0.20.2/bin/hadoop fs -ls /var/mapr
-Found 1 items
-drwxr-xr-x   - mapr mapr          4 2012-10-28 13:32 /var/mapr/metrics
-mapr@mr-0x1:~$ /opt/mapr/hadoop/hadoop-0.20.2/bin/hadoop fs -copyFromLocal prostate_long.csv.gz /var/mapr
-mapr@mr-0x1:~$ /opt/mapr/hadoop/hadoop-0.20.2/bin/hadoop fs -ls /var/maprFound 2 items
-drwxr-xr-x   - mapr mapr          4 2012-10-28 13:32 /var/mapr/metrics
--rwxr-xr-x   3 mapr mapr     110707 2012-10-28 15:51 /var/mapr/prostate_long.csv.gz
+    $ /opt/mapr/hadoop/hadoop-0.20.2/bin/hadoop fs -ls /var/mapr
+    Found 1 items
+    drwxr-xr-x   - mapr mapr          4 2012-10-28 13:32 /var/mapr/metrics
+
+    $ /opt/mapr/hadoop/hadoop-0.20.2/bin/hadoop fs -copyFromLocal prostate_long.csv.gz  /var/mapr
+    
+    $ /opt/mapr/hadoop/hadoop-0.20.2/bin/hadoop fs -ls /var/mapr
+    Found 2 items
+    drwxr-xr-x   - mapr mapr          4 2012-10-28 13:32 /var/mapr/metrics
+    -rwxr-xr-x   3 mapr mapr     110707 2012-10-28 15:51 /var/mapr/prostate_long.csv.gz
 
 ***
