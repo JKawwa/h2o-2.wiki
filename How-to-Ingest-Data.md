@@ -1,6 +1,6 @@
 ##Upload file
 
-1. Make sure h2o is open.(See 'How to start H2O' 
+1. Make sure h2o is open.(See 'How to start H2O')
 2. Locate the folder name that contains the data you want to ingest.
 3. Once you have opened h2o click DATA.
 4. Then click UPLOAD FILE
