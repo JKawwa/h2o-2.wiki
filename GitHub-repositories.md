@@ -61,6 +61,11 @@ git cherry-pick deadbabe0101
 git push public master
 ```
 
+## Recommended code changes for customer repositories
+* edit .project and change `<name>h2o</name>` to `<name>h2o.jahoda</name>`
+* separate all new customer sourcec into src-custom - it should symplify change tracking
+* ?more?
+
 ## References
 * http://git-scm.com/book/ch2-5.html
 
