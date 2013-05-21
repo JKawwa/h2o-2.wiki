@@ -28,7 +28,7 @@ git push origin jahoda
 ```
 git remote add public git://github.com/0xdata/h2o.git
 ```
-To list remotes use ```git remote -v```
+To list remotes use ```git remote -v```, to inspect a remote use `git remote show origin`
 
 2. fetch all changes from _public_ remote
 ```
