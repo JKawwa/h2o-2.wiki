@@ -47,4 +47,20 @@ git checkout jahoda
 git merge master
 ```
 
+### How do I back-port changes from private branch into public master?
+1. Think about that - this step is *DANGEROUS* since you can introduce a code which is customer-specific into public branch !!!!
+2. Think again !!!
+3. Find a commit which you want to back-port and find its hash
+4. Cherry pick a commit into master at customer repository. Cherry-pick directly commit the change, if you want to avoid commit use `-n` option
+```
+git checkout master
+git cherry-pick deadbabe0101
+```
+5. Push change into public h2o master. This will not work, since above we used read-only URL of public H2O repository (the skilled user knows how to edit `.git/config` and change it :) 
+```
+git push public master
+```
+
+## References
+* http://git-scm.com/book/ch2-5.html
 
