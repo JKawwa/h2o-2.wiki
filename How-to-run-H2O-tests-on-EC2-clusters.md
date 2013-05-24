@@ -56,15 +56,15 @@ Our test harness uses private ips and requires the cluster, and the node you're 
 
 ### If you want your own user. 
 
-Useful because clusters get created with your username for easy identification
+Useful because clusters get created with your username for easy identification.
 On Ubuntu best to use
 
     sudo adduser <username>
 
-see http://www.howtogeek.com/howto/ubuntu/add-a-user-on-ubuntu-server/
-You'll want to setup ~/.ec2 and ~/.ssh also. See below.
+see http://www.howtogeek.com/howto/ubuntu/add-a-user-on-ubuntu-server 
 
-You want to be able to sudo from this user so do: 
+You'll want to setup ~/.ec2 and ~/.ssh also. See below.
+You want to be able to sudo from this user. So do: 
 
     sudo usermod -a -G sudo <username>
 
