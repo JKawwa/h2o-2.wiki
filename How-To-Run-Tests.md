@@ -8,7 +8,7 @@ Many people just copy jars to other machines, and start a H2O cloud, and then us
 
 If you're running windows, the stuff below assumes you will run Windows Python (in a Cmd.exe). If you want to run within Cygwin, there's another page covering the Python install: https://github.com/0xdata/h2o/wiki/Installing-Python-inside-Cygwin
 
-### get setup with git
+### Setup git
 typically you'll want to put the ssh key of your machine in the git profile.
 
 Install git from here:
