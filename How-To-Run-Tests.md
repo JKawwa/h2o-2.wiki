@@ -221,7 +221,7 @@ you'll get back something like this (windows example)
     Python 2.7.3 (default, Apr 10 2012, 23:24:47) [MSC v.1500 64 bit (AMD64)] on win32
 
 
-### installing paramiko on windows, pre-compiled PyCrypto binaries are available
+### Installing paramiko on windows, pre-compiled PyCrypto binaries are available
 	
 There are precompiled binaries from 2011 here, which should be fine?
 
