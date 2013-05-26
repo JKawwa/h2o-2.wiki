@@ -6,6 +6,8 @@ The 171-175 machines are modern 4-core i5s, with 32 GB dram, the 176-180 are 8 t
 
 Many people just copy jars to other machines, and start a H2O cloud, and then use the browser to do testing. This assumes you want to do junit and python testing. (no details on writing junit tests.
 
+If you're running windows, the stuff below assumes you will run Windows Python. If you want to run within Cygwin, there's another page.
+
 ### get setup with git
 typically you'll want to put the ssh key of your machine in the git profile.
 
