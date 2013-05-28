@@ -11,10 +11,9 @@ Set Working Directory:
 ```
 
 List files in a Directory:
-
 ```
  files <- list.files(full.names=TRUE,pattern=".*csv")
-``` 
+```
 
 Parse (H2O) a CSV file:
 ```
