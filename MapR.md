@@ -35,11 +35,15 @@ If you get no response, the mapr processes may not be up. log into 192.168.1.171
 if no java processes are running, you can start mapr by:
 
     cd /home/root/mapr_install_stuff
-    ./mapr_up
+    ./mapr_down.sh
+    ./mapr_up.sh
 
 Result should look like:
 
-    root@mr-0x1:~/mapr_install_stuff# ./mapr_up
+    root@mr-0x1:~/mapr_install_stuff# ./mapr_up.sh
+
+<actually a lot different now with 5 nodes, but it's something like this>
+
     JMX enabled by default
     Using config: /opt/mapr/zookeeper/zookeeper-3.3.2/conf/zoo.cfg
     Starting zookeeper ... STARTED
