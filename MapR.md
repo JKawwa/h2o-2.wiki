@@ -26,7 +26,7 @@ In house: (note the https is required)
 192.168.1.171 has the hostname "mr-0x1"
 so equivalently:
 
-    https://192.168.1.171:8443/#dashboard
+    https://mr-0x1:8443/#dashboard
 
 If you get no response, the mapr processes may not be up. log into 192.168.1.171 (root/0xdata) and 
 
