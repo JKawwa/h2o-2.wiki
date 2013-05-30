@@ -11,7 +11,7 @@ admin gui (note it's https) is at
     password: mapr
 
 
-Cluster plan:
+Cluster roles:
 
     192.168.1.171-175 all run tasktracker and fileserver
     192.168.1.173 runs jobtracker
