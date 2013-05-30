@@ -120,7 +120,8 @@ TODO: I am not sure about umask.
 
 
 ### How to find out mapr url to connect to after login to node?
-      How to figure out mapr config:
+How to figure out mapr config:
+
       cat /opt/mapr/conf/mapr-clusters.conf 
       mapr_0xdata 10.188.77.216:7222
 
@@ -134,7 +135,7 @@ According to documentation
 >Before installing MapR, decide on the name, user id (UID) and group id (GID) for the MapR user. The MapR user must exist on each node, and the user name, UID and primary GID must match on all nodes.
 
 ### MapR privileges scheme
-Here is a summary of MapR-FS privileges configuration (it is also in wiki)
+Here is a summary of MapR-FS privileges configuration
 
 **MapR-FS:**
  - users: mapr (~as MapR-FS administrator), hduser (~as user of MaprFS)
@@ -144,8 +145,10 @@ Here is a summary of MapR-FS privileges configuration (it is also in wiki)
     - volume 'mapr_home' mounted into /user/mapr
 
   - the privileges are configured as follows:
-`drwxr-x---   - hduser mapr                  0 2012-10-29 17:42 /user/hduser
-drwxr-x---   - mapr    mapr                  2 2012-10-29 18:09 /user/mapr
+
+    drwxr-x---   - hduser mapr                  0 2012-10-29 17:42 /user/hduser
+    drwxr-x---   - mapr    mapr                  2 2012-10-29 18:09 /user/mapr
+
 (directories has 0750 permission to detect wrong client side setup, perhaps 0700 would be better)`
 
 H20 side:
