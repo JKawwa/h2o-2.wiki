@@ -4,15 +4,17 @@ I have a script for restarting the cluster, but it's probably best for me to res
 login to 192.168.1.171-175 as user=mapr pass=mapr if you want to push or create files in the mapr filesystem
 
 
-admin gui (note it's https) is at https://192.168.1.172:8443
-user: mapr
-password: mapr
+admin gui (note it's https) is at 
+
+    https://192.168.1.172:8443
+    user: mapr
+    password: mapr
 
 
-192.168.1.171-175 all run tasktracker and fileserver
-192.168.1.173 runs jobtracker
-192.168.1.172 runs the webserver (gui)
-192.168.1.171 runs the CLDB (i believe this is equivalent to namenode on hadoop. I only have one CLDB though, so there's no redundancy (mapr feature of providing this redundancy)
+    192.168.1.171-175 all run tasktracker and fileserver
+    192.168.1.173 runs jobtracker
+    192.168.1.172 runs the webserver (gui)
+    192.168.1.171 runs the CLDB (i believe this is equivalent to namenode on hadoop. I only have one CLDB though, so there's no redundancy (mapr feature of providing this redundancy)
 
 all run mapr metrics to a mysql database on 192.168.1.172
 
@@ -25,7 +27,7 @@ Mapr wants all the gid and uid #'s to match for username .. user=mapr on those m
 
 192.168.1.171 has a 3TB disk, so it's /dev/sda5 /dev/sda6 /dev/sda7 (shouldn't care unless you look at low level mapr stuff
 
-192.168.1.172-175 all have a 1TB disk as /dev/sdb. the partitions for mapr are /dev/sdb5 /dev/sdb6 /dev/sdb7
+192.168.1.172-175 all have a 1TB disk as /dev/sdb. The partitions for mapr are /dev/sdb5 /dev/sdb6 /dev/sdb7
 
 
 no hbase installed
@@ -34,6 +36,4 @@ no hbase installed
 If you look at the node names, mr-0x2 has the short hostname in the web gui. I think because it's the local host running the webserver.
 the other nodes have the long hostname ...i.e. mr-0x1.0xdata.loc
 
-I had ran the mapr configure.sh with the long hostnames. Not sure if I can affect this or whether it's just an OS hostname oddity. Shouldn't matter. (just in case you're wondering
-I
-
+I had ran the mapr configure.sh with the long hostnames. Not sure if I can affect this or whether it's just an OS hostname oddity. Shouldn't matter. (just in case you're wondering).
