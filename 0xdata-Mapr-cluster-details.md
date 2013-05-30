@@ -1,5 +1,4 @@
-
-I'll put this info in a wiki. I have a script for restarting the cluster, but it's probably best for me to restart it if ever needed. (until I get a better feel for it's stability)
+I have a script for restarting the cluster, but it's probably best for me to restart it if ever needed. (until I get a better feel for it's stability). (my random notes/scripts are in /root/mapr_install_stuff on 171-175. Should all be identical, although I typically execute just from 171)
 
 
 login to 192.168.1.171-175 as user=mapr pass=mapr if you want to push or create files in the mapr filesystem
