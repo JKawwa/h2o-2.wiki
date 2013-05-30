@@ -86,10 +86,12 @@ to have access to the location. If a user stores file its uid/gid is assigned to
 TODO: I am not sure about umask.
  
 ### How do I install mapR client?
-     http://www.mapr.com/doc/display/MapR/Setting+Up+the+Client#SettingUptheClient
-     After installation:
-     anand-2:mapr sris$ hadoop/hadoop-0.20.2/bin/hadoop fs -ls maprfs://192.168.1.170/
-     anand-2:mapr sris$ hadoop/hadoop-0.20.2/bin/hadoop fs -ls maprfs://192.168.1.170:7222/
+http://www.mapr.com/doc/display/MapR/Setting+Up+the+Client#SettingUptheClient
+
+After installation:
+     $ hadoop/hadoop-0.20.2/bin/hadoop fs -ls maprfs://192.168.1.170/
+     $ hadoop/hadoop-0.20.2/bin/hadoop fs -ls maprfs://192.168.1.170:7222/
+
       12/10/28 17:11:09 WARN fs.MapRFileSystem: Could not find any cluster, defaulting to localhost
       Found 5 items
        -rwxr-xr-x   3 1004 1005       3555 2012-10-26 17:59 /.bashrc
