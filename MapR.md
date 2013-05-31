@@ -208,8 +208,8 @@ deb http://package.mapr.com/releases/ecosystem/ubuntu binary/`
 
 Notes: one cldb node, at least 3 zookeper, each node should include mapr-fileserver
  - nodeA: mapr-cldb mapr-webserver mapr-zookeeper mapr-fileserver
- - nodeB: mapr-fileserver mapr-zookeper
- - nodeC: mapr-fileserver mapr-zookeper
+ - nodeB: mapr-fileserver mapr-zookeeper
+ - nodeC: mapr-fileserver mapr-zookeeper
  - nodeD: mapr-fileserver
 
 Run apt-get install for listed package above on corresponding nodes.
@@ -247,19 +247,23 @@ note the schema is maprfs, not hdfs. I got distracted trying to use MapR's NFS s
 
 So people should be ready to do an RF on covtype.data from mapr, on Monday?
 
-    hadoop fs -ls  maprfs://192.168.1.170:7222/
+    $ hadoop fs -ls  maprfs://192.168.1.170:7222/
     Found 1 items
     drwxr-xr-x   - mapr mapr          1 2012-10-24 19:13 /var
-    hduser@mr-0x1:/opt/mapr/hadoop/hadoop-0.20.2/bin$ hadoop fs -ls  maprfs://192.168.1.170:7222/
+
+    $ hadoop fs -ls  maprfs://192.168.1.170:7222/
     Found 1 items
     drwxr-xr-x   - mapr mapr          1 2012-10-24 19:13 /var
-    hduser@mr-0x1:/opt/mapr/hadoop/hadoop-0.20.2/bin$ hadoop fs -ls  maprfs://192.168.1.170:7222/var
+    
+    $ hadoop fs -ls  maprfs://192.168.1.170:7222/var
     Found 1 items
     drwxr-xr-x   - mapr mapr          1 2012-10-24 19:13 /var/mapr
-    hduser@mr-0x1:/opt/mapr/hadoop/hadoop-0.20.2/bin$ hadoop fs -ls  maprfs://192.168.1.170:7222/var/mapr
+    
+    $ hadoop fs -ls  maprfs://192.168.1.170:7222/var/mapr
     Found 1 items
     drwxr-xr-x   - mapr mapr          3 2012-10-26 17:02 /var/mapr/metrics
-    hduser@mr-0x1:/opt/mapr/hadoop/hadoop-0.20.2/bin$ !!/metrics
+    
+    $ !!/metrics
     hadoop fs -ls  maprfs://192.168.1.170:7222/var/mapr/metrics
     Found 3 items
     -rw-r--r--   3 mapr mapr       8951 2012-10-25 16:32 /var/mapr/metrics/October.25.2012
@@ -269,15 +273,7 @@ So people should be ready to do an RF on covtype.data from mapr, on Monday?
 
 https://192.168.1.170:8443/#dashboard
 
-until we fully understand username and groups in hdfs/mapr, it's probably best to su - hduser (password hduser) so files you copy to the maprfs have username=hduser permissions, so everyone can read and write them (including h2o???) unclear how h2o permissions are resolved.
-
-UPDATE: use username/password of mapr/mapr
-we had to update JAVA_HOME on the .bashrc for username mapr..it points to java 1.6 but that's okay (I think both 1.6 and 1.7 are on that machine)
-
-we were able to copy a file (-copyFromLocal) using mapr/mapr)
-
-watch the space on /home/mapr 
-should be able to copy up to 20GB total datasets and still have headroom
+Until we fully understand username and groups in hdfs/mapr, it's probably best to su - mapr (password mapr) so files you copy to the maprfs have username=mapr permissions, so everyone can read and write them (including h2o???) unclear how h2o permissions are resolved.
 
 ###Admin
 
