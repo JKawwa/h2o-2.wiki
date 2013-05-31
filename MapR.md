@@ -59,14 +59,16 @@ In AWS:
     passwd:   mapr
 
 ### How do I restart MapR?
-    root# service mapr-zookeeper start
-    JMX enabled by default
-    Using config: /opt/mapr/zookeeper/zookeeper-3.3.2/conf/zoo.cfg
-    Starting zookeeper ... STARTED
-    root# service mapr-warden start
-    Starting WARDEN, logging to /opt/mapr/logs/warden.log
-    For diagnostics look at /opt/mapr/logs/ for createsystemvolumes.log, warden.log and configured services  log files
 
+Best to look at the sample script on 192.168.1.171
+in /root/mapr_install_stuff.
+cd /home/root/mapr_install_stuff
+./mapr_down.sh
+./mapr_up.sh
+
+mapr talks about waiting after starting things, and sequencing the start for multiple nodes. The script
+can be modified for other clusters. (just runs on one node, 192.168.1.171..no-op on other nodes)
+ 
 ### How do I add files to MapR?
    As user mapr run `su - mapr`
 
