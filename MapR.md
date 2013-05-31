@@ -70,13 +70,13 @@ In AWS:
 ### How do I add files to MapR?
    As user mapr run `su - mapr`
 
-    mapr@mr-0x1:~$ /opt/mapr/hadoop/hadoop-0.20.2/bin/hadoop fs -ls /var/mapr
+    $ /opt/mapr/hadoop/hadoop-0.20.2/bin/hadoop fs -ls /var/mapr
     Found 1 items
     drwxr-xr-x   - mapr mapr          4 2012-10-28 13:32 /var/mapr/metrics
 
-    mapr@mr-0x1:~$ /opt/mapr/hadoop/hadoop-0.20.2/bin/hadoop fs -copyFromLocal prostate_long.csv.gz   /var/mapr
+    $ /opt/mapr/hadoop/hadoop-0.20.2/bin/hadoop fs -copyFromLocal prostate_long.csv.gz   /var/mapr
 
-    mapr@mr-0x1:~$ /opt/mapr/hadoop/hadoop-0.20.2/bin/hadoop fs -ls /var/maprFound 2 items 
+    $ /opt/mapr/hadoop/hadoop-0.20.2/bin/hadoop fs -ls /var/maprFound 2 items 
     drwxr-xr-x   - mapr mapr          4 2012-10-28 13:32 /var/mapr/metrics
     -rwxr-xr-x   3 mapr mapr     110707 2012-10-28 15:51 /var/mapr/prostate_long.csv.gz
 
