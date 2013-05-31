@@ -50,8 +50,6 @@ Result should look like:
     Starting WARDEN, logging to /opt/mapr/logs/warden.log
     For diagnostics look at /opt/mapr/logs/ for createsystemvolumes.log, warden.log and configured services log files
 
-
-
 In AWS:
 
     https://23.21.217.170:8443/#dashboard (instance BigInstance21 provides mapr-webserver)
@@ -62,9 +60,10 @@ In AWS:
 
 Best to look at the sample script on 192.168.1.171
 in /root/mapr_install_stuff.
-cd /home/root/mapr_install_stuff
-./mapr_down.sh
-./mapr_up.sh
+
+    cd /home/root/mapr_install_stuff
+    ./mapr_down.sh
+    ./mapr_up.sh
 
 mapr talks about waiting after starting things, and sequencing the start for multiple nodes. The script
 can be modified for other clusters. (just runs on one node, 192.168.1.171..no-op on other nodes)
@@ -72,13 +71,14 @@ can be modified for other clusters. (just runs on one node, 192.168.1.171..no-op
 ### How do I add files to MapR?
    As user mapr run `su - mapr`
 
-    $ /opt/mapr/hadoop/hadoop-0.20.2/bin/hadoop fs -ls /var/mapr
+    $ hadoop fs -ls /var/mapr
     Found 1 items
     drwxr-xr-x   - mapr mapr          4 2012-10-28 13:32 /var/mapr/metrics
 
-    $ /opt/mapr/hadoop/hadoop-0.20.2/bin/hadoop fs -copyFromLocal prostate_long.csv.gz   /var/mapr
+    $ hadoop fs -copyFromLocal prostate_long.csv.gz   /var/mapr
 
-    $ /opt/mapr/hadoop/hadoop-0.20.2/bin/hadoop fs -ls /var/maprFound 2 items 
+    $ hadoop fs -ls /var/mapr
+    Found 2 items 
     drwxr-xr-x   - mapr mapr          4 2012-10-28 13:32 /var/mapr/metrics
     -rwxr-xr-x   3 mapr mapr     110707 2012-10-28 15:51 /var/mapr/prostate_long.csv.gz
 
@@ -91,8 +91,8 @@ TODO: I am not sure about umask.
 http://www.mapr.com/doc/display/MapR/Setting+Up+the+Client#SettingUptheClient
 
 After installation:
-     $ hadoop/hadoop-0.20.2/bin/hadoop fs -ls maprfs://192.168.1.170/
-     $ hadoop/hadoop-0.20.2/bin/hadoop fs -ls maprfs://192.168.1.170:7222/
+     $ hadoop fs -ls maprfs://192.168.1.170/
+     $ hadoop fs -ls maprfs://192.168.1.170:7222/
 
       12/10/28 17:11:09 WARN fs.MapRFileSystem: Could not find any cluster, defaulting to localhost
       Found 5 items
