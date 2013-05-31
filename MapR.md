@@ -237,15 +237,9 @@ it's a _little_ confusing keeping track of all these hadoop/cloudera/mapr comman
 
 mapr uses the original "hadoop" name (instead of cloudera's new hdfs)
 
-in any case
-
-executing on 192.168.1.170 (the mapr box)
-
-I got a ls of the mapr filesystem (nothing there, basically)
-
-note the schema is maprfs, not hdfs. I got distracted trying to use MapR's NFS support, but dropped that. Then got distracted trying to install just their client on other boxes to talk to them. Finally just decided to use the client on the MapR box that got installed with the node..that worked. Supposedly they promote pushing data from hdfs to mapr directly, using hadoop, but we don't have map/reduce running on our hdfs right now. Maybe I'll just copy files to this machine and then push them into the mapr fs for us on testing next week.
-
-So people should be ready to do an RF on covtype.data from mapr, on Monday?
+ 
+Note the schema is maprfs, not hdfs. I got distracted trying to use MapR's NFS support, but dropped that. Then got distracted trying to install just their client on other boxes to talk to them. Finally just decided to use the client on the MapR box that got installed with the node..that worked. 
+ 
 
     $ hadoop fs -ls  maprfs://192.168.1.170:7222/
     Found 1 items
@@ -263,8 +257,7 @@ So people should be ready to do an RF on covtype.data from mapr, on Monday?
     Found 1 items
     drwxr-xr-x   - mapr mapr          3 2012-10-26 17:02 /var/mapr/metrics
     
-    $ !!/metrics
-    hadoop fs -ls  maprfs://192.168.1.170:7222/var/mapr/metrics
+    $ hadoop fs -ls  maprfs://192.168.1.170:7222/var/mapr/metrics
     Found 3 items
     -rw-r--r--   3 mapr mapr       8951 2012-10-25 16:32 /var/mapr/metrics/October.25.2012
     -rw-r--r--   3 mapr mapr       9993 2012-10-26 16:32 /var/mapr/metrics/October.26.2012
@@ -289,14 +282,15 @@ How to restart mapr:
     For diagnostics look at /opt/mapr/logs/ for createsystemvolumes.log, warden.log and configured services log files
 
 Then as user mapr
+(assume hadoop resolves as /opt/mapr/hadoop/hadoop-0.20.2/bin/hadoop)
 
-    $ /opt/mapr/hadoop/hadoop-0.20.2/bin/hadoop fs -ls /var/mapr
+    $ hadoop fs -ls /var/mapr
     Found 1 items
     drwxr-xr-x   - mapr mapr          4 2012-10-28 13:32 /var/mapr/metrics
 
-    $ /opt/mapr/hadoop/hadoop-0.20.2/bin/hadoop fs -copyFromLocal prostate_long.csv.gz  /var/mapr
+    $ hadoop fs -copyFromLocal prostate_long.csv.gz  /var/mapr
     
-    $ /opt/mapr/hadoop/hadoop-0.20.2/bin/hadoop fs -ls /var/mapr
+    $ hadoop fs -ls /var/mapr
     Found 2 items
     drwxr-xr-x   - mapr mapr          4 2012-10-28 13:32 /var/mapr/metrics
     -rwxr-xr-x   3 mapr mapr     110707 2012-10-28 15:51 /var/mapr/prostate_long.csv.gz
