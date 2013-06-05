@@ -63,3 +63,6 @@
 
 ## Statistics Netherlands
    * http://www.cbs.nl/en-GB/menu/home/default.htm?Languageswitch=on
+
+## Quandl 6M financial, economics, and social datasets
+   * http://www.quandl.com/
