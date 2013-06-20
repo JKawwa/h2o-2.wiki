@@ -25,7 +25,7 @@ Functions, too, are supported. You can call them in R/Python way with named argu
 * **mean**(src) - returns the mean of the given column
 * **filter**(srcFrame,bitVect) - filters the given value (multiple cols possible) by given bit vector (single column)
 * **slice**(srcFrame,start,count<to the end>) - slices the given value (multiple cols possible), from start row (inclusive), includes count rows. If count is omitted, includes all rows till the end of the value.  
-* **randomBitVector**(size,selected) - create a size long vector with "selected" 1's, and the remainder 0's.
+* **randomBitVector**(size,selected,seed) - create a size long vector with "selected" 1's, and the remainder 0's.
 * **randomFilter**(srcFrame,rows,seed) - randomly selects rows elements from the given value (multiple columns are possible). Seed is required.
 * **log**(src) - returns the log2 of a given column
 * **colSwap**(source,col,newCol) - returns a new dataset that looks exactly as source dataset, with the column col (column index, or string literal, !NOT! identifier) is replaced with the column specified in the newCol argument. Example: colSwap(covtype,2,cars$cylinders).
