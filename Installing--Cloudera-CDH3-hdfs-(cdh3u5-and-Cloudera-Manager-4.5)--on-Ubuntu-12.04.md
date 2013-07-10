@@ -12,7 +12,7 @@ If you type "hadoop version" at the command line after installing cdh3u5, you'll
 
 But Cloudera modified some things. They added security methods. Notably the ipc server version number got bumped. You'll see ipc server version mismatches in the cdh3u5 logs when h2o talks to it, if you try to use apache 0.20.2 jars in h2o to talk to a cdh3u5 cluster.
 
-The right h2o hdfs_version is "cdh3u5"
+The right h2o hdfs_version is now called "cdh3" (it used to be cdh3u5)
 
 ### Working on all nodes at once.
 Most of these things want to be the same on all nodes (except only one gets the cloudera manager server)
