@@ -14,3 +14,72 @@ https://nycopendata.socrata.com/
 
 ## Rents & Neighborhoods
 http://www.huduser.org/portal/datasets/HUD_data_matrix.html
+
+##Amazon Public Datasets
+ * http://www.kaggle.com/
+
+##NASA Open Data
+ * http://data.nasa.gov/
+
+## Airlines Dataset
+ * http://stat-computing.org/dataexpo/2009/the-data.html - but so far it contains years 1987-2007 (based on  http://www.stat.purdue.edu/~sguha/rhipe/doc/html/airline.html).
+ * Data source: http://www.transtats.bts.gov/Fields.asp?Table_ID=236
+
+## Kaggle Competitions
+  * http://www.kaggle.com/
+
+## UCI Machine Learning Library
+  * http://archive.ics.uci.edu/ml/datasets.html
+    * _Human Activity Recognition Using Smartphones_ http://archive.ics.uci.edu/ml/datasets/Human+Activity+Recognition+Using+Smartphones
+
+## MLData  repository
+   * http://mldata.org/
+
+## Open flights database
+   * http://openflights.org/data.html
+
+## GitHub challenge
+   * https://github.com/blog/1450-the-github-data-challenge-ii
+
+## Yelp dataset challenge
+   * https://www.yelp.com/dataset_challenge
+
+## Netflix prize
+   * http://stackoverflow.com/questions/1407957/netflix-prize-dataset
+
+## Palo Alto Open Data
+   * http://www.cityofpaloalto.org/gov/depts/it/open_data/default.asp
+
+## WorldBank data
+   * http://data.worldbank.org/data-catalog
+
+## Stanford dataset library
+   * http://snap.stanford.edu/data/index.html
+
+## Million songs database
+   * http://labrosa.ee.columbia.edu/millionsong/pages/getting-dataset
+
+## Seismic data
+   * http://sioseis.ucsd.edu/segy.header.html
+
+## Capital bikes share data
+   * https://www.capitalbikeshare.com/trip-history-data
+
+## European Open Data
+   * http://open-data.europa.eu/en/ - 5890 datasets !
+
+## US Open Data
+   * http://www.data.gov/ 
+   * http://www.data.gov/opendatasites
+
+## Infochips
+   * http://www.infochimps.com/
+
+## Guardian data
+   * http://www.guardian.co.uk/news/datablog/interactive/2013/jan/14/all-our-datasets-index
+
+## Statistics Netherlands
+   * http://www.cbs.nl/en-GB/menu/home/default.htm?Languageswitch=on
+
+## Quandl 6M financial, economics, and social datasets
+   * http://www.quandl.com/
