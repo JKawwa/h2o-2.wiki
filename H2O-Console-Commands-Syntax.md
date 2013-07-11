@@ -14,7 +14,7 @@ Note the default hex key name may need to have the "|" escapes surrounding it (b
 
 http://192.168.1.173:54321/Exec.json?expression=min(|28589c4dd0-1ca5-4588-83c6-0c7u.hex|,1)
 
-Although H2O creates default key names with numbers at the beginning, they are not legal key names for the Exec. They can be escaped by surrounding the key name with | (vertical bar). Preferably, like most language variable names, the keys should be named starting with a letter.
+Old versions of H2O created default key names with numbers at the beginning, they are not legal key names for the Exec. They can be escaped by surrounding the key name with | (vertical bar). Preferably, like most language variable names, the keys should be named starting with a letter. But current versions of H2O should not create key names that start with numbers.
 
 # Expressions available from web interface
 
