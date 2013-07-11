@@ -1,13 +1,20 @@
 # Extensions to the JSON/REST to support R and Python
 R and Python use the JSON/REST api to interact with H2O. This interface is also available through the H2O browser at 
 
-http://192.168.1.173:55313/Exec?Expr=()
+UPDATE: Exec.html exists but currently always gets NPE
+Exec or Exec.json returns json.
 
-The Expression box can be filled with expressions to operate on keys. It will create urls like:
+You can go to the console and type in the expressions also.
 
-http://192.168.1.173:55313/Exec?Expr=min(|28589c4dd0-1ca5-4588-83c6-0c7d8669e23b.hex|,1)
+http://192.168.1.173:54321/Exec.json?expression=<expression>
 
-Although H2O creates default key names with numbers at the beginning, they are not legal key names, but can be escaped by surrounding the key name with | (vertical bar). Preferably, like most language variable names, the keys should be named starting with a letter.
+The Expression box can be filled with expressions to operate on keys. It will create urls like the following.
+
+Note the default hex key name may need to have the "|" escapes surrounding it (because of the "-" chars?)
+
+http://192.168.1.173:54321/Exec.json?expression=min(|28589c4dd0-1ca5-4588-83c6-0c7u.hex|,1)
+
+Although H2O creates default key names with numbers at the beginning, they are not legal key names for the Exec. They can be escaped by surrounding the key name with | (vertical bar). Preferably, like most language variable names, the keys should be named starting with a letter.
 
 # Expressions available from web interface
 
