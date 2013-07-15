@@ -36,6 +36,10 @@ Press, S James, and Sandra Wilson. "Choosing Between Logistic Regression and Dis
 Analysis." Journal of the American Statistical Association 73.364 (April, 2012): 699–705.
 http://www.statpt.com/logistic/press_1978.pdf
 
+Pearce, Jennie, and Simon Ferrier. "Evaluating the Predictive Performance of Habitat Models
+Developed Using Logistic Regression." Ecological modelling 133.3 (2000): 225-245.
+http://www.whoi.edu/cms/files/Ecological_Modelling_2000_Pearce_53557.pdf
+
 ## GBM
 
 Friedman, Jerome, Trevor Hastie, and Robert Tibshirani. "Additive Logistic Regression: A
