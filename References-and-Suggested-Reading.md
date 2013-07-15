@@ -30,6 +30,12 @@ http://biecek.pl/MIMUW/uploads/Nelder_GLM.pdf
 Frome, E L. "The Analysis of Rates Using Poisson Regression Models." Biometrics (1983): 665-674.
 http://www.csm.ornl.gov/~frome/BE/FP/FromeBiometrics83.pdf
 
+### Logistic (binomial and multinomial)
+
+Press, S James, and Sandra Wilson. "Choosing Between Logistic Regression and Discriminant
+Analysis." Journal of the American Statistical Association 73.364 (April, 2012): 699–705.
+http://www.statpt.com/logistic/press_1978.pdf
+
 ## GBM
 
 Friedman, Jerome, Trevor Hastie, and Robert Tibshirani. "Additive Logistic Regression: A
