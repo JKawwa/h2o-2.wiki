@@ -15,8 +15,8 @@ https://nycopendata.socrata.com/
 ## Rents & Neighborhoods
 http://www.huduser.org/portal/datasets/HUD_data_matrix.html
 
-##Amazon Public Datasets
- * http://www.kaggle.com/
+##Many Eyes Community Datasets
+ * http://www-958.ibm.com/software/analytics/manyeyes/
 
 ##NASA Open Data
  * http://data.nasa.gov/
