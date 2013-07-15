@@ -2,6 +2,12 @@ Understanding the algorithms of H20 is an integral part of using the platform co
 
 Below are the citations of seminal articles, and articles demonstrating rigorous application of the algorithms of H20. Included are references for algos currently in the works. This list is not meant to be exhaustive, but rather to provide an abbreviated syllabus to help develop a strong understanding. 
 
+## Recommended Reading Overall:
+
+Hastie, Trevor, Robert Tibshirani, and J Jerome H Friedman. The Elements of Statistical Learning.
+Vol. 1. N.p.: Springer New York, 2001.
+http://www.stanford.edu/~hastie/local.ftp/Springer/OLD//ESLII_print4.pdf
+
 ## GLM:
 ### GLM (in general)
 
