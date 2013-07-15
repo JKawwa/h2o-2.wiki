@@ -7,13 +7,16 @@ Below are the citations of seminal articles, and articles demonstrating rigorous
 
 Goldberger, Arthur S. "Best Linear Unbiased Prediction in the Generalized Linear Regression
 Model." Journal of the American Statistical Association 57.298 (1962): 369-375.
+http://people.umass.edu/~bioep740/yr2009/topics/goldberger-jasa1962-369.pdf
 
 Guisan, Antoine, Thomas C Edwards Jr, and Trevor Hastie. "Generalized Linear and Generalized
 Additive Models in Studies of Species Distributions: Setting the Scene." Ecological modelling
-157.2 (2002): 89-100.
+157.2 (2002): 89-100. 
+http://www.stanford.edu/~hastie/Papers/GuisanEtAl_EcolModel-2003.pdf
 
 Nelder, John A, and Robert WM Wedderburn. "Generalized Linear Models." Journal of the Royal
 Statistical Society. Series A (General) (1972): 370-384.
+http://biecek.pl/MIMUW/uploads/Nelder_GLM.pdf
 
 
 ### Poisson 
