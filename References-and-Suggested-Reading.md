@@ -29,3 +29,10 @@ http://biecek.pl/MIMUW/uploads/Nelder_GLM.pdf
 
 Frome, E L. "The Analysis of Rates Using Poisson Regression Models." Biometrics (1983): 665-674.
 http://www.csm.ornl.gov/~frome/BE/FP/FromeBiometrics83.pdf
+
+## GBM
+
+Friedman, Jerome, Trevor Hastie, and Robert Tibshirani. "Additive Logistic Regression: A
+Statistical View of Boosting (With Discussion and a Rejoinder by the Authors)." The Annals of
+Statistics 28.2 (2000): 337-407
+http://projecteuclid.org/DPubS?service=UI&version=1.0&verb=Display&handle=euclid.aos/1016218223
