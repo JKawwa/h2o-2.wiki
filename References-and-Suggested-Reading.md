@@ -22,10 +22,4 @@ http://biecek.pl/MIMUW/uploads/Nelder_GLM.pdf
 ### Poisson 
 
 Frome, E L. "The Analysis of Rates Using Poisson Regression Models." Biometrics (1983): 665-674.
-
-Gardner, William, Edward P Mulvey, and Esther C Shaw. "Regression Analyses of Counts and Rates:
-Poisson, Overdispersed Poisson, and Negative Binomial Models." Psychological bulletin 118.3
-(1995)
-
-Karlis, Dimitris, and Loukia Meligkotsidou. "Multivariate Poisson Regression with Covariance
-Structure." Statistics and Computing 15.4: 255-265
+http://www.csm.ornl.gov/~frome/BE/FP/FromeBiometrics83.pdf
