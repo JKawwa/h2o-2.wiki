@@ -363,7 +363,9 @@ And you can always 'Upload' from anywhere you have access to.
 ### Installing R on ec2 machine that runs python (not h2o targets)
 
 Need to add something for installing R on client machines that are not EC2.
-This works for ubuntu.
+This works for ubuntu 12.04 (precise)
+
+
 (point to the right pem file here)
 
     # this is the machine running jenkins
