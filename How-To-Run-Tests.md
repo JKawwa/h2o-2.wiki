@@ -367,11 +367,32 @@ This works for ubuntu.
 (point to the right pem file here)
 
     # this is the machine running jenkins
-    ssh -i 0xdata_Big.pem ubuntu@23.23.182.217
+    ssh -i ~/.ec2/keys/0xdata_Big.pem ubuntu@23.23.182.217
 
     apt-get install r-base
     # go into R to see that it installed
     R
+
+2.14.1 is missing paste0
+you'll need a 2.15 version  
+get the key
+
+     sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E084DAB9
+
+add to /etc/apt/sources.list (don't corrupt it!
+save the old one
+     sudo cp /etc/apt/sources.list /etc/apt/sources.list.old
+
+     sudo vi /etc/apt/sources.list
+
+add
+
+     deb http://cran.stat.ucla.edu/bin/linux/ubuntu precise/ 
+
+then
+     sudo apt-get update
+     sudo apt-get upgrade
+
 
     # if you try to install RCurl without libcurl
     ERROR: configuration failed for package 'RCurl'
@@ -383,6 +404,8 @@ background reading:http://www.omegahat.org/RCurl/FAQ.html
     locate libcurl
 
     R
+    (may need to answer prompts on these..do each individually here)
+
     install.packages("RCurl")
     install.packages("rjson")
     install.packages("xts")
