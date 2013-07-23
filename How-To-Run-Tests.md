@@ -363,7 +363,10 @@ And you can always 'Upload' from anywhere you have access to.
 ### Installing R on ec2 machine that runs python (not h2o targets)
 
 Need to add something for installing R on client machines that are not EC2.
-This works for ubuntu 12.04 (precise)
+This works for ubuntu 12.04 (precise). it will install R version 3.0.1
+when you're done:
+R version 3.0.1 (2013-05-16) -- "Good Sport"
+
 
 
 (point to the right pem file here)
@@ -376,7 +379,7 @@ This works for ubuntu 12.04 (precise)
     R
 
 2.14.1 is missing paste0
-you'll need a 2.15 version  
+you'll need a >2.15 version  
 get the key
 
      sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E084DAB9
