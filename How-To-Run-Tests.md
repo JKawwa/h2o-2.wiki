@@ -359,3 +359,25 @@ This hdfs access issue will be hidden from you if you use the python tests, but 
 /home/0xdiag/datasets is a common folder on all machines for using import_folder with the tests. Anyone can access those.
 
 And you can always 'Upload' from anywhere you have access to.
+
+### Installing R on ec2 machine that runs python (not h2o targets)
+
+Need to add something for installing R on client machines that are not EC2.
+This works for ubuntu.
+(point to the right pem file here)
+
+    ssh -i 0xdata_Big.pem ubuntu@23.23.182.217
+    apt-get install r-base
+    # go into R to see that it installed
+    R
+
+    # if you try to install RCurl without libcurl
+    ERROR: configuration failed for package 'RCurl'
+
+background reading:http://www.omegahat.org/RCurl/FAQ.html
+
+    # need to do this before the RCurl install
+    sudo apt-get install libcurl4-openssl-dev
+    locate libcurl
+    install.packages("RCurl");
+    install.packages("rjson")
