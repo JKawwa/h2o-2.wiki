@@ -367,16 +367,11 @@ This works for ubuntu 12.04 (precise). it will install R version 3.0.1
 when you're done:
 R version 3.0.1 (2013-05-16) -- "Good Sport"
 
-
-
 (point to the right pem file here)
 
     # this is the machine running jenkins
     ssh -i ~/.ec2/keys/0xdata_Big.pem ubuntu@23.23.182.217
 
-    apt-get install r-base
-    # go into R to see that it installed
-    R
 
 2.14.1 is missing paste0
 you'll need a >2.15 version  
@@ -399,6 +394,9 @@ then
      sudo apt-get update
      sudo apt-get upgrade
 
+    apt-get install r-base
+    # go into R to see that it installed
+    R
 
     # if you try to install RCurl without libcurl
     ERROR: configuration failed for package 'RCurl'
@@ -425,4 +423,11 @@ Test your R installation with
     cd h2o/R
     R
     source ("H2OTestComparison.R")
- 
+
+
+The next step may need Python.h first, to do the psutil upgrade
+
+    sudo apt-get install python2.7-dev
+
+may need to make sure the python psutil is up to date
+    sudo easy_install --upgrade psutil
