@@ -386,3 +386,13 @@ background reading:http://www.omegahat.org/RCurl/FAQ.html
     install.packages("RCurl")
     install.packages("rjson")
     install.packages("xts")
+    install.packages("randomForest")
+    install.packages("glmnet")
+    install.packages("gbm")
+
+Test your R installation with
+
+    cd h2o/R
+    R
+    source ("H2OTestComparison.R")
+ 
