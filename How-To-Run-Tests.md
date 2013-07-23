@@ -365,7 +365,7 @@ And you can always 'Upload' from anywhere you have access to.
 Need to add something for installing R on client machines that are not EC2.
 This works for ubuntu.
 (point to the right pem file here)
-
+    # this is the machine running jenkins
     ssh -i 0xdata_Big.pem ubuntu@23.23.182.217
     apt-get install r-base
     # go into R to see that it installed
