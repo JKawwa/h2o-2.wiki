@@ -395,6 +395,7 @@ add
      deb http://cran.stat.ucla.edu/bin/linux/ubuntu precise/ 
 
 then
+
      sudo apt-get update
      sudo apt-get upgrade
 
