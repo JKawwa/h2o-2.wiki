@@ -383,3 +383,4 @@ background reading:http://www.omegahat.org/RCurl/FAQ.html
     R
     install.packages("RCurl")
     install.packages("rjson")
+    install.packages("xts")
