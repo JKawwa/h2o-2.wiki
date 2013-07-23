@@ -385,7 +385,7 @@ save the old one
 
      sudo vi /etc/apt/sources.list
 
-add
+add this. This apparently distributes 3.0 of R, which is a significant release. Unlike other 2.x releases, you will need to re-install all packages after jumping to 3.0. The install.packages listed below should be sufficient for use with H2O and doing comparisons.
 
      deb http://cran.stat.ucla.edu/bin/linux/ubuntu precise/ 
 
