@@ -409,7 +409,8 @@ background reading:http://www.omegahat.org/RCurl/FAQ.html
     sudo apt-get install libcurl4-openssl-dev
     locate libcurl
 
-    R
+RCurl seems to need to install as root (if need to override)
+    sudo R
     (may need to answer prompts on these..do each individually here)
 
     install.packages("RCurl")
