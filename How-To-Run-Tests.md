@@ -379,5 +379,7 @@ background reading:http://www.omegahat.org/RCurl/FAQ.html
     # need to do this before the RCurl install
     sudo apt-get install libcurl4-openssl-dev
     locate libcurl
+
+    R
     install.packages("RCurl");
     install.packages("rjson")
