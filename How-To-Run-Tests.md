@@ -430,4 +430,5 @@ The next step may need Python.h first, to do the psutil upgrade
     sudo apt-get install python2.7-dev
 
 may need to make sure the python psutil is up to date
+
     sudo easy_install --upgrade psutil
