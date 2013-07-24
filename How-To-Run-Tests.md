@@ -394,7 +394,7 @@ then
      sudo apt-get update
      sudo apt-get upgrade
 
-    apt-get install r-base
+    sudo apt-get install r-base
     # go into R to see that it installed
     R
 
