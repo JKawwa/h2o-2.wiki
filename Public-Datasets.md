@@ -83,3 +83,6 @@ http://www.huduser.org/portal/datasets/HUD_data_matrix.html
 
 ## Quandl 6M financial, economics, and social datasets
    * http://www.quandl.com/
+
+## Caret 
+   * http://caret.r-forge.r-project.org/datasets.html
