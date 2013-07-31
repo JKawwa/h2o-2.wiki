@@ -6,6 +6,15 @@ This will create a tar.gz file, e.g. h2o_1.2.3.4567.tar.gz, which is the H2O R p
 
     install.packages("Path/To/H2O/Package/h2o_1.2.3.4567.tar.gz", repos = NULL, type = "source")
 
-This should install the R package. You only need to do this once, unless there is an update to h2o-package. Now, to load the library, type library(h2o) in R.
+This should install the R package. You only need to do this once, unless there is an update to h2o-package. To load the library, type library(h2o) in R. This must be done every time you start a new instance of R.
 
-The current package documentation is located at https://github.com/0xdata/h2o/blob/master/R/h2o-package/h2o_package.pdf (click View Raw), and also in h2o/R/h2o-package/h2o_package.pdf. To view the available demos, type demo(package = "h2o"), and to run one of the demos, such as h2o.glm, type demo(h2o.glm). 
+The current package documentation is located at (click View Raw)
+
+    https://github.com/0xdata/h2o/blob/master/R/h2o-package/h2o_package.pdf 
+
+and also in h2o/R/h2o-package/h2o_package.pdf. To view and run the available demos, type 
+
+    demo(package = "h2o")
+    demo(h2o.glm)
+    demo(h2o.kmeans)
+    demo(h2o.randomForest)
