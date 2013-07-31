@@ -1,45 +1,11 @@
-So you start by running clean instance of H2O. Make sure it is on localhost:54321. If it will be somewhere else, you might change the server you connect to using:
+Assuming you have pulled the h2o directory, cd into the h2o/R folder and type in the command line
 
-     h2o.SERVER = "newServer:port"
+     R CMD build h2o-package
 
-in R console.
+This will create a tar.gz file, e.g. h2o_1.2.3.4567.tar.gz, which is the H2O R package. Open up R and in the console, type
 
-You then must source the H2O.R file, on my machine, I do the following:
+    install.packages("Path/To/H2O/Package/h2o_1.2.3.4567.tar.gz", repos = NULL, type = "source")
 
-     source('~/devel/0xdata/hexbase/R/H2O.R')
+This should install the R package. You only need to do this once, unless there is an update to h2o-package. Now, to load the library, type library(h2o) in R.
 
-Now you can run the commands. First import the dataset covtype. You can either load it using the webpage, or you can use the h2o.importFile, which is R function for convenience - it is IMPORT, not a put file so the file you are importing must be on the server computer - if that is different from the pc you are running R from. Do use absolute paths - again, they are decoded by the server, not the client:
-
-       h2o.importFile("covtype","/home/peta/covtype")
-
-Returns the sum of 12th column:
-
-       h2o(sum(covtype[12]))
-
-Inspects covtype, returns numrows, and columns information
-
-       h2o.inspect(covtype)
-
-returns 100 lines from line 100 of covtype
-
-       h2o(slice(covtype,100,100))
-
-filters only those rows where 12th column is 1
-
-      h2o.filter(covtype, covtype[12] == 1)
-
-calculates the binomial glm and returns the result in a list (we will format it better in the future)
-
-      h2o.glm(covtype, Y = 12, family=binomial)
-
-This filters all rows where 6th covtype column is smaller than the mean of that column.
-
-      h2o.filter(covtype, covtype[6] < mean(covtype[6]))
-
-To show we can do also basic arithmetics:
-
-      h2o(covtype[1] + covtype[2] * 4 + max(covtype[6]) * covtype[1] + 7 - covtype[3])
-
-And you wanted to see the log function and force the result to be not a vector, but a single column dataframe:
-
-     h2o(log(covtype[1]))
+The current package documentation is located at https://github.com/0xdata/h2o/blob/master/R/h2o-package/h2o_package.pdf (click View Raw), and also in h2o/R/h2o-package/h2o_package.pdf. To view the available demos, type demo(package = "h2o"), and to run one of the demos, such as h2o.glm, type demo(h2o.glm). 
