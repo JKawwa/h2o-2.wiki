@@ -1,4 +1,3 @@
-
 A raw data file is interpreted (parsed) to create a data .hex file. Raw data that can be parsed, doesn't necessarily meet the requirements of all algorithms. This specification only covers the H2O parsing step.
 
 Logistic regression may limit the values in output classes. Random Forest may limit the number of unique output class values, or exclude fractional values.
@@ -110,6 +109,12 @@ non-standard issues:
 * labels can be integers or reals (not enums/strings)
 
 * a multi-label format allows [label] to be a comma-separated group of labels.
+
+* H2O should be able to tolerate any number of spaces between tokens?
+
+* H2O should be able to tolerate any of the supported lineends?
+
+* Tab not legal for whitespace between tokens
 
 ### libsvm data format
 [label] [index1]:[value1] [index2]:[value2] ...
