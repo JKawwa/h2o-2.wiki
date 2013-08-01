@@ -1,4 +1,4 @@
-# Parser Specification
+
 A raw data file is interpreted (parsed) to create a data .hex file. Raw data that can be parsed, doesn't necessarily meet the requirements of all algorithms. This specification only covers the H2O parsing step.
 
 Logistic regression may limit the values in output classes. Random Forest may limit the number of unique output class values, or exclude fractional values.
@@ -117,7 +117,7 @@ non-standard issues:
 
 label: 
 Sometimes referred to as 'class'. The response/output. Usually integers. (positive or negative)
-
+QUESTION: is there something for a "missing" class to cause NAs?
 
 index:
 Ordered indexes. Usually continuous integers.
