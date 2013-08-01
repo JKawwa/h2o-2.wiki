@@ -86,3 +86,7 @@ http://www.huduser.org/portal/datasets/HUD_data_matrix.html
 
 ## Caret 
    * http://caret.r-forge.r-project.org/datasets.html
+
+## Weather public data
+   * http://OpenWeatherMap.org
+   * http://OpenMeteoData.org.
