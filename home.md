@@ -2,7 +2,7 @@
 
 ## Documentation
 
-### We recommend you also visit the project [documentation site (http://docs.0xdata.com)](http://docs.0xdata.com).
+#### We recommend you also visit the project [documentation site (http://docs.0xdata.com)](http://docs.0xdata.com).
 
 
 ## Community topics
