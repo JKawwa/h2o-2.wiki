@@ -90,6 +90,41 @@ Added feature: spotting % as "percentage" - and auto-dividing by 100. So "100%" 
 
 Added feature: ignore $ in numeric columns.
 
+#  Sparse libsvm or svmlight data format.
+Automatically recognized by parser (libsvm tokens are another token case that should be added to the number/string BNF above
+
+non-standard issues:
+
+* comments are not allowed at the end of lines like this?
+
+     1 1:2 2:1 # your comments
+
+* 'inf' and 'nan" are not allowed for values
+
+* each line must end with newline (the alternate end of lines are allowed also)
+
+* The index values must be in ascending order and positive integers.
+
+* valueN must be a integer or real number (not enum/strings)
+
+* labels can be integers or reals (not enums/strings)
+
+* a multi-label format allows [label] to be a comma-separated group of labels.
+
+### libsvm data format
+[label] [index1]:[value1] [index2]:[value2] ...
+[label] [index1]:[value1] [index2]:[value2] ...
+
+label: 
+Sometimes referred to as 'class'. The response/output. Usually integers. (positive or negative)
+
+
+index:
+Ordered indexes. Usually continuous integers.
+
+value:
+The data for training.  
+
 # Some current 'issues'
 
 1) H2O thinks single character '+' and '-' are numbers. (check)
