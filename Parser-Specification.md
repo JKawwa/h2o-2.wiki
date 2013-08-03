@@ -108,7 +108,7 @@ non-standard issues:
 
 * labels can be integers or reals (not enums/strings)
 
-* a multi-label format allows [label] to be a comma-separated group of labels.
+* a multi-label format allows [label] to be a comma-separated group of labels. Do we support this? is it non-standard?
 
 * H2O should be able to tolerate any number of spaces between tokens?
 
