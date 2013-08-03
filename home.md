@@ -26,6 +26,7 @@
 
 * [[0xdata-Machine-Info]]
 * [[0xdata-Mapr-cluster-details]]
+* [[Docs-website-maintenance]]
 * [[EC2-hosts-configuration-and-tuning]]
 * [[Git-Tips]]
 * [[HDFS-Cloudera-Notes]]
@@ -54,4 +55,3 @@
 * [[Running-H2O-on-a-Rackspace-VM]]
 * [[Simple-Demo-of-H2O]]
 * [[Useful-Links-in-Space]]
-
