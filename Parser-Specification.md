@@ -94,6 +94,10 @@ Automatically recognized by parser (libsvm tokens are another token case that sh
 
 non-standard issues:
 
+* values equal to 0 are not illegal, just unnecessary..i.e. this is okay 
+
+    6:+0.000000e+00 
+
 * comments are not allowed at the end of lines like this?
 
      1 1:2 2:1 # your comments
