@@ -18,3 +18,13 @@ and also in h2o/R/h2o-package/h2o_package.pdf. To view and run the available dem
     demo(h2o.glm)
     demo(h2o.kmeans)
     demo(h2o.randomForest)
+
+Each R script begins with the same structure. You must attach the h2o R library and create an H2OClient object [point to]. The method h2o.checkClient will check if [connectable] and, if not, [something].
+
+    library(h2o)
+    localH2O = new("H2OClient")    # If no arguments, default to ip = "localhost", port = 54321
+    h2o.checkClient(localH2O)
+    h2o.importURL(localH2O, path = "https://raw.github.com/0xdata/h2o/master/smalldata/logreg/prostate.csv")
+    ...Start analyzing data...
+
+See the h2o_package.pdf documentation for details on all the methods/objects available.
