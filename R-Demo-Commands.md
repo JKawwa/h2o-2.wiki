@@ -27,4 +27,4 @@ Each R script begins with the same structure. You must attach the h2o library an
     h2o.importURL(localH2O, path = "https://raw.github.com/0xdata/h2o/master/smalldata/logreg/prostate.csv")
     ...Start analyzing data...
 
-See the h2o_package.pdf documentation for details on all the methods/objects available.
+See the documentation for details on all the methods/objects available.
