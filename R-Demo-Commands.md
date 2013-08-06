@@ -22,7 +22,7 @@ and also in h2o/R/h2o-package/h2o_package.pdf. To view and run the available dem
 Each R script begins with the same structure. You must attach the h2o library and create an H2OClient object with the IP and port of the server on which H2O is running. The method h2o.checkClient will check if R can connect to H2O and, if not, launches the H2O GUI (H2OLauncher.jar). A sample snippet of code is below.
 
     library(h2o)
-    localH2O = new("H2OClient")    # If no arguments, default to ip = "localhost", port = 54321
+    localH2O = new("H2OClient")    # If no arguments, default to ip = "127.0.0.1", port = 54321
     h2o.checkClient(localH2O)
     h2o.importURL(localH2O, path = "https://raw.github.com/0xdata/h2o/master/smalldata/logreg/prostate.csv")
     ...Start analyzing data...
