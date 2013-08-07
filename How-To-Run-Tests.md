@@ -208,6 +208,13 @@ Paramiko on windows apparently can work:
 
 I have done windows by installing the mingw gcc but that's a lengthy install. It's faster to install the PyCrypto executable as described in the prior link. MAKE SURE YOU PICK THE RIGHT binary..for example you want python 2.7 and windows 32 bit or 64 bit...from here. Cliffc has shown this works on a 32-bit windows machine.
 
+
+pycrypto-2.3.win32-py2.7.exe http://arquivos.victorjabur.com/python/modules/pyxmlsec-0.3.0.win32-py2.7.exe [545 Kb] [Python 2.7] [32 bit] [JUN 08, 2011]
+
+
+pycrypto-2.3.win-amd64-py2.7.exe http://arquivos.victorjabur.com/python/modules/pycrypto-2.3.win-amd64-py2.7.exe [572 Kb] [Python 2.7] [64 bit] [JUN 08, 2011]
+
+
     http://www.voidspace.org.uk/python/modules.shtml#pycrypto
 
 You should then be able to do "easy_install paramiko" and no compile should be needed.
@@ -226,6 +233,10 @@ you'll get back something like this (windows example)
 There are precompiled binaries from 2011 here, which should be fine?
 
     http://blog.victorjabur.com/2011/06/08/modules-python-library-compiled-for-windows-32-and-64-unofficial-windows-binaries-for-python/
+
+pycrypto-2.3.win32-py2.7.exe http://arquivos.victorjabur.com/python/modules/pyxmlsec-0.3.0.win32-py2.7.exe [545 Kb] [Python 2.7] [32 bit] [JUN 08, 2011]
+
+pycrypto-2.3.win-amd64-py2.7.exe http://arquivos.victorjabur.com/python/modules/pycrypto-2.3.win-amd64-py2.7.exe [572 Kb] [Python 2.7] [64 bit] [JUN 08, 2011]
 
 
 Then easy_install should work:
@@ -408,8 +419,16 @@ background reading:http://www.omegahat.org/RCurl/FAQ.html
     locate libcurl
 
 RCurl seems to need to install as root (if need to override)
+
     sudo R
     (may need to answer prompts on these..do each individually here)
+
+Also, you may want to create a .Rprofile file before you start R, to specify the default cran repo, so it doesn't prompt you on each install. I use ucla. Put this in a .Rprofile file:
+
+    # Set CRAN mirror to a default location
+    options(repos = "http://cran.stat.ucla.edu
+
+then do these in R, one at a time.
 
     install.packages("RCurl")
     install.packages("rjson")
