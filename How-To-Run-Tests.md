@@ -171,9 +171,6 @@ Then use "easy_install requests" for instance, to install whatever packages are 
 They will be
 - requests
 - psutil (if it fails because you don't have minxw or gcc compiler installed on windows: use one of the installers at https://code.google.com/p/psutil/downloads/list to install a precompiled binary. Use one for python 2.7 and 32-bit or 64-bit depending on whether your OS is 32-bit or 64-bit.
-To get gcc on ubuntu 12.04, I do:
-
-    sudo apt-get install build-essential
 
 - paramiko. Most people won't need ** Paramiko is only used for multi-machine tests, and probably only at 0xdata!** I had mingw gcc installed on windows, and paramiko/pycrypto successfully installed via "easy_install paramiko".  If you don't have a compiler installed, there is more discussion below on a precompiled binary.
 - maybe one or two more... you'll be able to tell, trying to run test.py
