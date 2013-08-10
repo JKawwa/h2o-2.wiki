@@ -9,5 +9,5 @@ http://www.oracle.com/technetwork/java/javase/documentation/install-windows-1421
 ### Linux RPM 64-bit
 http://www.oracle.com/technetwork/java/javase/install-linux-64-rpm-138254.html
 
-### Self-extracing Linux 64-bit
+### Self-extracting Linux 64-bit
 http://www.oracle.com/technetwork/java/javase/install-linux-64-self-extracting-142068.html
