@@ -408,6 +408,7 @@ get the key
 
 add to /etc/apt/sources.list (don't corrupt it!
 save the old one
+
      sudo cp /etc/apt/sources.list /etc/apt/sources.list.old
 
      sudo vi /etc/apt/sources.list
