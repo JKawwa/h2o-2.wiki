@@ -91,7 +91,22 @@ Python 2.7 is already installed on the 0xdata centos machines, and should be the
 ### Install easy_install
 Install Setup Tools (this includes easy_install)
 
-Download the egg file for your version of python (for this example, 2.7) from the Setup Tools Downloads page. 
+#### Unix-based Systems including Mac OS X
+Here's an easy way:
+
+Download ez_setup.py and run it using the target Python version. The script will download the appropriate version and install it for you:
+
+    wget https://bitbucket.org/pypa/setuptools/raw/bootstrap/ez_setup.py -O - | python
+
+Note that you will may need to invoke the command with superuser privileges to install to the system Python.
+
+#### General case
+
+Seems like they have newer/easier instructions at https://pypi.python.org/pypi/setuptools/0.9.8 for various OSes. Go there.  Looks like they say ez_setup.py can do windows setup cleanly now?
+
+Here are our old instructions:
+
+Download the egg file for your version of python (for this example, 2.7) from the Setup Tools Downloads page.
 
     http://pypi.python.org/pypi/setuptools#files
 
