@@ -443,7 +443,7 @@ RCurl seems to need to install as root (if need to override)
 Also, you may want to create a .Rprofile file before you start R, to specify the default cran repo, so it doesn't prompt you on each install. I use ucla. Put this in a .Rprofile file:
 
     # Set CRAN mirror to a default location
-    options(repos = "http://cran.stat.ucla.edu
+    options(repos = "http://cran.stat.ucla.edu")
 
 then do these in R, one at a time.
 
