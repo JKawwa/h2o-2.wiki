@@ -10,7 +10,7 @@ CDH4 Manager does offer a choice to install CDH3 as a choice. However it forces 
 
 Here's an important bit of knowledge. The editing of the config.ini for the scm agents below, is critical to the manager's list of "managed hosts". If you that setupright, you can then use the manager update wizard through the browser to validate/complete the install. It will tell you it assumes you have the right packages installed on each host, which you've done below (not including hue, for instance). Pretty much you can do everything mentioned below, then do the browser upgrade wizard, and pick CDH3 for a choice and "install from packages". It will tell you that it assumes you installed everything.
 
-This avoids the "full hadoop install with hue" problem.
+This avoids the "full hadoop install with hue" problem. (Select "Custom Services" when you get to the hadoop install in the browser...i.e <ip>:7180/cmf/express-wizard/services?clusterId=1
 
 ### Apache Hadoop 0.20.2 and Cloudera cdh3u6 are not the same
 If you type "hadoop version" at the command line after installing cdh3u6, you'll see version numbers that say 0.20.2 
