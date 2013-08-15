@@ -23,10 +23,6 @@ You may need to copy the /opt/mapr/lib tree from the target mapr cluster (a mach
 In house: 
 
     java -Djava.library.path=/opt/mapr/lib -Xmx2g -jar h2o.jar -hdfs maprfs://192.168.1.171 -hdfs_version 0.20.2mapr
-    [h2o] HTTP listening on port: 54321, UDP port: 54322, TCP port: 54323
-    [h2o] (v0.3) 'mapr' on /192.168.1.170:54322, discovery address /225.51.6.150:57651
-    [h2o,hdfs] maprfs://192.168.1.171/var/mapr loaded 6 keys
-    [h2o] Paxos Cloud of size 1 formed: [/192.168.1.170:54322]
 
 In AWS:
 
