@@ -12,8 +12,8 @@ Here's an important bit of knowledge. The editing of the config.ini for the scm 
 
 This avoids the "full hadoop install with hue" problem.
 
-### Apache Hadoop 0.20.2 and Cloudera cdh3u5 are not the same
-If you type "hadoop version" at the command line after installing cdh3u5, you'll see version numbers that say 0.20.2 
+### Apache Hadoop 0.20.2 and Cloudera cdh3u6 are not the same
+If you type "hadoop version" at the command line after installing cdh3u6, you'll see version numbers that say 0.20.2 
 
 But Cloudera modified some things. They added security methods. Notably the ipc server version number got bumped. You'll see ipc server version mismatches in the cdh3u5 logs when h2o talks to it, if you try to use apache 0.20.2 jars in h2o to talk to a cdh3u5 cluster.
 
