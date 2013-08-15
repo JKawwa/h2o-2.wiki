@@ -193,6 +193,15 @@ Now run this command on each Agent machine. You'll typically also have an agent 
 
     sudo service cloudera-scm-agent start
 
+### Delete the chkconfig that the apt-get installs created, to avoid host inspector conflict messages
+Host Inspector in the browser will say there are these chkconfig's (startup scripts) that exist that may conflict with the manager. (yellow messages). Delete with these commands on all hosts.
+
+    chkconfig --del hadoop-0.20-jobtracker
+    chkconfig --del hadoop-0.20-tasktracker
+    chkconfig --del hadoop-0.20-datanode
+    chkconfig --del hadoop-0.20-namenode
+    chkconfig --del hadoop-0.20-secondarynamenode
+
 ### Add hdfs and mapred services using <cloudera server ip>:7180 and browser
 admin/admin is user/password
 best to start with fresh dirs for all the dfs namenode and datanode directories. There can be odd behaviors with namespace ids getting out of sync on namenode vs datanode when you format otherwise. They don't format the datanodes.
