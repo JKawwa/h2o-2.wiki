@@ -99,14 +99,15 @@ https://ccp.cloudera.com/display/CDHDOC/CDH3+Installation
 
     cd /etc/apt/sources.list.d
     sudo vi cloudera.list
-       deb http://archive.cloudera.com/debian maverick-cdh3u5 contrib
-       # deb-src http://archive.cloudera.com/debian maverick-cdh3u5 contrib
+       deb http://archive.cloudera.com/debian maverick-cdh3u6 contrib
+       # don't need source
+       # deb-src http://archive.cloudera.com/debian maverick-cdh3u6 contrib
 
 
     sudo vi cloudera-cm4.list
        # Packages for Cloudera's Distribution for Hadoop, Version 4, on Ubuntu 12.04 x86_64
        deb [arch=amd64] http://archive.cloudera.com/cm4/ubuntu/precise/amd64/cm precise-cm4 contrib
-
+       # don't need source
        # deb-src http://archive.cloudera.com/cm4/ubuntu/precise/amd64/cm precise-cm4 contrib
 
 add the GPG key for confirming good downloads
@@ -117,25 +118,19 @@ add the GPG key for confirming good downloads
 
 Now just get these packages. 
 
-     sudo apt-get install hadoop-0.20
-     sudo apt-get install hadoop-0.20-native
-     sudo apt-get install hadoop-0.20-namenode
-     sudo apt-get install hadoop-0.20-datanode
-     sudo apt-get install hadoop-0.20-secondarynamenode
+     sudo apt-get install hadoop-0.20 hadoop-0.20-native hadoop-0.20-namenode hadoop-0.20-datanode hadoop-0.20-secondarynamenode
 
 #### WARNING: apparently CDH3 uses mapred to do some group permission authorization work
 
 So you need to install these, and get mapred up as a service on top of hdfs, even if you don't plan on using mapred (apparently: weird stack traces when H2O does access if you don't?)
-You will also need log4j jars and guava jar in addition to the core hadoop jar, from cdh3u5 for h2o. H2O handles that for you.
+You will also need log4j jars and guava jar in addition to the core hadoop jar, from cdh3u6 for h2o. H2O handles that for you.
 
-     sudo apt-get install hadoop-0.20-jobtracker
-     sudo apt-get install hadoop-0.20-tasktracker
+     sudo apt-get install hadoop-0.20-jobtracker hadoop-0.20-tasktracker
 
 
 ### On all nodes
 
-    apt-get install cloudera-manager-agent
-    apt-get install cloudera-manager-daemons
+    apt-get install cloudera-manager-agent cloudera-manager-daemons
 
 ### On the cloudera manager server you'll point your browser to <url>:7180
 
@@ -163,7 +158,7 @@ Open /etc/default/cloudera-scm-server.
 
 Set the JAVA_HOME environment variable to the java home in your environment. For example, you might modify the file to include the following line:
 
-    export JAVA_HOME=/usr/lib/jvm/java-7-oracle
+    export JAVA_HOME=/usr/lib/jvm/java-6-oracle
 
 then
  
@@ -177,16 +172,15 @@ then
 
 Set the CMF_AGENT_JAVA_HOME environment variable to the java home in your environment. For example, you might modify the file to include the following line:
     
-    export CMF_AGENT_JAVA_HOME=/usr/lib/jvm/java-7-oracle
+    export CMF_AGENT_JAVA_HOME=/usr/lib/jvm/java-6-oracle
 
 Save and close the cloudera-scm-agent file.
 
 
-On every Cloudera Manager Agent host machine, configure the Cloudera Manager Agent to point to the Cloudera Manager Server by setting the following properties in the <tt>/etc/cloudera-scm-agent/config.ini</tt> configuration file:
+On every Cloudera Manager Agent host machine, configure the Cloudera Manager Agent to point to the Cloudera Manager Server by setting the following properties in the <tt>/etc/cloudera-scm-agent/config.ini</tt> configuration file. server_host will probably initially say "localhost" and server_port correctly point to 7182:
 
-    Property 	        Description
-    server_host 	Name of host machine where the Server is running
-    server_port 	Port on host machine where the Server is running (default: 7182)
+    server_host=<Name of host machine where the Server is running>
+    server_port=<Port on host machine where the Server is running (default: 7182)>
 
 
 Now run this command on each Agent machine. You'll typically also have an agent on the cloudera-scm-server machine
