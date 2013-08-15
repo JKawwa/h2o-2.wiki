@@ -35,6 +35,13 @@ but it's probably faster to install 'aptitude" and use it
     sudo aptitude update && sudo aptitude full-upgrade
 
 
+CDH4 Manager will install CDH3 as a choice. However it forces a full hadoop install, including hue. Hue requires python 2.6, so for machines with python 2.7 installed, it won't complete the install, which fails the whole CDH3 install.
+
+Here's an important bit of knowledge. The editing of the config.ini for the scm agents below, is critical to the manager's list of "managed hosts". If you that setupright, you can then use the manager update wizard through the browser to validate/complete the install. It will tell you it assumes you have the right packages installed on each host, which you've done below (not including hue, for instance). Pretty much you can do everything mentioned below, then do the browser upgrade wizard, and pick CDH3 for a choice and "install from packages". It will tell you that it assumes you installed everything.
+
+This avoids the "full hadoop" install with hue problem.
+
+
 ### Java
 CDH3 looks for java in /usr/lib/jvm. If you have something that matches this check, you're fine. Otherwise you have to add an env variable to point to your java, separately for the cloudera server and agent.
 
