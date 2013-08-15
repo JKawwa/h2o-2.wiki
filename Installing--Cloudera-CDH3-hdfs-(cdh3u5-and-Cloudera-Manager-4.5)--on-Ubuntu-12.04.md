@@ -90,7 +90,7 @@ Do this on all nodes. Using a tabbed ssh tool like 'clusterssh' makes this easy
 
 This should work, but you'd have to add the repo for the cloudera manager too (the latest)
 
-    sudo add-apt-repository "deb http://archive.cloudera.com/debian maverick-cdh3u5 contrib"
+    sudo add-apt-repository "deb http://archive.cloudera.com/debian maverick-cdh3u6 contrib"
 
 But I like to just add the two files to /etc/apt/sources.list.d per
 
@@ -100,13 +100,14 @@ https://ccp.cloudera.com/display/CDHDOC/CDH3+Installation
     cd /etc/apt/sources.list.d
     sudo vi cloudera.list
        deb http://archive.cloudera.com/debian maverick-cdh3u5 contrib
-       deb-src http://archive.cloudera.com/debian maverick-cdh3u5 contrib
+       # deb-src http://archive.cloudera.com/debian maverick-cdh3u5 contrib
 
 
     sudo vi cloudera-cm4.list
        # Packages for Cloudera's Distribution for Hadoop, Version 4, on Ubuntu 12.04 x86_64
        deb [arch=amd64] http://archive.cloudera.com/cm4/ubuntu/precise/amd64/cm precise-cm4 contrib
-       deb-src http://archive.cloudera.com/cm4/ubuntu/precise/amd64/cm precise-cm4 contrib
+
+       # deb-src http://archive.cloudera.com/cm4/ubuntu/precise/amd64/cm precise-cm4 contrib
 
 add the GPG key for confirming good downloads
 
