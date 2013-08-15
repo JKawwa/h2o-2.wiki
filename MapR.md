@@ -2,6 +2,22 @@ Instructions for Mapr
 
 ### How do I launch H2O on Mapr?
 
+There are currently two choices for mapr
+
+    -hdfs_version 0.20.2mapr
+
+or
+
+    -hdfs_version mapr2.1.3
+
+if you specify
+
+    -hdfs_version mapr
+
+you get mapr2.1.3
+
+You may need to copy the /opt/mapr/lib tree from the target mapr cluster (a machine) to the machines that will be running h2o. (may be the same machines as the maprfs, so no issue there)
+
 In house: 
 
     java -Djava.library.path=/opt/mapr/lib -Xmx2g -jar h2o.jar -hdfs maprfs://192.168.1.171 -hdfs_version 0.20.2mapr -hdfs_root /var/mapr
