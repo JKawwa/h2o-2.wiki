@@ -18,9 +18,11 @@ you get mapr2.1.3
 
 You may need to copy the /opt/mapr/lib tree from the target mapr cluster (a machine) to the machines that will be running h2o. (may be the same machines as the maprfs, so no issue there)
 
+-hdfs_root doesn't need to be specified.
+
 In house: 
 
-    java -Djava.library.path=/opt/mapr/lib -Xmx2g -jar h2o.jar -hdfs maprfs://192.168.1.171 -hdfs_version 0.20.2mapr -hdfs_root /var/mapr
+    java -Djava.library.path=/opt/mapr/lib -Xmx2g -jar h2o.jar -hdfs maprfs://192.168.1.171 -hdfs_version 0.20.2mapr
     [h2o] HTTP listening on port: 54321, UDP port: 54322, TCP port: 54323
     [h2o] (v0.3) 'mapr' on /192.168.1.170:54322, discovery address /225.51.6.150:57651
     [h2o,hdfs] maprfs://192.168.1.171/var/mapr loaded 6 keys
@@ -28,7 +30,7 @@ In house:
 
 In AWS:
 
-    java -Djava.library.path=/opt/mapr/lib -Xmx2g -jar h2o.jar -hdfs maprfs://mapr/mapr_0xdata/ -hdfs_version 0.20.2mapr -hdfs_root datasets
+    java -Djava.library.path=/opt/mapr/lib -Xmx2g -jar h2o.jar -hdfs maprfs://mapr/mapr_0xdata/ -hdfs_version 0.20.2mapr
    
 
 ### Where is MapR's dashboard?
