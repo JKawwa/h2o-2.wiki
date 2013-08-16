@@ -1,7 +1,7 @@
 This is a bit of a Frankstein since there isn't an official Cloudera release for Ubuntu 12.04 LTS.
 There is a 'Maverick" release (3 Ubuntu versions before the 12.04 "Precise" release) that seems to work.
 
-You don't want to use the automated install through Cloudera Manager for at least two reasons. It doesn't seem to give you the selectivity to limit the downloading. It tries to download all packages. It also installs oracle java 1.6, which is preferred, but that takes a long time. They say anything above 1.6 is okay, but they install oracle 1.6 regardless of what you have on the machine.
+You don't want to use the automated install through Cloudera Manager for at least two reasons. It doesn't seem to give you the selectivity to limit the downloading. It tries to download all packages. It also installs oracle j2sdk1.6-oracle, which is preferred by Cloudera, but that takes a long time. They say anything above 1.6 is okay, but they install oracle 1.6 regardless of what you have on the machine. I run with java-6-oracle and java-7-oracle as installed from oracle by an excellent ppa for ubuntu (see elsewhere).
 
 This assumes you know how to run cloudera manager through the browser after everything is installed and the cloudera manager server, plus cloudera manager agent on *all* nodes, is running.
 
