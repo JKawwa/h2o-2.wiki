@@ -343,3 +343,7 @@ I had changed the local file permissions on the /home/cdh3 I created as the dir 
     hadoop dfs -chown hdfs <URI>
     hadoop dfs -chmod 777 <URI>
 
+#### Java heap sizes for Cloudera services
+This is a deep subject and may show up as issue on install to systems with lots of dram.
+Placeholder for now. Here's a nice link
+http://samdarwin.blogspot.com/2013/01/hadoop-heap-size.html
