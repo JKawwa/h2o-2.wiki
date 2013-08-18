@@ -30,7 +30,7 @@
 * [[EC2-hosts-configuration-and-tuning]]
 * [[Git-Tips]]
 * [[HDFS-Cloudera-Notes]]
-* [[Installing--Cloudera-CDH3-hdfs-(cdh3u5-and-Cloudera-Manager-4.5)--on-Ubuntu-12.04]]
+* [[Installing--Cloudera-CDH3-on-Ubuntu-12.04]]
 * [[Installing-python-2.7-on-centos-6.3.-Follow-this-sequence-exactly-for-centos-machine-only]]
 * [[Installing-Python-inside-Cygwin]]
 * [[MapR]]
