@@ -1,5 +1,6 @@
-### Example Coding tests/tasks for future hackers @ 0xdata
-__ Contributions will be recognized with your name as Collaborators.
+### Example Coding tests/tasks for future hackers @ 0xdata or OpenSource Collaborators.
+__ Alll Contributions will be recognized and your name added as Collaborators.
+
 (TBD - Attache JIRA-### to this)
 
 ** 1. "PythonRESTQuantile Github Task Description **
