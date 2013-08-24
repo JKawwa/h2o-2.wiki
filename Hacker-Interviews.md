@@ -28,3 +28,31 @@ Notes:
 -  The quantile algorithm should take as input an already-parsed dataset in memory (a HEX key).  The output can be rolled up into a JSON response directly, if you like.  It’s not a requirement to store the output in the Distributed Key/Value store.
 
 -  The REST API port default is 54321.  (This is the same as the browser port.)"
+
+
+### 2. RESTShuffleRows Github Task Description
+
+
+Objective:
+
+Add a shuffle algorithm to H2O and call it using the REST API.  Use the FluidVector API (in java/water/fvec), not the ValueArray API.
+
+(See java/water/api/DRF2.java as a starting point.)
+
+- Implement a shuffle algorithm in H2O.  This should take an input HEX key as the source dataset and produce an output HEX key as the destination dataset.  It is OK to copy the data to the output dataset; don’t worry about trying to shuffle in place.
+
+- Add a REST API to call the new algorithm.  Define and implement an appropriate JSON response.
+
+- Run shuffle on a big dataset (say, 10M rows) using distributed H2O (at least three nodes).  Drive this using the REST API.  (Write a script to generate a big data set and provide the script for repeatability.)
+
+- Use the (Beta/Fluid Fecs!)->Inspect Web UI menu item to confirm your changes visually.
+
+- Extra credit:  Add a web page for use by the browser.  (This can be painful.  This is really extra credit!)
+
+
+Notes:
+
+-  The shuffle algorithm should take as input an already-parsed dataset in memory (a HEX key).  The output should be a new HEX key which corresponds to a shuffled copy of the original dataset.
+
+-  The REST API port default is 54321.  (This is the same as the browser port.)
+
