@@ -159,8 +159,7 @@ just continue and run the server-db start below, then stop it, and redo the init
 ### Starting the Cloudera Manager Server
 Make sure you point to java home 
 
-
-Open /etc/default/cloudera-scm-server.
+    sudo vi /etc/default/cloudera-scm-server
 
 Set the JAVA_HOME environment variable to the java home in your environment. For example, you might modify the file to include the following line:
 
