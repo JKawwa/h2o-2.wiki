@@ -203,16 +203,26 @@ Host Inspector in the browser will say there are these chkconfig's (startup scri
 admin/admin is user/password
 best to start with fresh dirs for all the dfs namenode and datanode directories. There can be odd behaviors with namespace ids getting out of sync on namenode vs datanode when you format otherwise. They don't format the datanodes.
 
-When I config hdfs in the browser, I remove the two choices for the data node and name node data directories, and point them to a special partition. With just one choice, you also have to change  DataNode Failed Volumes Tolerated  to 0 (from 1)
+When I config hdfs in the browser, I remove the two choices for the data node and name node data directories, and point them to a special partition. With just one choice, you also have to change  "DataNode Failed Volumes Tolerated"  to 0 (from 1).
 
 Remember to point the secondary name node directories also, if you change from the default /opt....
+
+When it runs node inspector, you may see complains about the hadoop and mapred users not having the correct group membership. Easiest to fix that up at the command line with
+
+    usermod -a -G <group> hadoop
+and
+    usermod -a -G <group> mapred
+
+for whatever groups it mentions for a username. (do this on all the offending nodes).
+If there is a version mismatch mentioned in node inspector, just run the node upgrade wizard. You'll see the nodes in the managed hosts section, if they have not been through that process already. (oracle j2sdk will probably get installed, but not used?)
+
 
 ### User permissions
 It's useful to have just one username (hduser) for everyone to use, so that file permissions inside hdfs are good. (root can't override them). But the single and multi jvm python tests run h2o as current user, so you may want a particular user to have the right group permission
 
 Best to put the user running h2o in mapred, hadoop, hdfs (and hduser) groups like this on all hosts
 
-    sudo usermod -a -G mapred,hadoop,hdfs,hduser
+    sudo usermod -a -G mapred,hadoop,hdfs,hduser <username>
 
 Logout and in again and user 'groups' to verify
 
