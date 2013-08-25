@@ -174,7 +174,7 @@ then
 
 #### Modifying CMF_AGENT_JAVA_HOME
 
-    sudo vi /etc/default/cloudera-scm-agent.
+    sudo vi /etc/default/cloudera-scm-agent
 
 Set the CMF_AGENT_JAVA_HOME environment variable to the java home in your environment. For example, you might modify the file to include the following line:
     
@@ -196,6 +196,7 @@ Now run this command on each Agent machine. You'll typically also have an agent 
 ### Delete the chkconfig that the apt-get installs created, to avoid host inspector conflict messages
 Host Inspector in the browser will say there are these chkconfig's (startup scripts) that exist that may conflict with the manager. (yellow messages). Delete with these commands on all hosts.
 
+    chkconfig -l | grep hadoop
     chkconfig --del hadoop-0.20-jobtracker hadoop-0.20-tasktracker hadoop-0.20-datanode hadoop-0.20-namenode hadoop-0.20-secondarynamenode
 
 
