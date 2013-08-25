@@ -1,1 +1,1 @@
-[Deploy 0xdata H2O 10 Node Cluster on Hadoop on EC2](http://bikle.com/techtips/index#h2ohadoop)
+[http://bikle.com/techtips/index#h2ohadoop](http://bikle.com/techtips/index#h2ohadoop)
