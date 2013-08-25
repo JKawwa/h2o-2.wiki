@@ -206,7 +206,7 @@ best to start with fresh dirs for all the dfs namenode and datanode directories.
 
 When I config hdfs in the browser, I remove the two choices for the data node and name node data directories, and point them to a special partition. With just one choice, you also have to change  DataNode Failed Volumes Tolerated  to 0 (from 1)
 
-Remember to poitn the secondary name node directories also, if you change from the default /opt....
+Remember to point the secondary name node directories also, if you change from the default /opt....
 
 ### User permissions
 It's useful to have just one username (hduser) for everyone to use, so that file permissions inside hdfs are good. (root can't override them). But the single and multi jvm python tests run h2o as current user, so you may want a particular user to have the right group permission
