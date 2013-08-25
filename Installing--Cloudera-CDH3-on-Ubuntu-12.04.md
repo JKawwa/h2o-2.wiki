@@ -124,7 +124,7 @@ add the GPG key for confirming good downloads
 
 Now just get these packages. 
 
-     sudo apt-get install hadoop-0.20 hadoop-0.20-native hadoop-0.20-namenode hadoop-0.20-datanode hadoop-0.20-secondarynamenode
+     sudo apt-get install hadoop-0.20 hadoop-0.20-native hadoop-0.20-datanode hadoop-0.20-namenode hadoop-0.20-secondarynamenode
 
 #### WARNING: apparently CDH3 uses mapred to do some group permission authorization work
 
