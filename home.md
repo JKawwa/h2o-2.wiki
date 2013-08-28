@@ -36,6 +36,7 @@
 * [[MapR]]
 * [[Notes-on-Hive-and-S3]]
 * [[Using-windows-cygwin-as-a-target-machine-with-python-test-framework]]
+* [[Adding-a-new-user-to-0xdata-machines]]
 
 ### Testing
 
