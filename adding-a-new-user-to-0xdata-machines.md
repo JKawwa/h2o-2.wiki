@@ -1,0 +1,32 @@
+There may be better way to handle this, but this is what I currently do.
+
+Need to do on all machines (I use clusterssh)
+
+Mapr requires username to have the same uid and gid on all systems, if you dispatch h2o on mapr.
+
+I handle this manually right now. Went through a step of fixing old random uid/gid to be in sync for users on machines, so hopefully we don't let things get out of sync again (since any files created need to be adjusted if uid/gid changes)
+
+On every machine there is some stuff I used to interrogate 
+
+    cd /root/check_uid
+    ./gather_gid1.sh
+    ./gather_uid1.sh
+
+If you grep the resulting files, groupreport.txt and userreport.txt, you can find the existing uids/gids in use.
+
+I started all the new user uid/gids at 2100
+
+The last user I added (dan) was uid 2112 and gid 2112 (both should be the same)
+
+If you grep 211 *txt, you can see everyone, and pick the next incremental number
+
+Then to add a user (need to do this as root)
+
+Note the group needs to be created first
+The list of secondary groups is what may be useful at 0xdata (we have 3 hdfs clusters with some special users and groups. Security within their hdfs filesystems is a whole 'nuther discussion!
+
+    addgroup --gid 2112 dan
+    adduser --uid 2112 -gid 2112 dan
+    usermod -a -G 'sudo,hduser,0xdiag,hdfs,mapr,mapred' dan
+
+    
