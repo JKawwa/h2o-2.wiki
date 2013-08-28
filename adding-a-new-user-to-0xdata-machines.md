@@ -1,6 +1,10 @@
 There may be better way to handle this, but this is what I currently do.
 
-Need to do on all machines (I use clusterssh)
+Need to do on all machines (I use clusterssh to do this. Currently I use /home/kevin/clo to get all ubuntu machines. 192.168.1.150 and 192.168.1.151 are old centos machines. So I'm not creating new users there. I think use of them is deprecated. Means we don't have to worry about doing centos stuff and ubuntu stuff together in a tabbed ssh.
+
+    clusterssh -o "-X" -l root 192.168.1.161 192.168.1.162 192.168.1.163 192.168.1.164 192.168.1.171 192.168.1.172 192.168.1.173 192.168.1.174 192.168.1.175 192.168.1.176 192.168.1.177 192.168.1.178 192.168.1.179 192.168.1.180
+
+
 
 Mapr requires username to have the same uid and gid on all systems, if you dispatch h2o on mapr.
 
