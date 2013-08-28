@@ -22,7 +22,7 @@ I started all the new user uid/gids at 2100
 
 The last user I added (dan) was uid 2112 and gid 2112 (both should be the same)
 
-If you grep 211 *txt, you can see everyone, and pick the next incremental number
+If you <tt>grep 211 *txt</tt>, you can see everyone, and pick the next incremental number
 
 Then to add a user (need to do this as root)
 
