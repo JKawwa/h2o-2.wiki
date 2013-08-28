@@ -22,9 +22,9 @@ I started all the new user uid/gids at 2100
 
 The last user I added (dan) was uid 2112 and gid 2112 (both should be the same)
 
-If you <tt>grep 211 *txt</tt>, you can see everyone, and pick the next incremental number
+If you <tt>grep 211 *txt</tt>, you the uids and gids on all current, and pick the next biggest incremental number in the 21xx series
 
-Then to add a user (need to do this as root)
+To add a user (need to do this as root)
 
 Note the group needs to be created first
 The list of secondary groups is what may be useful at 0xdata (we have 3 hdfs clusters with some special users and groups. Security within their hdfs filesystems is a whole 'nuther discussion!
