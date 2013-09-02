@@ -61,9 +61,9 @@ Or from the 0xdata s3 bucket called 'home-0xdiag-datasets'
 
 Now: where to copy it. We support a variety of ways of resolving where it's found on your local machine.
 
-1) You can copy it anywhere and put a symlink in your home directory called "home-0xdiag-datasets'
-2) You can copy it anywhere and create an environment variable called H2O_BUCKETS_ROOT that points to the directory in which 'home-0xdiag-datasets' exists.
-3) You can copy it somewhere in the path above where you execute the python. Preferably next to 'h2o' from your git clone.
+* You can copy it anywhere and put a symlink in your home directory called "home-0xdiag-datasets'
+* You can copy it anywhere and create an environment variable called H2O_BUCKETS_ROOT that points to the directory in which 'home-0xdiag-datasets' exists.
+* You can copy it somewhere in the path above where you execute the python. Preferably next to 'h2o' from your git clone.
 
 #### Issues with datasets on remote machines
 H2O can get data from hdfs, s3, s3n/hdfs, or import from the local filesystem on a machine (requires identical files and locations for duplication of the data on all machines in a cluster)
@@ -89,11 +89,11 @@ Running single machine tests like in testdir_single_jvm and testdir_multi_jvm wi
 
 When multi-machine tests are run, and a <config>.json is used, we allow two additional configs in the .json
 
-'redirect_import_folder_to_s3_path': true,
+    'redirect_import_folder_to_s3_path': true,
 
 or
 
-'redirect_import_folder_to_s3n_path': true,
+    'redirect_import_folder_to_s3n_path': true,
 
 this redirects an import folder from the local filesystem, to look for the matching bucket name in s3/s3n
 This allows tests written with import folder, to run on multi-machine configs in ec2, without creating a copy of the big datasets locally (they get them from s3). This tests s3 ingest also.
@@ -127,11 +127,11 @@ Tests resolve to there with schema='hdfs'
 
 add this to the top of a python test
 
-import h2o_import2
+    import h2o_import2
 
-or expand anexisting one
+or expand an existing one
 
-import h2o, h2o_import2
+    import h2o, h2o_import2
 
 then the parse, algo step should be changed to look like this: (this is an RF example, but same idea for your GLM's)
 
