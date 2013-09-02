@@ -36,6 +36,9 @@ http://www.cloudberrylab.com/free-amazon-s3-explorer-cloudfront-IAM.aspx
 I use DragonDisk on ubuntu for a gui tool:
 http://www.dragondisk.com/
 
+I'm using S3 Explorer on linux (it has mac/windows also), and it's really great for copying buckets. Multi-hreaded..really fast (there are multi-threaded python scripts out there for bucket copy, but this gui allows you to pick and chose things in a bucket to copy..i.e. better features). Almost might be worth paying for!:
+http://www.bucketexplorer.com/be-download.html
+
 If you've got a Mac, I think 3Hub just went to free this year?:
 http://www.3hubapp.com/
 
