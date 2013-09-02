@@ -1,5 +1,5 @@
 ### What problem is being solved here?
-If you just want to run tests on your laptop, you want to run a large variety of tests, sourcing data from your laptop. You need to get datasets to do that.
+If you just want to run tests on your laptop, you want to run a large variety of tests, sourcing data from your laptop. You need to get datasets to do that. There are a smaller number of tests that source data from hdfs in the 0xdata network, but that is mostly for testing hdfs, not general h2o algo behaviors etc. There are some tests that source data directly from s3n all the time, so those need to run on ec2, and are also not interesting. You'll be interested in tests in the testdir_single_jvm, testdir_multi_jvm, and testdir_hosts directories.
 
 If you want to write tests, you need to know the current preferred mechanism for specify how to get a dataset into h2o, from python. Then you need to copy the dataset into the right place in s3, and on all local 161-180 machines and the two ec2 machines that run single-node for jenkins(or tell Kevin to).
 
