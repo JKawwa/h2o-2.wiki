@@ -40,7 +40,11 @@ import_only() and parse_only() are used by import_parse(). There are rare cases 
     def import_only(node=None, schema='local', bucket=None, path=None,
     def parse_only(node=None, pattern=None, hex_key=None,
 
-this is the one everything should use:
+this is the one everything should use: import_parse(). You'll see it in test.py like this
+
+    parseResult = h2i.import_parse(bucket='smalldata', path='iris/iris2.csv', schema='put')
+
+in h2o_import2.py you can see more params:
 
     def import_parse(node=None, schema='local', bucket=None, path=None,
         src_key=None, hex_key=None,
@@ -166,32 +170,32 @@ An environment variable at the OS level, H2O_BUCKETS_ROOT can be set and will al
 
 examples:
 
-        h2i.import_parse(path="testdir_multi_jvm/syn_sphere_gen.csv", schema='put')
-        h2i.import_parse(bucket='my-bucket2', path='dir2/syn_sphere_gen2.csv', schema='put')
-        h2i.import_parse(bucket='my-bucket3', path='dir3/syn_sphere_gen3.csv', schema='local')
-        h2i.import_parse(path='/home/kevin/my-bucket2/dir2/syn_sphere_gen2.csv', schema='local')
-        h2i.import_parse(bucket='my-bucket3', path='/dir3/syn_sphere_gen3.csv', schema='local')
+        parseResult = h2i.import_parse(path="testdir_multi_jvm/syn_sphere_gen.csv", schema='put')
+        parseResult = h2i.import_parse(bucket='my-bucket2', path='dir2/syn_sphere_gen2.csv', schema='put')
+        parseResult = h2i.import_parse(bucket='my-bucket3', path='dir3/syn_sphere_gen3.csv', schema='local')
+        parseResult = h2i.import_parse(path='/home/kevin/my-bucket2/dir2/syn_sphere_gen2.csv', schema='local')
+        parseResult = h2i.import_parse(bucket='my-bucket3', path='/dir3/syn_sphere_gen3.csv', schema='local')
  
-        h2i.import_parse(path="testdir_multi_jvm/syn[1-2].csv", schema='local')
-        h2i.import_parse(path="testdir_multi_jvm/syn[1-2].csv")
-        h2i.import_only(path="testdir_multi_jvm/syn_test/syn_header.csv")
+        parseResult = h2i.import_parse(path="testdir_multi_jvm/syn[1-2].csv", schema='local')
+        parseResult = h2i.import_parse(path="testdir_multi_jvm/syn[1-2].csv")
+        parseResult = h2i.import_only(path="testdir_multi_jvm/syn_test/syn_header.csv")
 
-        h2i.import_parse(path="standard/covtype.data", bucket="home-0xdiag-datasets")
+        parseResult = h2i.import_parse(path="standard/covtype.data", bucket="home-0xdiag-datasets")
 
 Using "header_from_file" can be finessed in one step, but better to use two import steps like this. I'll leave out the subtle issues. 'import_only' is the sub-step (no parse) of import_parse.
 
         h2i.import_only(path="testdir_multi_jvm/syn_test/syn_header.csv")
         headerKey = h2i.find_key('syn_header.csv')
         # comma 44 is separator
-        h2i.import_parse(path="testdir_multi_jvm/syn_test/syn[1-2].csv", header=1, header_from_file=headerKey, separator=44)
+        parseResult = h2i.import_parse(path="testdir_multi_jvm/syn_test/syn[1-2].csv", header=1, header_from_file=headerKey, separator=44)
 
 S3/S3N/HDFS are straighforward. Note that the schema='local' is redirected magically to s3nd when running multi-machine at ec2 for jenkins, due to the node.redirect_import_folder_to_s3_path  or node.redirect_import_folder_to_s3n_path created by build_cloud_with_hosts from michal's standard <config>.json
  
-        h2i.import_parse(path='standard/benign.csv', bucket='home-0xdiag-datasets', schema='s3n', timeoutSecs=60)
-        h2i.import_parse(path='leads.csv', bucket='datasets', schema="hdfs", timeoutSecs=60)
-        h2i.import_parse(path='/datasets/leads.csv', schema="hdfs", timeoutSecs=60)
-        h2i.import_parse(path='datasets/leads.csv', schema="hdfs", timeoutSecs=60)
-        h2i.import_parse(path='standard/benign.csv', bucket='home-0xdiag-datasets', schema='s3', timeoutSecs=60)
+        parseResult = h2i.import_parse(path='standard/benign.csv', bucket='home-0xdiag-datasets', schema='s3n', timeoutSecs=60)
+        parseResult = h2i.import_parse(path='leads.csv', bucket='datasets', schema="hdfs", timeoutSecs=60)
+        parseResult = h2i.import_parse(path='/datasets/leads.csv', schema="hdfs", timeoutSecs=60)
+        parseResult = h2i.import_parse(path='datasets/leads.csv', schema="hdfs", timeoutSecs=60)
+        parseResult = h2i.import_parse(path='standard/benign.csv', bucket='home-0xdiag-datasets', schema='s3', timeoutSecs=60)
 
 
 There should be enough messaging for it to be obvious if you give a bad param. tell me if not so, and I'll enhance.
