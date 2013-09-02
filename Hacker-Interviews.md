@@ -56,3 +56,15 @@ Notes:
 
 -  The REST API port default is 54321.  (This is the same as the browser port.)
 
+
+### 3. Implement Distributed Matrix Multiplication on H2O
+
+Add a matrix multiplication algorithm to H2O and call it using the REST API.  Use the FluidVector API (in java/water/fvec), not the ValueArray API.
+
+- Add a REST API to call the new algorithm.  Define and implement an appropriate JSON response.
+
+- Run MatixMultiply on a big dataset (say, 10M rows) using distributed H2O (at least three nodes).  Drive this using the REST API.  (Write a script to generate a big data set and provide the script for repeatability.)
+
+- Use the (Beta/Fluid Fecs!)->Inspect Web UI menu item to confirm your changes visually.
+
+- Extra credit:  Add a web page for use by the browser.  (This can be painful.  This is really extra credit!)
