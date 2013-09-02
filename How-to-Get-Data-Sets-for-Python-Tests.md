@@ -57,7 +57,9 @@ Since 'git' handles the 'datasets' bucket and the smalldata bucket inside h2o, t
 
 You can copy this from /home/0xdiag/home-0xdiag-datasets on any of the 161-180 machines. (it's a symbolic link to /home/0xdiag/datasets)
 
-Or from the 0xdata s3 bucket called 'home-0xdiag-datasets'
+Or you can copy from the 0xdata s3 bucket called 'home-0xdiag-datasets'
+
+The ideal tool for getting/putting stuff from/to s3 is 's3cmd'. install it on your system, configure it without secret AWS keys, and you can get/put/sync. Or you can use various s3 browser tools that are available for your system. (I use 'dragondisk' on ubuntu. Cloudberry S3 explorer is nice for Windows.
 
 Now: where to copy it. We support a variety of ways of resolving where it's found on your local machine.
 
