@@ -3,16 +3,11 @@
 Your normal git clone of h2o, gets the java source code for h2o, but also gets the python tests in h2o/py
 and "small" datasets in h2o/smalldata.
 
-### git clone datasets
+#### git clone datasets
 This gets you another repo, that is larger datasets. It should be placed parallel to the h2o repo above
 
-###  Other special buckets like 'home-0xdiag-datasets'
+###E  Other special buckets like 'home-0xdiag-datasets'
 We use the phrase 'buckets' like Amazon s3, even though it's not s3. It's not a "place" that marks the start of a directory tree that has datasets. So far, the tests just have granularity for one of these buckets called 'home-0xdiag-datasets'. This directory used to live everywhere as '/home/0xdiag/datasets' and was a fixed path. Now it doesn't need to be fixed. It is also a s3 bucket called 'home-0xdiag-datasets'
-
-
-### hdfs when running on the 0xdata network
-
-### s3/s3n when running on ec2
 
 #### Synthetic datasets created by tests
 Tests can synthetically generate smallish datasets in a local directory called 'syn_datasets' also. This is cleaned at the start of any test that generates synthetic datasets. On test fail, you can look there to see the last file created, and test it standalone in a browser, for instance.
@@ -23,32 +18,35 @@ You can get the exact parameters used in h2o, but looking either in the python s
 Also, sandbox has stdout and stderr logs for each node in a h2o cloud. They have embedded 0-n numbers so you can tell which stdout/stderr are pairs. They are the redirected h2o stdout/stderr from the remote nodes, captured locally. In general, they should match the h2o logs in ice root, if those are enabled.
 The python tests 'grep' these logs looking for java exceptions, stack traces, and assertion errors, at various places in tests.
 
-### How python tests resolve how to find a dataset
+#### How python tests resolve how to find a dataset
 
 It's possible to send things to h2o using json requests that match what the browser does. In that case h2o resolves locations with typically abolute pathnames. But for tests, we want a test to support a variety of configurations and operational behaviors, while still being just one test text file.
 
-To accomplish tests, the tests have been written using a single method, that does a variety of path resolutions before passing a request on to h2o.
+To accomplish tests, the tests have been written using a single method, import_parse(), that does a variety of path resolutions before passing a request on to h2o. This method is in h2o_import2.py (in h2o/py).
 
-This method is in h2o_import2.py (in h2o/py).
+#### Looking inside h2o_import2.py
+This can be used to return a full pathname using the same resolution that a local file will get with import_parse()
 
-# this can be used to return a full pathname using the same resolution that a local file will get with import_parse()
-def find_folder_and_filename(bucket, pathWithRegex, schema=None, returnFullPath=False):
+    def find_folder_and_filename(bucket, pathWithRegex, schema=None, returnFullPath=False):
 
-# import_only() and parse_only() are used by import_parse(). There are rare cases where they may be used individually. It should be rare. (see tests for examples)
-def import_only(node=None, schema='local', bucket=None, path=None,
-def parse_only(node=None, pattern=None, hex_key=None,
+import_only() and parse_only() are used by import_parse(). There are rare cases where they may be used individually. It should be rare. (see tests for examples)
 
-# this is the one everything should use
-def import_parse(node=None, schema='local', bucket=None, path=None,
-    src_key=None, hex_key=None,
-    timeoutSecs=30, retryDelaySecs=0.5, initialDelaySecs=0.5, pollTimeoutSecs=180, noise=None,
-    benchmarkLogging=None, noPoll=False, doSummary=True, **kwargs):
+    def import_only(node=None, schema='local', bucket=None, path=None,
+    def parse_only(node=None, pattern=None, hex_key=None,
+
+this is the one everything should use:
+
+    def import_parse(node=None, schema='local', bucket=None, path=None,
+        src_key=None, hex_key=None,
+        timeoutSecs=30, retryDelaySecs=0.5, initialDelaySecs=0.5, pollTimeoutSecs=180, noise=None,
+        benchmarkLogging=None, noPoll=False, doSummary=True, **kwargs):
  
-# these exist in h2o_import2.py, and may be useful for key management. Not needed for understanding import_parse and how datasets locations are resolved.
-def find_key(pattern=None):
-def delete_keys(node=None, pattern=None, timeoutSecs=30):
-def delete_keys_at_all_nodes(node=None, pattern=None, timeoutSecs=30):
-def delete_keys_from_import_result(node=None, pattern=None, importResult=None, timeoutSecs=30):
+These exist in h2o_import2.py, and may be useful for key management. Not needed for understanding import_parse and how datasets locations are resolved.
+
+    def find_key(pattern=None):
+    def delete_keys(node=None, pattern=None, timeoutSecs=30):
+    def delete_keys_at_all_nodes(node=None, pattern=None, timeoutSecs=30):
+    def delete_keys_from_import_result(node=None, pattern=None, importResult=None, timeoutSecs=30):
 
 
 ### schema='put' or schema='local' (default)
