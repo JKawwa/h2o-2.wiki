@@ -107,14 +107,15 @@ There is currently no hdfs ingest testing at ec2. It's 0xdata network only.
 
 There are three hdfs clusters
 
-192.161.1.161 (namenode) is a CDH4, three datanode cluster
-192.168.1.176 (namenode) is now a nine node CDH3 cluster
-192.168.1.171 is a mapr 5 node cluster.
+    192.161.1.161 (namenode) is a CDH4, three datanode cluster
+    192.168.1.176 (namenode) is now a nine node CDH3 cluster
+    192.168.1.171 is a mapr 5 node cluster.
 
 To check out the admin pages on those 3:
-192.168.1.161:7180 (admin/admin)
-192.168.1.176:7180  (admin/admin)
-https:192.168.1.171:8443 (mapr/mapr)
+
+    192.168.1.161:7180 (admin/admin)
+    192.168.1.176:7180  (admin/admin)
+    https:192.168.1.171:8443 (mapr/mapr) (https is required)
 
 On all three, there are files in /datasets
 Normally the permissions should be for hdfs, or mapr.
@@ -126,7 +127,6 @@ Tests resolve to there with schema='hdfs'
 
 
 ### Examples of supported cases with import_parse()
-
 
 
 add this to the top of a python test
