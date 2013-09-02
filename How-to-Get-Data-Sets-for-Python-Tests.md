@@ -11,6 +11,8 @@ We use the phrase 'buckets' like Amazon s3, even though it's not s3. It's not a 
 
 All new "buckets" should be named using Amazon-legal bucket names. Notably: no underscores!
 
+home-0xdiag-datasets is currently not a publicly accessible s3 bucket.
+
 #### Synthetic datasets created by tests
 Tests can synthetically generate smallish datasets in a local directory called 'syn_datasets' also. This is cleaned at the start of any test that generates synthetic datasets. On test fail, you can look there to see the last file created, and test it standalone in a browser, for instance.
 
