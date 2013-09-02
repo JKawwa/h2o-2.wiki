@@ -44,6 +44,7 @@ The 'home-0xdiag-datasets' bucket on s3 has a lot of stuff. Some isn't used by c
 So it may be best to copy from /home/0xdiag/home-0xdiag-datasets on existing 161-180 machines for now.
 
 Looking at what you do what, and their size: (from a du)
+
     18990304	./standard
     54913032	./mnist
     1067408	./libsvm
