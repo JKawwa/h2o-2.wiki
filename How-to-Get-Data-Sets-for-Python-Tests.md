@@ -1,1 +1,196 @@
-adfas
+### git pull origin master
+
+Your normal git clone of h2o, gets the java source code for h2o, but also gets the python tests in h2o/py
+and "small" datasets in h2o/smalldata.
+
+### git clone datasets
+This gets you another repo, that is larger datasets. It should be placed parallel to the h2o repo above
+
+###  Other special buckets like 'home-0xdiag-datasets'
+We use the phrase 'buckets' like Amazon s3, even though it's not s3. It's not a "place" that marks the start of a directory tree that has datasets. So far, the tests just have granularity for one of these buckets called 'home-0xdiag-datasets'. This directory used to live everywhere as '/home/0xdiag/datasets' and was a fixed path. Now it doesn't need to be fixed. It is also a s3 bucket called 'home-0xdiag-datasets'
+
+
+### hdfs when running on the 0xdata network
+
+### s3/s3n when running on ec2
+
+#### Synthetic datasets created by tests
+Tests can synthetically generate smallish datasets in a local directory called 'syn_datasets' also. This is cleaned at the start of any test that generates synthetic datasets. On test fail, you can look there to see the last file created, and test it standalone in a browser, for instance.
+
+##### Side notes on 'sandbox' directory when running python tests.
+You can get the exact parameters used in h2o, but looking either in the python stdout, or better yet, looking in sandbox/commands.log after a failure. That has a trace of all urls sent to json, non-encoded so human readable (unlike the browser)
+
+Also, sandbox has stdout and stderr logs for each node in a h2o cloud. They have embedded 0-n numbers so you can tell which stdout/stderr are pairs. They are the redirected h2o stdout/stderr from the remote nodes, captured locally. In general, they should match the h2o logs in ice root, if those are enabled.
+The python tests 'grep' these logs looking for java exceptions, stack traces, and assertion errors, at various places in tests.
+
+### How python tests resolve how to find a dataset
+
+It's possible to send things to h2o using json requests that match what the browser does. In that case h2o resolves locations with typically abolute pathnames. But for tests, we want a test to support a variety of configurations and operational behaviors, while still being just one test text file.
+
+To accomplish tests, the tests have been written using a single method, that does a variety of path resolutions before passing a request on to h2o.
+
+This method is in h2o_import2.py (in h2o/py).
+
+# this can be used to return a full pathname using the same resolution that a local file will get with import_parse()
+def find_folder_and_filename(bucket, pathWithRegex, schema=None, returnFullPath=False):
+
+# import_only() and parse_only() are used by import_parse(). There are rare cases where they may be used individually. It should be rare. (see tests for examples)
+def import_only(node=None, schema='local', bucket=None, path=None,
+def parse_only(node=None, pattern=None, hex_key=None,
+
+# this is the one everything should use
+def import_parse(node=None, schema='local', bucket=None, path=None,
+    src_key=None, hex_key=None,
+    timeoutSecs=30, retryDelaySecs=0.5, initialDelaySecs=0.5, pollTimeoutSecs=180, noise=None,
+    benchmarkLogging=None, noPoll=False, doSummary=True, **kwargs):
+ 
+# these exist in h2o_import2.py, and may be useful for key management. Not needed for understanding import_parse and how datasets locations are resolved.
+def find_key(pattern=None):
+def delete_keys(node=None, pattern=None, timeoutSecs=30):
+def delete_keys_at_all_nodes(node=None, pattern=None, timeoutSecs=30):
+def delete_keys_from_import_result(node=None, pattern=None, importResult=None, timeoutSecs=30):
+
+
+### schema='put' or schema='local' (default)
+
+These are the two schemas people are generally concerned about, since the datasets come from the local machine that is executing the python.
+
+Since 'git' handles the 'datasets' bucket and the smalldata bucket inside h2o, the only bucket people have questions about is 'home-0xdiag-datasets'
+
+You can copy this from /home/0xdiag/home-0xdiag-datasets on any of the 161-180 machines. (it's a symbolic link to /home/0xdiag/datasets)
+
+Or from the 0xdata s3 bucket called 'home-0xdiag-datasets'
+
+Now: where to copy it. We support a variety of ways of resolving where it's found on your local machine.
+
+1) You can copy it anywhere and put a symlink in your home directory called "home-0xdiag-datasets'
+2) You can copy it anywhere and create an environment variable called H2O_BUCKETS_ROOT that points to the directory in which 'home-0xdiag-datasets' exists.
+3) You can copy it somewhere in the path above where you execute the python. Preferably next to 'h2o' from your git clone.
+
+#### Issues with datasets on remote machines
+H2O can get data from hdfs, s3, s3n/hdfs, or import from the local filesystem on a machine (requires identical files and locations for duplication of the data on all machines in a cluster)
+
+So if you execute python tests that send h2o to remote machines, you want to be sure that if the tests use import folder  (schema='local') that the local file systems have data in a place that matches it's location on your local system.
+
+Or you can rely on the <config>.json to redirect the path. For instance most of the <config>.json's in use at 0xdata, use username=0xdiag on remote machines. The remote bucket root is redirected in the <config>.json like this:
+
+
+    "username": "0xdiag",
+    "h2o_remote_buckets_root": "/home/0xdiag",
+ 
+
+(other config state exists, but not shown)
+'home-0xdiag-datasets' must exist at "/home/0xdiag" as a result.
+
+You can override this resolution for all cases, by setting an environment variable locally: H2O_REMOTE_BUCKETS_ROOT
+
+
+#### Running on ec2.
+
+Running single machine tests like in testdir_single_jvm and testdir_multi_jvm will resolve just like on your local machine, so those ec2 machines need to be setup like your local machine.
+
+When multi-machine tests are run, and a <config>.json is used, we allow two additional configs in the .json
+
+'redirect_import_folder_to_s3_path': true,
+
+or
+
+'redirect_import_folder_to_s3n_path': true,
+
+this redirects an import folder from the local filesystem, to look for the matching bucket name in s3/s3n
+This allows tests written with import folder, to run on multi-machine configs in ec2, without creating a copy of the big datasets locally (they get them from s3). This tests s3 ingest also.
+
+### HDFS testing
+There is currently no hdfs ingest testing at ec2. It's 0xdata network only. 
+
+There are three hdfs clusters
+
+192.161.1.161 (namenode) is a CDH4, three datanode cluster
+192.168.1.176 (namenode) is now a nine node CDH3 cluster
+192.168.1.171 is a mapr 5 node cluster.
+
+To check out the admin pages on those 3:
+192.168.1.161:7180 (admin/admin)
+192.168.1.176:7180  (admin/admin)
+https:192.168.1.171:8443 (mapr/mapr)
+
+On all three, there are files in /datasets
+Normally the permissions should be for hdfs, or mapr.
+All new users are put in a hdfs and hduser and mapr group, so should have access.
+
+If you create new files in those filesystems, it's best to match the user/file permissions of existing files. You may want to become user hduser if you create files there from the command line.
+
+Tests resolve to there with schema='hdfs'
+
+
+### Examples of supported cases with import_parse()
+
+
+
+add this to the top of a python test
+
+import h2o_import2
+
+or expand anexisting one
+
+import h2o, h2o_import2
+
+then the parse, algo step should be changed to look like this: (this is an RF example, but same idea for your GLM's)
+
+it only looks subtly different compared to what you got (Earl)
+(find_dataset goes away, as does parseFile). For smallis files, the default timeout is probably fine and don't need to specify.
+I've set the default schema to 'local' so all putfiles (upload) should use schema='put' (actually it's nice to always specify anyhow, for clarity)
+ 
+        parseResult = h2i.import_parse(
+            bucket='datasets', path='UCI/UCI-large/covtype/covtype.data',
+            schema='put', timeoutSecs=30)
+
+        h2o_cmd.runRFOnly(parseResult=parseResult, trees=6, timeoutSecs=35, retryDelaySecs=0.5)
+
+
+While it doesn't seem like a big deal here, there's other issues that get managed better behind the scenes with this.
+
+The theory is here, that you never use a 'parse' method. Just one of these kind of lines.
+(remember, source files are deleted after parse now, so you always have to get the source again anyhow)
+
+
+Here are examples. Note that absolute paths can be specified without a bucket, but discouraged.
+An environment variable at the OS level, H2O_BUCKETS_ROOT can be set and will allow your bucket to be anywhere on your system, not just looking up from where the python runs.
+
+examples:
+
+        h2i.import_parse(path="testdir_multi_jvm/syn_sphere_gen.csv", schema='put')
+        h2i.import_parse(path='dir2/syn_sphere_gen2.csv', bucket='my-bucket2', schema='put')
+        h2i.import_parse(path='dir3/syn_sphere_gen3.csv', bucket='my-bucket3', schema='local')
+        h2i.import_parse(path='/home/my-bucket2/dir2/syn_sphere_gen2.csv', schema='local')
+        h2i.import_parse(path='/dir3/syn_sphere_gen3.csv', bucket='my-bucket3', schema='local')
+ 
+        h2i.import_parse(path="testdir_multi_jvm/syn[1-2].csv", schema='local')
+        h2i.import_parse(path="testdir_multi_jvm/syn[1-2].csv")
+        h2i.import_only(path="testdir_multi_jvm/syn_test/syn_header.csv")
+
+        h2i.import_parse(path="standard/covtype.data", bucket="home-0xdiag-datasets")
+
+Using "header_from_file" can be finessed in one step, but better to use two import steps like this. I'll leave out the subtle issues. 'import_only' is the sub-step (no parse) of import_parse.
+
+        h2i.import_only(path="testdir_multi_jvm/syn_test/syn_header.csv")
+        headerKey = h2i.find_key('syn_header.csv')
+        # comma 44 is separator
+        h2i.import_parse(path="testdir_multi_jvm/syn_test/syn[1-2].csv", header=1, header_from_file=headerKey, separator=44)
+
+S3/S3N/HDFS are straighforward. Note that the schema='local' is redirected magically to s3nd when running multi-machine at ec2 for jenkins, due to the node.redirect_import_folder_to_s3_path  or node.redirect_import_folder_to_s3n_path created by build_cloud_with_hosts from michal's standard <config>.json
+ 
+        h2i.import_parse(path='standard/benign.csv', bucket='home-0xdiag-datasets', schema='s3n', timeoutSecs=60)
+        h2i.import_parse(path='leads.csv', bucket='datasets', schema="hdfs", timeoutSecs=60)
+        h2i.import_parse(path='/datasets/leads.csv', schema="hdfs", timeoutSecs=60)
+        h2i.import_parse(path='datasets/leads.csv', schema="hdfs", timeoutSecs=60)
+        h2i.import_parse(path='standard/benign.csv', bucket='home-0xdiag-datasets', schema='s3', timeoutSecs=60)
+
+
+There should be enough messaging for it to be obvious if you give a bad param. tell me if not so, and I'll enhance.
+
+The layer is pretty lightweight..just some subtle issues due to regex, and finding buckets, hdfs/s3 issues etc.
+
+
+
+
