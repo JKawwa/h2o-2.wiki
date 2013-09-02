@@ -31,11 +31,25 @@ There are other s3 tools. Google for 's3 browser' or 's3 explorer'
 
 #### You probably don't care about all tests yet
 The 'home-0xdiag-datasets' bucket on s3 has a lot of stuff. Some isn't used by current python tests.
+
+from a du:
+
+    40690168	./billions
+    33466380	./manyfiles-nflx-gz
+    18990304	./standard
+    14609816	./mnist/mnist8m
+    54913032	./mnist
+    1067408	./libsvm
+    29452	./ncaa
+
+
 Minimally you'll want 
 
     s3://home-0xdiag-datasets/standard
     s3://home-0xdiag-datasets/libsvm
+
 others:
+
     s3://home-0xdiag-datasets/mnist
     s3://home-0xdiag-datasets/allstate
     s3://home-0xdiag-datasets/ncaa
