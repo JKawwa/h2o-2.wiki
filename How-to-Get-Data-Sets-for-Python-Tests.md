@@ -43,7 +43,7 @@ this is the one everything should use:
         timeoutSecs=30, retryDelaySecs=0.5, initialDelaySecs=0.5, pollTimeoutSecs=180, noise=None,
         benchmarkLogging=None, noPoll=False, doSummary=True, **kwargs):
  
-These exist in h2o_import2.py, and may be useful for key management. Not needed for understanding import_parse and how datasets locations are resolved.
+These exist in h2o_import2.py, and may be useful for key management. Not needed for understanding import_parse and how dataset locations are resolved.
 
     def find_key(pattern=None):
     def delete_keys(node=None, pattern=None, timeoutSecs=30):
