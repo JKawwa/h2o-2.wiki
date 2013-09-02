@@ -20,7 +20,7 @@ The python tests 'grep' these logs looking for java exceptions, stack traces, an
 
 #### How python tests resolve how to find a dataset
 
-It's possible to send things to h2o using json requests that match what the browser does. In that case h2o resolves locations with typically abolute pathnames. But for tests, we want a test to support a variety of configurations and operational behaviors, while still being just one test text file.
+It's possible to send things to h2o using json requests that match what the browser does. In that case h2o typically resolves locations with absolute pathnames. But for tests, we want a test to support a variety of configurations and operational behaviors, while still being just one test text file.
 
 To accomplish tests, the tests have been written using a single method, import_parse(), that does a variety of path resolutions before passing a request on to h2o. This method is in h2o_import2.py (in h2o/py).
 
