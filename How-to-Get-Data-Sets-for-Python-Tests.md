@@ -22,8 +22,8 @@ http://www.cloudberrylab.com/free-amazon-s3-explorer-cloudfront-IAM.aspx
 I use DragonDisk on ubuntu for a gui tool:
 http://www.dragondisk.com/
 
-If you've got a Mac, I notice 3Hub just went to free?:
-http://appshopper.com/mac/utilities/3hub
+If you've got a Mac, I think 3Hub just went to free this year?:
+http://www.3hubapp.com/
 
 Or you can use the Amazon browser based tools.
 
