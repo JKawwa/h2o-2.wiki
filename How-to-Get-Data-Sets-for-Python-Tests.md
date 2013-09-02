@@ -29,6 +29,29 @@ Or you can use the Amazon browser based tools.
 
 There are other s3 tools. Google for 's3 browser' or 's3 explorer'
 
+#### You probably don't care about all tests yet
+The 'home-0xdiag-datasets' bucket on s3 has a lot of stuff. Some isn't used by current python tests.
+Minimally you'll want 
+
+    s3://home-0xdiag-datasets/standard
+    s3://home-0xdiag-datasets/libsvm
+others:
+    s3://home-0xdiag-datasets/mnist
+    s3://home-0xdiag-datasets/allstate
+    s3://home-0xdiag-datasets/ncaa
+
+This one has many copies of the same file. It is more effectively created locally by copying one file and copying it locally with incrementing numbers in the file name (like at s3). <should create a script to do that>. The filenames are important so they would need be created exactly the same. But it's just a file copy file_1.data.gz to file_300.dat.gz . The s3 bucket has more than 300, but only 300 are needed for tests.
+    s3://home-0xdiag-datasets/manyfiles-nflx-gz
+     
+Something like this can be used to create it, assuming you get one file (s3://home-0xdiag-datasets/manyfiles-nflx-gz/file_1.dat.gz)
+
+    #!/bin/bash
+    for i in {1..300}
+    do
+        echo $i
+        cp -f file_1.dat.gz manyfiles-nflx-gz/file_$i.dat.gz
+    done
+
 
 #### Synthetic datasets created by tests
 Tests can synthetically generate smallish datasets in a local directory called 'syn_datasets' also. This is cleaned at the start of any test that generates synthetic datasets. On test fail, you can look there to see the last file created, and test it standalone in a browser, for instance.
