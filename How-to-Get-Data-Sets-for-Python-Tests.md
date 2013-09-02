@@ -13,6 +13,23 @@ All new "buckets" should be named using Amazon-legal bucket names. Notably: no u
 
 home-0xdiag-datasets is currently not a publicly accessible s3 bucket.
 
+s3cmd is available here and has nice command line stuff for s3 (get/put/sync etc):
+http://s3tools.org/s3cmd
+
+Cloudberry explorer is a gui tool for windows, available here:
+http://www.cloudberrylab.com/free-amazon-s3-explorer-cloudfront-IAM.aspx
+
+I use DragonDisk on ubuntu for a gui tool:
+http://www.dragondisk.com/
+
+If you've got a Mac, I notice 3Hub just went to free?:
+http://appshopper.com/mac/utilities/3hub
+
+Or you can use the Amazon browser based tools.
+
+There are other s3 tools. Google for 's3 browser' or 's3 explorer'
+
+
 #### Synthetic datasets created by tests
 Tests can synthetically generate smallish datasets in a local directory called 'syn_datasets' also. This is cleaned at the start of any test that generates synthetic datasets. On test fail, you can look there to see the last file created, and test it standalone in a browser, for instance.
 
