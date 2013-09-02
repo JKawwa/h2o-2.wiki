@@ -139,8 +139,9 @@ or expand an existing one
 
 then the parse, algo step should be changed to look like this: (this is an RF example, but same idea for your GLM's)
 
-it only looks subtly different compared to what you got (Earl)
-(find_dataset goes away, as does parseFile). For smallis files, the default timeout is probably fine and don't need to specify.
+It only looks subtly different compared to what people have used before. I've removed some old methods. (the old h2o_import.py is gone, also the run* methods that combined putfile plus algo. find_dataset goes away, as does parseFile). 
+
+For small files, the default timeout is probably fine and don't need to specify.
 I've set the default schema to 'local' so all putfiles (upload) should use schema='put' (actually it's nice to always specify anyhow, for clarity)
  
         parseResult = h2i.import_parse(
