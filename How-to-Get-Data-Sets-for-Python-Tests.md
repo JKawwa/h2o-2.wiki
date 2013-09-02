@@ -25,7 +25,7 @@ It's possible to send things to h2o using json requests that match what the brow
 To accomplish this, the tests have all been written using a single method, import_parse(), that does a variety of path resolutions before passing a request on to h2o. This method is in h2o_import2.py (in h2o/py).
 
 #### Looking inside h2o_import2.py
-This can be used to return a full pathname using the same resolution that a local file will get with import_parse() (if returnFullPath=True). Normally it returns a tuple that is used by import_only/import_parse.
+The first def can be used to return a full pathname using the same resolution that a local file will get with import_parse() (if returnFullPath=True). Normally it returns a tuple that is used by import_only/import_parse.
 
 It should be rare that you need to know a full path. An example might be where you want to preprocess a file with a gzip or cat util in python, before h2o gets it.
 
