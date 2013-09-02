@@ -1,3 +1,12 @@
+### What problem is being solved here?
+If you just want to run tests on your laptop, you want to run a large variety of tests, sourcing data from your laptop. You need to get datasets to do that.
+
+If you want to write tests, you need to know the current preferred mechanism for specify how to get a dataset into h2o, from python. Then you need to copy the dataset into the right place in s3, and on all local 161-180 machines and the two ec2 machines that run single-node for jenkins(or tell Kevin to).
+
+Once that has been done, and your test works running locally, on 0xdata machines remotely, and in ec2 for single or multi-machine, you can say you've created a new test with a new dataset that fits in the overall testing framework. Or you can use existing datasets. Or you can create synthetic datasets on the fly.
+
+You can push new datasets into h2o smalldata, or datasets. But those have gotten big enough that you really shouldn't add anything big to those anymore.
+
 ### git pull origin master
 
 Your normal git clone of h2o, gets the java source code for h2o, but also gets the python tests in h2o/py
