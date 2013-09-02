@@ -9,6 +9,8 @@ This gets you another repo, that is larger datasets. It should be placed paralle
 #### Other special buckets like 'home-0xdiag-datasets'
 We use the phrase 'buckets' like Amazon s3, even though it's not s3. It's not a "place" that marks the start of a directory tree that has datasets. So far, the tests just have granularity for one of these buckets called 'home-0xdiag-datasets'. This directory used to live everywhere as '/home/0xdiag/datasets' and was a fixed path. Now it doesn't need to be fixed. It is also a s3 bucket called 'home-0xdiag-datasets'
 
+All new "buckets" should be named using Amazon-legal bucket names. Notably: no underscores!
+
 #### Synthetic datasets created by tests
 Tests can synthetically generate smallish datasets in a local directory called 'syn_datasets' also. This is cleaned at the start of any test that generates synthetic datasets. On test fail, you can look there to see the last file created, and test it standalone in a browser, for instance.
 
@@ -163,10 +165,10 @@ An environment variable at the OS level, H2O_BUCKETS_ROOT can be set and will al
 examples:
 
         h2i.import_parse(path="testdir_multi_jvm/syn_sphere_gen.csv", schema='put')
-        h2i.import_parse(path='dir2/syn_sphere_gen2.csv', bucket='my-bucket2', schema='put')
-        h2i.import_parse(path='dir3/syn_sphere_gen3.csv', bucket='my-bucket3', schema='local')
-        h2i.import_parse(path='/home/my-bucket2/dir2/syn_sphere_gen2.csv', schema='local')
-        h2i.import_parse(path='/dir3/syn_sphere_gen3.csv', bucket='my-bucket3', schema='local')
+        h2i.import_parse(bucket='my-bucket2', path='dir2/syn_sphere_gen2.csv', schema='put')
+        h2i.import_parse(bucket='my-bucket3', path='dir3/syn_sphere_gen3.csv', schema='local')
+        h2i.import_parse(path='/home/kevin/my-bucket2/dir2/syn_sphere_gen2.csv', schema='local')
+        h2i.import_parse(bucket='my-bucket3', path='/dir3/syn_sphere_gen3.csv', schema='local')
  
         h2i.import_parse(path="testdir_multi_jvm/syn[1-2].csv", schema='local')
         h2i.import_parse(path="testdir_multi_jvm/syn[1-2].csv")
