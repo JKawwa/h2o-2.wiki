@@ -30,17 +30,18 @@ Or you can use the Amazon browser based tools.
 There are other s3 tools. Google for 's3 browser' or 's3 explorer'
 
 #### You probably don't care about all tests yet
-The 'home-0xdiag-datasets' bucket on s3 has a lot of stuff. Some isn't used by current python tests.
+The 'home-0xdiag-datasets' bucket on s3 has a lot of stuff. Some isn't used by current python tests. The directories on the 161-180 machines have a smaller set. (I'm currently paring down the s3 bucket and putting the other files in another bucket)
 
-from a du:
+So it may be best to copy from /home/0xdiag/home-0xdiag-datasets on existing 161-180 machines for now.
 
-    40690168	./billions
-    33466380	./manyfiles-nflx-gz
+Looking at what you do what, and their size: (from a du)
     18990304	./standard
-    14609816	./mnist/mnist8m
     54913032	./mnist
     1067408	./libsvm
     29452	./ncaa
+    40690168	./billions
+    33466380	./manyfiles-nflx-gz
+
 
 
 Minimally you'll want 
