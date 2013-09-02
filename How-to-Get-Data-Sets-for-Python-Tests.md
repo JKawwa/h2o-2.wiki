@@ -9,7 +9,7 @@ This gets you another repo, that is larger datasets. It should be placed paralle
 #### Other special buckets like 'home-0xdiag-datasets'
 We use the phrase 'buckets' like Amazon s3, even though it's not s3. It's not a "place" that marks the start of a directory tree that has datasets. So far, the tests just have granularity for one of these buckets called 'home-0xdiag-datasets'. This directory used to live everywhere as '/home/0xdiag/datasets' and was a fixed path. Now it doesn't need to be fixed. It is also a s3 bucket called 'home-0xdiag-datasets'
 
-All new "buckets" should be named using Amazon-legal bucket names. Notably: no underscores!
+All new "buckets" should be named using Amazon-legal bucket names. Notably: no underscores! Feel free to create new buckets, and add information on syncing them at the top of this page. The more granularity the better, if it means people can selectively download things to limit bandwidth and storage demands.
 
 home-0xdiag-datasets is currently not a publicly accessible s3 bucket.
 
@@ -40,7 +40,7 @@ import_only() and parse_only() are used by import_parse(). There are rare cases 
     def import_only(node=None, schema='local', bucket=None, path=None,
     def parse_only(node=None, pattern=None, hex_key=None,
 
-this is the one everything should use: import_parse(). You'll see it in test.py like this
+this is the one everything should use: import_parse(). You'll see it in test.py like this:
 
     parseResult = h2i.import_parse(bucket='smalldata', path='iris/iris2.csv', schema='put')
 
