@@ -57,7 +57,7 @@ These are the two schemas people are generally concerned about, since the datase
 
 Since 'git' handles the 'datasets' bucket and the smalldata bucket inside h2o, the only bucket people have questions about is 'home-0xdiag-datasets'
 
-You can copy this from /home/0xdiag/home-0xdiag-datasets on any of the 161-180 machines. (it's a symbolic link to /home/0xdiag/datasets)
+You can copy this from /home/0xdiag/home-0xdiag-datasets on any of the 161-180 machines. (currently, 8/31/13, it's a symbolic link to /home/0xdiag/datasets)
 
 Or you can copy from the 0xdata s3 bucket called 'home-0xdiag-datasets'
 
