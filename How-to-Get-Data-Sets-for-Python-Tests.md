@@ -111,7 +111,7 @@ There are three hdfs clusters
     192.168.1.176 (namenode) is now a nine node CDH3 cluster
     192.168.1.171 is a mapr 5 node cluster.
 
-To check out the admin pages on those 3:
+To check out the admin pages on them:
 
     192.168.1.161:7180 (admin/admin)
     192.168.1.176:7180  (admin/admin)
