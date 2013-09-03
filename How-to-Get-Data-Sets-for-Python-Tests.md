@@ -61,7 +61,7 @@ The 'home-0xdiag-datasets' bucket on s3 has a lot of stuff. Some isn't used by c
 
 So it may be best to copy from /home/0xdiag/home-0xdiag-datasets on existing 161-180 machines for now.
 
-Looking at what you do what, and their size: (from a du)
+Looking at the size of subdirectories in home-0xdiag-datasets (from a du):
 
     18990304	./standard
     54913032	./mnist
@@ -74,9 +74,12 @@ Looking at what you do what, and their size: (from a du)
 
 Minimally you'll want 
 
-    s3://home-0xdiag-datasets/standard
+    s3://home-0xdiag-datasets/standard  
+        equivalently you can cd to your local home-0xdiag-datasets directory and:
+        scp -r 0xdiag@192.168.1.180:/home/0xdiag/home-0xdiag-datasets/standard  
     s3://home-0xdiag-datasets/libsvm
-
+        equivalently you can cd to your local home-0xdiag-datasets directory and:
+        scp -r 0xdiag@192.168.1.180:/home/0xdiag/home-0xdiag-datasets/libsvm .
 others:
 
     s3://home-0xdiag-datasets/mnist
