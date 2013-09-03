@@ -109,11 +109,20 @@ You can get the exact parameters used in h2o, but looking either in the python s
 Also, sandbox has stdout and stderr logs for each node in a h2o cloud. They have embedded 0-n numbers so you can tell which stdout/stderr are pairs. They are the redirected h2o stdout/stderr from the remote nodes, captured locally. In general, they should match the h2o logs in ice root, if those are enabled.
 The python tests 'grep' these logs looking for java exceptions, stack traces, and assertion errors, at various places in tests.
 
-#### How python tests resolve how to find a dataset
+#### How python tests resolve 'how to find a dataset'
 
 It's possible to send things to h2o using json requests that match what the browser does. In that case h2o typically resolves locations with absolute pathnames. But for tests, we want a test to support a variety of configurations and operational behaviors, while still being just one test text file.
 
 To accomplish this, the tests have all been written using a single method, import_parse(), that does a variety of path resolutions before passing a request on to h2o. This method is in h2o_import2.py (in h2o/py).
+
+So you can break the question into two parts: What information do the tests provide to a python package (h2o_import2.import_parse()) and how is that info used?
+
+The 3 key bits of info are: "bucket", "path" and "schema".
+* "bucket" is a name in a filesystem that's found through a variety of means. It should be unique for all possible filesystem, within the bounds of the finding algorithm (The finding algorithm doesn't just scan your entire disk). It must meet Amazon S3 naming rules: no underscores, for instance. "bucket" is optional, allowing for use of absolute or relative  paths from current directory (synthetically generated datasets use this)
+* "path" is an offset within a bucket. That gets you a a file or files. It can have regex in the last part of it (the base). The "last part" may be the only part, if there are no "/" separators in the path.
+* "schema" is how the data is uploaded to h2o: put, local, hdfs, maprfs, s3, s3n are legal choices. Note you never pass something that looks like a URI. just "bucket" and "path" 
+
+Other parameters can be passed to import_parse() to affect the python framework, or passed to h2o. Generally **kwargs is used for h2o params, by convention.
 
 #### Looking inside h2o_import2.py
 The first def can be used to return a full pathname using the same resolution that a local file will get with import_parse() (if returnFullPath=True). Normally it returns a tuple that is used by import_only/import_parse.
