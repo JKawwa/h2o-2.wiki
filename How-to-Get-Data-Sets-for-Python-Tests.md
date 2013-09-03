@@ -7,6 +7,7 @@ i.e. 161-180, they are already setup for 'home-0xdiag-datasets"  buckets. But si
 
 All the tests can run on remote machines, using the -cj <config>.json argument. Or if running in a directory that has a pytest_config-<username>.json that matches your username.
 
+#### tests are "binned" somewhat on typical run environment
 Some tests want to only run in certain environments. Like testdir_0xdata_only or testdir_ec2_only. Some are environment specific and take hours to run. Like testdir_0xdata_slow or testdir_ec2_slow.
 
 Michal has some tests he runs for his own checking in testdir_ec2. Those don't necessarily conform to the import_parse() standard, and may use methods that more directly use the h2o json api.
