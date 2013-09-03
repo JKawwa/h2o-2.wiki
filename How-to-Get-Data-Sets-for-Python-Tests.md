@@ -1,9 +1,9 @@
 ### What problem is being solved here?
-#### If you just want to run tests on your laptop, 
+#### If you just want to run tests on your laptop, or some single machine, 
 you want to run a large variety of tests, sourcing data from your laptop. You need to get datasets to do that. There are a smaller number of tests that source data from hdfs in the 0xdata network, but that is mostly for testing hdfs, not general h2o algo behaviors etc. There are some tests that source data directly from s3n all the time, so those need to run on ec2, and are also not interesting (your goal was to run tests on your laptop). You'll be interested in tests in the testdir_single_jvm, testdir_multi_jvm, and testdir_hosts directories.
 
 #### If you want to run tests on remote machines, 
-i.e. 161-180, they are already setup for 'home-0xdiag-datasets"  buckets. But since h2o 'putfile' sources data from the machine running python, you still need to get datasets. The majority of tests use the h2o 'putfile" method. (it's not parallel, so not fastest, but it's good for up to 4GB or so).
+i.e. 161-180, they are already setup for 'home-0xdiag-datasets"  buckets. But since h2o 'putfile' sources data from the machine running python, you still need to get datasets on that machine too (typically your laptop). The majority of tests use the h2o 'putfile" method. (it's not parallel, so not fastest, but it's good for up to 4GB or so).
 
 All the tests can run on remote machines, using the -cj <config>.json argument. Or if running in a directory that has a pytest_config-<username>.json that matches your username.
 
