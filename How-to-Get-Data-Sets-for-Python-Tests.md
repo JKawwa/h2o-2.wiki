@@ -31,7 +31,7 @@ and "small" datasets in h2o/smalldata.
 This gets you another repo, that is larger datasets. It should be placed parallel to the h2o repo above
 
 #### Other special buckets like 'home-0xdiag-datasets'
-We use the phrase 'buckets' like Amazon s3, even though it's not s3. It's not a "place" that marks the start of a directory tree that has datasets. So far, the tests just have granularity for one of these buckets called 'home-0xdiag-datasets'. This directory used to live everywhere as '/home/0xdiag/datasets' and was a fixed path. Now it doesn't need to be fixed. It is also a s3 bucket called 'home-0xdiag-datasets'
+We use the phrase 'buckets' like Amazon S3, even though it's not S3. It's not a "place" that marks the start of a directory tree that has datasets. So far, the tests just have granularity for one of these buckets called 'home-0xdiag-datasets'. This directory used to live everywhere as '/home/0xdiag/datasets' and was a fixed path. Now it doesn't need to be fixed. It is also a s3 bucket called 'home-0xdiag-datasets'
 
 All new "buckets" should be named using Amazon-legal bucket names. Notably: no underscores! Feel free to create new buckets, and add information on syncing them at the top of this page. The more granularity the better, if it means people can selectively download things to limit bandwidth and storage demands.
 
