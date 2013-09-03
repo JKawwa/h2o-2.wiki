@@ -115,7 +115,9 @@ It's possible to send things to h2o using json requests that match what the brow
 
 To accomplish this, the tests have all been written using a single method, import_parse(), that does a variety of path resolutions before passing a request on to h2o. This method is in h2o_import2.py (in h2o/py).
 
-So you can break the question into two parts: What information do the tests provide to a python package (h2o_import2.import_parse()) and how is that info used?
+So you can break the question into two parts: 
+* What information do the tests provide to a python package (h2o_import2.import_parse())
+* How is that info used?
 
 The 3 key bits of info are: "bucket", "path" and "schema".
 * "bucket" is a name in a filesystem that's found through a variety of means. It should be unique for all possible filesystem, within the bounds of the finding algorithm (The finding algorithm doesn't just scan your entire disk). It must meet Amazon S3 naming rules: no underscores, for instance. "bucket" is optional, allowing for use of absolute or relative  paths from current directory (synthetically generated datasets use this)
