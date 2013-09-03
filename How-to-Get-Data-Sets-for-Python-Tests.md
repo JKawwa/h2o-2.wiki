@@ -86,7 +86,8 @@ others:
     s3://home-0xdiag-datasets/allstate
     s3://home-0xdiag-datasets/ncaa
 
-This one has many copies of the same file. It is more effectively created locally by copying one file and copying it locally with incrementing numbers in the file name (like at s3). <should create a script to do that>. The filenames are important so they would need be created exactly the same. But it's just a file copy file_1.data.gz to file_300.dat.gz . The s3 bucket has more than 300, but only 300 are needed for tests.
+The directory 'manyfiles-nflx-gz' has many copies of the same file (gzipped files). It is more effectively created locally by copying one file (file_1.dat.gz) and copying it locally with incrementing numbers in the file name (like at s3). <should create a script to do that>. The filenames are important so they would need be created exactly the same. But it's just a file copy file_1.data.gz to file_300.dat.gz . The s3 bucket has more than 300, but only 300 are needed for tests.
+
     s3://home-0xdiag-datasets/manyfiles-nflx-gz
      
 Something like this can be used to create it, assuming you get one file (s3://home-0xdiag-datasets/manyfiles-nflx-gz/file_1.dat.gz)
