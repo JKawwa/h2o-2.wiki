@@ -5,6 +5,15 @@ you want to run a large variety of tests, sourcing data from your laptop. You ne
 #### If you want to run tests on remote machines, 
 i.e. 161-180, they are already setup for 'home-0xdiag-datasets"  buckets. But since h2o 'putfile' sources data from the machine running python, you still need to get datasets. The majority of tests use the h2o 'putfile" method. (it's not parallel, so not fastest, but it's good for up to 4GB or so).
 
+All the tests can run on remote machines, using the -cj <config>.json argument. Or if running in a directory that has a pytest_config-<username>.json that matches your username.
+
+Some tests want to only run in certain environments. Like testdir_0xdata_only or testdir_ec2_only. Some are environment specific and take hours to run. Like testdir_0xdata_slow or testdir_ec2_slow.
+
+Michal has some tests he runs for his own checking in testdir_ec2. Those don't necessarily conform to the import_parse() standard, and may use methods that more directly use the h2o json api.
+
+Other testdirs, or repos with tests, may be created for specific needs like benchmarking, performance testing. For instance h2o_perf is a repo with some testdirs for KMeans testing for a number of machine configurations. In general, they should follow the guidelines here for managing datasets, but it's not required.
+
+
 #### If you want to write tests, 
 you need to know the current preferred mechanism for specify how to get a dataset into h2o, from python. Then you need to copy the dataset into the right place in s3, and on all local 161-180 machines and the two ec2 machines that run single-node for jenkins(or tell Kevin to).
 
