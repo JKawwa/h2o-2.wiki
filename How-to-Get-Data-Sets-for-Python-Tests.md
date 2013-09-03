@@ -76,7 +76,7 @@ Minimally you'll want
 
     s3://home-0xdiag-datasets/standard  
         equivalently you can cd to your local home-0xdiag-datasets directory and:
-        scp -r 0xdiag@192.168.1.180:/home/0xdiag/home-0xdiag-datasets/standard  
+        scp -r 0xdiag@192.168.1.180:/home/0xdiag/home-0xdiag-datasets/standard .
     s3://home-0xdiag-datasets/libsvm
         equivalently you can cd to your local home-0xdiag-datasets directory and:
         scp -r 0xdiag@192.168.1.180:/home/0xdiag/home-0xdiag-datasets/libsvm .
