@@ -305,17 +305,17 @@ The layer is pretty lightweight..just some subtle issues due to regex, and findi
 Well, running all the tests takes hours. As a shortcut, I can list the "first" dataset a test tries to use.
 This will generally give you a feel for what's discussed above.
 
-I'm running something that gives me a list of the "first" dataset a test tries to use. This is results so far in testdir_single_jvm (run in progress)
+I'm running something that gives me a list of the "first" dataset a test tries to use. This is results so far in testdir_single_jvm.
 
-
-from datasets (repo)
+datasets bucket, part of datasets repo
 
     put://home/kevin/datasets/bench/covtype/h2o/train.csv
     put://home/kevin/datasets/logreg/1mx10_hastie_10_2.data.gz
     put://home/kevin/datasets/tweedie/AutoClaim.csv
     put://home/kevin/datasets/UCI/UCI-large/covtype/covtype.data
 
-from smalldata (part of h2o repo)
+
+smalldata bucket. part of h2o repo
 
     put://home/kevin/h2o/smalldata/badchars.csv
     put://home/kevin/h2o/smalldata/covtype/covtype.20k.data
@@ -340,17 +340,8 @@ from smalldata (part of h2o repo)
     put://home/kevin/h2o/smalldata/tnc3.csv
     put://home/kevin/h2o/smalldata/Twitter2DB.txt
 
-from home-0xdiag-datasets
+'home-0xdiag-datasets' bucket. import folder and put
 
-(put)
-    put://home/kevin/home-0xdiag-datasets/mnist/mnist_reals_testing.csv.gz
-    put://home/kevin/home-0xdiag-datasets/mnist/mnist_testing.csv.gz
-    put://home/kevin/home-0xdiag-datasets/ncaa/Players.csv
-    put://home/kevin/home-0xdiag-datasets/standard/covtype20x.data
-    put://home/kevin/home-0xdiag-datasets/standard/covtype.data
-    put://home/kevin/home-0xdiag-datasets/standard/covtype.shuffled.data
-
-(import folder)
     local://home/kevin/home-0xdiag-datasets/mnist/*
     local://home/kevin/home-0xdiag-datasets/mnist/mnist_reals_testing.csv.gz
     local://home/kevin/home-0xdiag-datasets/mnist/mnist_testing.csv.gz
@@ -358,12 +349,18 @@ from home-0xdiag-datasets
     local://home/kevin/home-0xdiag-datasets/standard/covtype20x.data
     local://home/kevin/home-0xdiag-datasets/standard/covtype.data
 
+    put://home/kevin/home-0xdiag-datasets/mnist/mnist_reals_testing.csv.gz
+    put://home/kevin/home-0xdiag-datasets/mnist/mnist_testing.csv.gz
+    put://home/kevin/home-0xdiag-datasets/ncaa/Players.csv
+    put://home/kevin/home-0xdiag-datasets/standard/covtype20x.data
+    put://home/kevin/home-0xdiag-datasets/standard/covtype.data
+    put://home/kevin/home-0xdiag-datasets/standard/covtype.shuffled.data
 
-
-synthetically created files (on the fly)
+synthetically created on the fly by the test. import folder and put
 
     local://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/*
     local://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/*300x100*
+
     put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/cuse.dat_stripped.csv
     put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/p_43
     put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/parity_128_4_10_quad.data
@@ -382,6 +379,7 @@ synthetically created files (on the fly)
     put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_6158176150442020712_100x1.csv
     put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_677592106248814013_10x5000.csv_200x.gz
     put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_7730400065972767396_0_100_10000.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_7760876082903418477_100x11.csv
     put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_binary_100000x1.csv
     put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_binary_10000x100.csv
     put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_binary_100x3000.svm
@@ -393,3 +391,4 @@ synthetically created files (on the fly)
     put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_ints.csv
     put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_rooz_enums_4000x999.csv
     put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_twovalues.csv
+                               
