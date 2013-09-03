@@ -16,7 +16,7 @@ Other testdirs, or repos with tests, may be created for specific needs like benc
 
 
 #### If you want to write tests, 
-you need to know the current preferred mechanism for specify how to get a dataset into h2o, from python. Then you need to copy the dataset into the right place in s3, and on all local 161-180 machines and the two ec2 machines that run single-node for jenkins(or tell Kevin to).
+You need to know the current preferred mechanism for specify how to get a dataset into h2o, from python. Then you need to copy the dataset into the right place in s3, and on all local 161-180 machines and the two ec2 machines that run single-node for jenkins(or tell Kevin to).
 
 Once that has been done, and your test works running locally, on 0xdata machines remotely, and in ec2 for single or multi-machine, you can say you've created a new test with a new dataset that fits in the overall testing framework. Or you can use existing datasets. Or you can create synthetic datasets on the fly.
 
