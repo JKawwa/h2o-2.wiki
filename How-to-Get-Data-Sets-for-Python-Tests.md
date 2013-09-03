@@ -122,7 +122,7 @@ So you can break the question into two parts:
 The 3 key bits of info are: "bucket", "path" and "schema".
 * *"bucket"* is a name in a filesystem that's found through a variety of means. It should be unique for all possible filesystems, within the bounds of the finding algorithms (The finding algorithms don't just scan your entire disk). It must meet Amazon S3 naming rules: no underscores, for instance. "bucket" is optional, allowing for use of absolute or relative  paths from current directory (synthetically generated datasets use this)
 * *"path"* is an offset within a bucket. That gets you a a file or files. It can have regex in the last part of it (the base). The "last part" may be the only part, if there are no "/" separators in the path.
-* *"schema"* is how the data is uploaded to h2o: put, local, hdfs, maprfs, s3, s3n are legal choices. Note you never pass something that looks like a URI. just "bucket" and "path" 
+* *"schema"* is how the data is uploaded to h2o: put, local, hdfs, maprfs, s3, s3n are legal choices. Note you never pass something that looks like a URI. Just "bucket" and "path" 
 
 Other parameters can be passed to import_parse() to affect the python framework, or passed to h2o. Generally kwargs is used for h2o params, by convention.
 
