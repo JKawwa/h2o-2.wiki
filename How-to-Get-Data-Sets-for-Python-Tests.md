@@ -301,5 +301,95 @@ There should be enough messaging for it to be obvious if you give a bad param. t
 The layer is pretty lightweight..just some subtle issues due to regex, and finding buckets, hdfs/s3 issues etc.
 
 
+### So can't you just tell me what datasets are used?
+Well, running all the tests takes hours. As a shortcut, I can list the "first" dataset a test tries to use.
+This will generally give you a feel for what's discussed above.
+
+I'm running something that gives me a list of the "first" dataset a test tries to use. This is results so far in testdir_single_jvm (run in progress)
 
 
+from datasets (repo)
+
+    put://home/kevin/datasets/bench/covtype/h2o/train.csv
+    put://home/kevin/datasets/logreg/1mx10_hastie_10_2.data.gz
+    put://home/kevin/datasets/tweedie/AutoClaim.csv
+    put://home/kevin/datasets/UCI/UCI-large/covtype/covtype.data
+
+from smalldata (part of h2o repo)
+
+    put://home/kevin/h2o/smalldata/badchars.csv
+    put://home/kevin/h2o/smalldata/covtype/covtype.20k.data
+    put://home/kevin/h2o/smalldata/datagen1.csv
+    put://home/kevin/h2o/smalldata/fail1_100x11000.csv.gz
+    put://home/kevin/h2o/smalldata/hex-443.parsetmp_1_0_0_0.data
+    put://home/kevin/h2o/smalldata/hhp_107_01.data.gz
+    put://home/kevin/h2o/smalldata/iris/iris2.csv
+    put://home/kevin/h2o/smalldata/iris/iris.csv
+    put://home/kevin/h2o/smalldata/iris/iris_wheader.csv.gz
+    put://home/kevin/h2o/smalldata/logreg/benign.csv
+    put://home/kevin/h2o/smalldata/logreg/logreg_trisum_int_cat_10000x10.csv
+    put://home/kevin/h2o/smalldata/logreg/syn_2659x1049.csv
+    put://home/kevin/h2o/smalldata/logreg/umass_statdata/cgd.dat
+    put://home/kevin/h2o/smalldata/logreg/umass_statdata/clslowbwt.dat
+    put://home/kevin/h2o/smalldata/mixed_causes_NA.csv
+    put://home/kevin/h2o/smalldata/parity_128_4_2_quad.data
+    put://home/kevin/h2o/smalldata/poisson/Goalies.csv
+    put://home/kevin/h2o/smalldata/poker/poker1000
+    put://home/kevin/h2o/smalldata/poker/poker-hand-testing.data
+    put://home/kevin/h2o/smalldata/tnc3_10.csv
+    put://home/kevin/h2o/smalldata/tnc3.csv
+    put://home/kevin/h2o/smalldata/Twitter2DB.txt
+
+from home-0xdiag-datasets
+
+(put)
+    put://home/kevin/home-0xdiag-datasets/mnist/mnist_reals_testing.csv.gz
+    put://home/kevin/home-0xdiag-datasets/mnist/mnist_testing.csv.gz
+    put://home/kevin/home-0xdiag-datasets/ncaa/Players.csv
+    put://home/kevin/home-0xdiag-datasets/standard/covtype20x.data
+    put://home/kevin/home-0xdiag-datasets/standard/covtype.data
+    put://home/kevin/home-0xdiag-datasets/standard/covtype.shuffled.data
+
+(import folder)
+    local://home/kevin/home-0xdiag-datasets/mnist/*
+    local://home/kevin/home-0xdiag-datasets/mnist/mnist_reals_testing.csv.gz
+    local://home/kevin/home-0xdiag-datasets/mnist/mnist_testing.csv.gz
+    local://home/kevin/home-0xdiag-datasets/standard/benign.csv
+    local://home/kevin/home-0xdiag-datasets/standard/covtype20x.data
+    local://home/kevin/home-0xdiag-datasets/standard/covtype.data
+
+
+
+synthetically created files (on the fly)
+
+    local://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/*
+    local://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/*300x100*
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/cuse.dat_stripped.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/p_43
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/parity_128_4_10_quad.data
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/parsetmp_1_0_0_0.data
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_1713683899168453911_100x11.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_1mx8_6019110937119320453.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_2253683537843653304_100x11000.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_3420966812574800993_50x5000.csv_10x.gz
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_3513133353091456167_10x65000.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_4346382207036615703_100x50.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_4774810011763907704_10x1000000.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_5067146759646474139_100x10000.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_5173181272107538320_100x50.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_5741016246728130996_10000x100.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_5904529305084132861_10000x50.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_6158176150442020712_100x1.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_677592106248814013_10x5000.csv_200x.gz
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_7730400065972767396_0_100_10000.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_binary_100000x1.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_binary_10000x100.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_binary_100x3000.svm
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_binary_500000x1.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn__Bins100_Dmin-1_Dmax1_Cmin-1_Cmax1_Imin-1_Imax1_Ddistunique_pos_neg_4164910064226341101_500x30.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_enums_150x1.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_enums_200x1.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_enums_3x1.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_ints.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_rooz_enums_4000x999.csv
+    put://home/kevin/h2o/py/testdir_single_jvm/syn_datasets/syn_twovalues.csv
