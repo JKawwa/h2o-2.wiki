@@ -19,27 +19,27 @@ The algorithm H2O uses when parsing multiple files, that may have data and heade
 Default behavior:
 
 * Get setup(parser type, separator, number of columns) from all files, using h2o "column determination" rules.
-* Look for possible header (first line with all strings, followed by line with at least one number, n). If there are multiple headers, pick one at random
-* Report the info to user. (browser only. This is the "query" step that doesn't exist if using json)
+* Look for possible header (first line with all strings, followed by line with at least one number, n). If there are multiple headers, pick one at random.
+* Report the info to user. (browser only. This is the "query" step that doesn't exist if using json).
 
 User then picks/confirms global setup (separator, number of cols, parser type...)
 
 User can also pick header file (header_from_file=) for which he has following options:
 * Pick one of the files being parsed.
-    Can have data iff it has matching setup
+    Can have data iff it has matching setup.
     If it does not have any data lines, it can use the special override on separator determination:  comma and space can be used as separators in addition to the current global setup. Space is still stripped as white space, so multiple spaces end up being treated as a single space. But remember, multiple commas are always individual separators.
 
 * Pick another unparsed file as a header file.
-    It can not have any data
-    Setup must match either the global setup or use comma or space as separator
+    It can not have any data.
+    Setup must match either the global setup or use comma or space as separator.
 
 * Pick already parsed dataset (? this is currently not tested)
     The key must point to a VA or frame and the number of cols 
-matches the global setup.The dataset CAN have data, they won't be included in the new dataset though
+matches the global setup.The dataset CAN have data, they won't be included in the new dataset though.
 
 The different separator is allowed only for one line header-only file. If the file contains more than one line, it must have the same setup as the rest.
 
-If you have a file with non-matching setup in your list of files to parse, the browser will complain about it and user must pick it as header file manually (and than comma and space will be tested as potential separators)
+If you have a file with non-matching setup in your list of files to parse, the browser will complain about it and user must pick it as header file manually (and than comma and space will be tested as potential separators).
 
 When using the json interface, the api requires header=1 if header_from_file= is used. There is no "prompting" of information to the user, from the files, as in the browser.
 
