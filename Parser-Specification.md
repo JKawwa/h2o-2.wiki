@@ -42,7 +42,7 @@ matches the global setup.The dataset CAN have data, they won't be included in th
 H2O may not respond nicely if the rules for matching headers and data rows are not followed. When using the json interface, the api requires header=1 if header_from_file= is used. There is no "prompting" of information as in the browser.
 
 
-# Row format
+## Row format
 A row is a sequence of tokens separated by {SEP} characters, terminated with a CR, CR LF, or LF line ending.
  
 UPDATE: Since NUL (0x00) characters may be used for padding, NULs are allowed, and ignored after any line end, until the first non-NUL character. NUL is not a end of line character, though. verify: NUL (0x00) can be used as a character in tokens, and not be ignored.
@@ -68,7 +68,7 @@ Every dataset must have a minimum of two non-comment lines.
 
 The last record in a file may or may not be ended with an end of line character. (Verify?)
 
-# Column detection
+## Column detection
 Column headers, numbers of columns, and separators are detected from the first two lines. 
 This places additional constraints on the first two rows.
 
@@ -78,7 +78,7 @@ A header with  any tokens that match the number E-BNF will cause it to be treate
 
 The first two rows should have the same number of columns and this is required to be the max numbers of columns across all lines in the data
 
-# Token parsing
+## Token parsing
 Each token can be quoted (single or double quoted). If the token is quoted then whatever lies inside the quotes (single or double) is part of the token. For instance "\<sp>1" is not the number 1, but a two character string: space followed by character 1.  
 
 "1" will be parsed as number, since there is nothing other than the 1.
@@ -115,13 +115,13 @@ If more numbers than the double precision limit is found, they are truncated.
 
 There is no support for thousands separators in numbers, e.g. 1,000,000.
 
-# Beyond numbers and strings
+## Beyond numbers and strings
 
 Added feature: spotting % as "percentage" - and auto-dividing by 100. So "100%" is parsed as 1.00.
 
 Added feature: ignore $ in numeric columns.
 
-#  Sparse libsvm or svmlight data format.
+##  Sparse libsvm or svmlight data format.
 Automatically recognized by parser (libsvm tokens are another token case that should be added to the number/string BNF above.
 
 Note there is no such thing as a header specification. If there is a header file or commented header, not sure what H2O currently does.
@@ -168,11 +168,11 @@ Ordered indexes. Usually continuous integers.
 value:
 The data for training.  
 
-# Some current 'issues'
+## Some current 'issues'
 
 1) H2O thinks single character '+' and '-' are numbers. (check)
 
-# Comments
+## Comments
 
 If the document follows the above mentioned rules, we should always parse it correctly. Violations should be reported, please assign the bugs immediately to me (Peta). We will however parse a lot more than specified here, but in general when you diverge from these rules, the behavior is unspecified.
 
