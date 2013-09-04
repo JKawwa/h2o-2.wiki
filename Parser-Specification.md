@@ -1,14 +1,3 @@
-A raw data file is interpreted (parsed) to create a data .hex file. Raw data that can be parsed, doesn't necessarily meet the requirements of all algorithms. This specification only covers the H2O parsing step.
-
-Logistic regression may limit the values in output classes. Random Forest may limit the number of unique output class values, or exclude fractional values.
-
-Parsing decides how many columns a dataset has, whether the columns are numbers or strings, handles missing values, handles incorrect values for a column, and extracts column labels from an optional header row.
-
-After a Parse, columns with entries that got default values or NA will be identified by "num_missing_values" in the result of an Inspect.
-
-Some algorithms will ignore parsed rows that have missing values. (RF). (NEED TO CLARIFY THIS)
-Some algorithms will ignore columns that are all the same value.
-In some cases, H2O will translate a column to all NA's, if it has mixed strings and numbers (likely error).
 
 ## H2O Parsing Concepts
 * import/upload of files and resulting H2O key names
@@ -54,6 +43,19 @@ The different separator is allowed only for one line header-only file. If the fi
 If you have a file with non-matching setup in your list of files to parse, the browser will complain about it and user must pick it as header file manually (and than comma and space will be tested as potential separators)
 
 When using the json interface, the api requires header=1 if header_from_file= is used. There is no "prompting" of information to the user, from the files, as in the browser.
+
+## Parsing a single file
+A raw data file is interpreted (parsed) to create a data .hex file. Raw data that can be parsed, doesn't necessarily meet the requirements of all algorithms. This specification only covers the H2O parsing step.
+
+Logistic regression may limit the values in output classes. Random Forest may limit the number of unique output class values, or exclude fractional values.
+
+Parsing decides how many columns a dataset has, whether the columns are numbers or strings, handles missing values, handles incorrect values for a column, and extracts column labels from an optional header row.
+
+After a Parse, columns with entries that got default values or NA will be identified by "num_missing_values" in the result of an Inspect.
+
+Some algorithms will ignore parsed rows that have missing values. (RF). (NEED TO CLARIFY THIS)
+Some algorithms will ignore columns that are all the same value.
+In some cases, H2O will translate a column to all NA's, if it has mixed strings and numbers (likely error).
 
 
 ## Row format
