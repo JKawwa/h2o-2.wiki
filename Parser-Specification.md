@@ -11,14 +11,14 @@ Some algorithms will ignore columns that are all the same value.
 In some cases, H2O will translate a column to all NA's, if it has mixed strings and numbers (likely error).
 
 ## H2O Parsing Concepts
-*import/upload of files and resulting H2O key names
-*data and header rows in a file
-*special header_from_file specification by user
-*h2o automatic determination of column type and headers from files.
-*override of header determination and header file selection. There is no override of column determination.
-*column token rules, including white space stripping and number vs enum determination
-*row rules (eol etc)
-*special parsing ($, %, time)
+* import/upload of files and resulting H2O key names
+* data and header rows in a file
+* special header_from_file specification by user
+* h2o automatic determination of column type and headers from files.
+* override of header determination and header file selection. There is no override of column determination.
+* column token rules, including white space stripping and number vs enum determination
+* row rules (eol etc)
+* special parsing ($, %, time)
 
 
 ## Parsing multiple files
