@@ -14,6 +14,12 @@ Normally, a beginning user only parses a single file. This file will have an opt
 
 Now h2o can also be directed to parse multiple files as-if one file. In this case the file used for header determination is random. H2O can be forced to use one of the files in the pattern match for file selection or it can be pointed to a file outside of the pattern match. In both cases a key name needs to be used. Pattern match is not allowed for this header_from_file= param
 
+A "file" has the following contents:
+
+    # Comment row (optional, first line only)
+    Header row (optional, follows Comment if present)
+    Data row(s) (optional. follows Header if present, otherwise follows Comment if present)  may be ignored if header_from_file= file is not part of the parse pattern match for selected files)
+
 The algorithm H2O uses when parsing multiple files, that may have data and header rows is:
 
 Default behavior:
