@@ -25,7 +25,7 @@ The algorithm H2O uses when parsing multiple files, that may have data and heade
 Default behavior:
 
 * Get setup(parser type, separator, number of columns) from all files, using h2o "column determination" rules.
-* Look for possible header (first line with all strings, followed by line with at least one number, n). If there are multiple headers, pick one at random.
+* Look for possible header (first line with all strings, followed by line with at least one number.  If this results in multiple header choices, pick one at random.
 * Report the info to user. (browser only. This is the "query" step that doesn't exist if using json).
 
 User then picks/confirms global setup (separator, number of cols, parser type...)
