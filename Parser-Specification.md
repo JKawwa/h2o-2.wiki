@@ -16,9 +16,9 @@ Now h2o can also be directed to parse multiple files as-if one file. In this cas
 
 A "file" has the following contents:
 
-    # Comment row (optional, first line only)
-    Header row (optional, follows Comment if present)
-    Data row(s) (optional. follows Header if present, otherwise follows Comment if present)  may be ignored if header_from_file= file is not part of the parse pattern match for selected files)
+* # Comment row (optional, first line only)
+* Header row (optional, follows Comment if present)
+* Data row(s) (optional. follows Header if present, otherwise follows Comment if present)  may be ignored if header_from_file= file is not part of the parse pattern match for selected files)
 
 The algorithm H2O uses when parsing multiple files, that may have data and header rows is:
 
