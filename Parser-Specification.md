@@ -122,6 +122,10 @@ Added feature: spotting % as "percentage" - and auto-dividing by 100. So "100%" 
 Added feature: ignore $ in numeric columns.
 
 ##  Sparse libsvm or svmlight data format.
+
+There are no headers in libsvm format. All the language above about headers should be ignored.
+(We don't currently have any multi-file libsvm parsing. Should add that?
+
 Automatically recognized by parser (libsvm tokens are another token case that should be added to the number/string BNF above.
 
 Note there is no such thing as a header specification. If there is a header file or commented header, not sure what H2O currently does.
