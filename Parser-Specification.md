@@ -1,4 +1,3 @@
-
 ## H2O Parsing Concepts
 * import/upload of files and resulting H2O key names
 * data and header rows in a file
@@ -27,15 +26,15 @@ User then picks/confirms global setup (separator, number of cols, parser type...
 
 User can also pick header file (header_from_file=) for which he has following options:
 * pick one of the files being parsed.
-          ** in this case it can have data iff it has matching setup
-          ** if it does not have any data lines, it can use the special override on separator determination:  comma and space can be used as separators in addition to the current global setup. Space is still stripped as white space, so multiple spaces end up being treated as a single space. But remember, multiple commas are always individual separators.
+** in this case it can have data iff it has matching setup
+** if it does not have any data lines, it can use the special override on separator determination:  comma and space can be used as separators in addition to the current global setup. Space is still stripped as white space, so multiple spaces end up being treated as a single space. But remember, multiple commas are always individual separators.
 
 * pick another unparsed file as a header file.
-         ** in this case it can not have any data
-         ** setup must match either the global setup or use comma or space as separator
+** in this case it can not have any data
+** setup must match either the global setup or use comma or space as separator
 
 * pick already parsed dataset (? this is currently not tested)
-       * in this case the only restriction is that the key points to VA or frame and the number of cols 
+** in this case the only restriction is that the key points to VA or frame and the number of cols 
 matches the global setup.The dataset CAN have data, they won't be included in the new dataset though
 
 The different separator is allowed only for one line header-only file. If the file contains more than one line, it must have the same setup as the rest.
