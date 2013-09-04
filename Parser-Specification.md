@@ -10,6 +10,38 @@ Some algorithms will ignore parsed rows that have missing values. (RF). (NEED TO
 Some algorithms will ignore columns that are all the same value.
 In some cases, H2O will translate a column to all NA's, if it has mixed strings and numbers (likely error).
 
+## Parsing multiple files
+Normally, a beginning user only parses a single file. This file will have an optional header, and data rows. The entire file is examined, and h2o deduces whether the first row is a header. The use of the first row as header can be forced with the header=1 param.
+
+Now h2o can also be directed to parse multiple files as-if one file. In this case the file used for header determination is random. H2O can be forced to use one of the files in the pattern match for file selection or it can be pointed to a file outside of the pattern match. In both cases a key name needs to be used. Pattern match is not allowed for this header_from_file= param
+
+The algorithm H2O uses when parsing multiple files, that may have data and header rows is:
+
+Default behavior:
+
+* Get setup(parser type, separator, number of columns) from all files, using h2o "column determination" rules.
+* Look for possible header (first line with all strings, followed by line with at least one number, n). If there are multiple headers, pick one at random
+* Report the info to user. (browser only. This is the "query" step that doesn't exist if using json)
+
+User then picks/confirms global setup (separator, number of cols, parser type...)
+
+User can also pick header file (header_from_file=) for which he has following options:
+* pick one of the files being parsed.
+          ** in this case it can have data iff it has matching setup
+          ** if it does not have any data lines, it can use the special override on separator determination:  comma and space can be used as separators in addition to the current global setup. Space is still stripped as white space, so multiple spaces end up being treated as a single space. But remember, multiple commas are always individual separators.
+
+* pick another unparsed file as a header file.
+         ** in this case it can not have any data
+         ** setup must match either the global setup or use comma or space as separator
+
+* pick already parsed dataset (? this is currently not tested)
+       * in this case the only restriction is that the key points to VA or frame and the number of cols 
+matches the global setup.The dataset CAN have data, they won't be included in the new dataset though
+
+
+H2O may not respond nicely if the rules for matching headers and data rows are not followed. When using the json interface, the api requires header=1 if header_from_file= is used. There is no "prompting" of information as in the browser.
+
+
 # Row format
 A row is a sequence of tokens separated by {SEP} characters, terminated with a CR, CR LF, or LF line ending.
  
