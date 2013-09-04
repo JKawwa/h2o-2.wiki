@@ -11,7 +11,7 @@ Some algorithms will ignore columns that are all the same value.
 In some cases, H2O will translate a column to all NA's, if it has mixed strings and numbers (likely error).
 
 ## Parsing multiple files
-Normally, a beginning user only parses a single file. This file will have an optional header, and data rows. The entire file is examined, and h2o deduces whether the first row is a header. The use of the first row as header can be forced with the header=1 param.
+Normally, a beginning user only parses a single file. This file will have an optional header row, and data rows. The entire file is examined, and h2o deduces whether the first row is a header. The use of the first row as header can be forced with the header=1 param.
 
 Now h2o can also be directed to parse multiple files as-if one file. In this case the file used for header determination is random. H2O can be forced to use one of the files in the pattern match for file selection or it can be pointed to a file outside of the pattern match. In both cases a key name needs to be used. Pattern match is not allowed for this header_from_file= param
 
@@ -38,8 +38,11 @@ User can also pick header file (header_from_file=) for which he has following op
        * in this case the only restriction is that the key points to VA or frame and the number of cols 
 matches the global setup.The dataset CAN have data, they won't be included in the new dataset though
 
+The different separator is allowed only for one line header-only file. If the file contains more than one line, it must have the same setup as the rest.
 
-H2O may not respond nicely if the rules for matching headers and data rows are not followed. When using the json interface, the api requires header=1 if header_from_file= is used. There is no "prompting" of information as in the browser.
+If you have a file with non-matching setup in your list of files to parse, the browser will complain about it and user must pick it as header file manually (and than comma and space will be tested as potential separators)
+
+When using the json interface, the api requires header=1 if header_from_file= is used. There is no "prompting" of information to the user, from the files, as in the browser.
 
 
 ## Row format
