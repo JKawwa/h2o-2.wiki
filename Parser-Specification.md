@@ -176,7 +176,7 @@ The data for training.
 
 If the document follows the above mentioned rules, we should always parse it correctly. Violations should be reported, please assign the bugs immediately to me (Peta). We will however parse a lot more than specified here, but in general when you diverge from these rules, the behavior is unspecified.
 
-# Subtle issues in other definitions 
+## Subtle issues in other definitions 
 ## For comparison and debug of compatibility issues, only
 
 There are a number of subtle variant definitions that we are currently not compatible with. I will list them here, since people may assume we are, or we may want to adopt these details in the future. (Actually, in reading them closely and our text above, I think we do support the escaping with quotes as described here?) You can read these closely and then find the text above that is not exactly the same behavior.
