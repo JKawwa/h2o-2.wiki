@@ -31,6 +31,6 @@ The list of secondary groups is what may be useful at 0xdata (we have 3 hdfs clu
 
     addgroup --gid 2113 nidhi
     adduser --uid 2113 -gid 2113 nidhi
-    usermod -a -G 'sudo,hduser,0xdiag,hdfs,mapr,mapred' dan
+    usermod -a -G 'sudo,hduser,0xdiag,hdfs,mapr,mapred' nidhi
 
     
