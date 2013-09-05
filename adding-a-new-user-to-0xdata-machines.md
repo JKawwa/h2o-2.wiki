@@ -20,7 +20,7 @@ If you grep the resulting files, groupreport.txt and userreport.txt, you can fin
 
 I started all the new user uid/gids at 2100
 
-The last user I added (dan) was uid 2112 and gid 2112 (both should be the same)
+The last user I added (nidhi) was uid 2113 and gid 2113 (both should be the same)
 
 If you <tt>grep 211 *txt</tt>, you the uids and gids on all current, and pick the next biggest incremental number in the 21xx series
 
