@@ -29,8 +29,8 @@ To add a user (need to do this as root)
 Note the group needs to be created first
 The list of secondary groups is what may be useful at 0xdata (we have 3 hdfs clusters with some special users and groups. Security within their hdfs filesystems is a whole 'nuther discussion!
 
-    addgroup --gid 2112 dan
-    adduser --uid 2112 -gid 2112 dan
+    addgroup --gid 2113 nidhi
+    adduser --uid 2113 -gid 2113 nidhi
     usermod -a -G 'sudo,hduser,0xdiag,hdfs,mapr,mapred' dan
 
     
