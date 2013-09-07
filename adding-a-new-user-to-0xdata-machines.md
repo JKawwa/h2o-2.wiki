@@ -30,7 +30,7 @@ Note the group needs to be created first
 The list of secondary groups is what may be useful at 0xdata (we have 3 hdfs clusters with some special users and groups. Security within their hdfs filesystems is a whole 'nuther discussion!
 
     addgroup --gid 2114 vhort
-    adduser --uid 2114 -gid 2113 vhort
+    adduser --uid 2114 -gid 2114 vhort
     usermod -a -G 'sudo,hduser,0xdiag,hdfs,mapr,mapred' vhort
 
     
