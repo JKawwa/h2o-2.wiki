@@ -20,7 +20,7 @@ If you grep the resulting files, groupreport.txt and userreport.txt, you can fin
 
 I started all the new user uid/gids at 2100
 
-The last user I added (vhort) was uid 2114 and gid 2114 (both should be the same)
+The last user I added (sris) was uid 2115 and gid 2115 (both should be the same)
 
 If you <tt>grep 211 *txt</tt>, you the uids and gids on all current, and pick the next biggest incremental number in the 21xx series
 
@@ -29,8 +29,8 @@ To add a user (need to do this as root)
 Note the group needs to be created first
 The list of secondary groups is what may be useful at 0xdata (we have 3 hdfs clusters with some special users and groups. Security within their hdfs filesystems is a whole 'nuther discussion!
 
-    addgroup --gid 2114 vhort
-    adduser --uid 2114 -gid 2114 vhort
+    addgroup --gid 2115 sris
+    adduser --uid 2115 -gid 2115 sris
     usermod -a -G 'sudo,hduser,0xdiag,hdfs,mapr,mapred' vhort
 
     
