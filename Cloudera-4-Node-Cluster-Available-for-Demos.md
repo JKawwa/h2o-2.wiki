@@ -1,0 +1,1 @@
+https://basecamp.com/2251240/projects/3553467-it/messages/15772681-cloudera-4-node
