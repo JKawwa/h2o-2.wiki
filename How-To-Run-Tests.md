@@ -444,6 +444,7 @@ If you want to install the following packages in R in the site-library for R, yo
     Would you like to use a personal library instead?  (y/n
 
 I did this:
+
     sudo R
     (may need to answer prompts on these..do each individually here)
 
