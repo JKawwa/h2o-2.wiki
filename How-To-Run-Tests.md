@@ -435,8 +435,15 @@ background reading:http://www.omegahat.org/RCurl/FAQ.html
     sudo apt-get install libcurl4-openssl-dev
     locate libcurl
 
-RCurl seems to need to install as root (if need to override)
+If you want to install the following packages in R in the site-library for R, you may need to be sudo, if you get this message (or use a personal library)
 
+    Installing package(s) into ‘/usr/local/lib/R/site-library’
+    (as ‘lib’ is unspecified)
+    Warning in install.packages("RCurl") :
+      'lib = "/usr/local/lib/R/site-library"' is not writable
+    Would you like to use a personal library instead?  (y/n
+
+I did this:
     sudo R
     (may need to answer prompts on these..do each individually here)
 
