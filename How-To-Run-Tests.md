@@ -443,10 +443,16 @@ If you want to install the following packages in R in the site-library for R, yo
       'lib = "/usr/local/lib/R/site-library"' is not writable
     Would you like to use a personal library instead?  (y/n
 
-I did this:
+This seems like a classic R issue, and the details vary by platform (Windows/Mac etc)
+By default, if lib is not specified by the install.packages(), R tries to install to the first library in the result from .libPaths(). For me:
 
-    sudo R
-    (may need to answer prompts on these..do each individually here)
+    .libPaths()
+    [1] "/usr/local/lib/R/site-library"  "/usr/local/lib/R/site-library"
+    [3] "/usr/lib/R/library"
+
+
+It appears that installing to "/usr/local/lib/R/site-library" requires root permission. Instead, I'm going to give my user (jenkins) write permission to that folder. If the h2oWrapper stuff is done in an interactive session, the user might be prompted to install it in another writeable library.
+
 
 Also, you may want to create a .Rprofile file before you start R, to specify the default cran repo, so it doesn't prompt you on each install. I use ucla. Put this in a .Rprofile file:
 
