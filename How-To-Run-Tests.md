@@ -468,6 +468,20 @@ Test your R installation with
     R
     source ("H2OTestComparison.R")
 
+Running the new R tests on jenkins, I ran into this problem (where they tried to install packages
+
+    Installing package into ‘/usr/local/lib/R/site-library’
+    (as ‘lib’ is unspecified)
+    Warning in install.packages(wrapPath, repos = NULL, type = "source") :
+      'lib = "/usr/local/lib/R/site-library"' is not writable
+    Error in install.packages(wrapPath, repos = NULL, type = "source") : 
+      unable to install packages
+
+Fix was to create a ~/.Renviron for jenkins with this, to avoid the global repo. Need on any jenkins machine that runs R (not the ones that are h2o-only)
+
+    R_LIBS_USER="~/.RLibrary"
+     
+
 
 The next step may need Python.h first, to do the psutil upgrade
 
