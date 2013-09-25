@@ -477,7 +477,7 @@ Running the new R tests on jenkins, I ran into this problem (where they tried to
     Error in install.packages(wrapPath, repos = NULL, type = "source") : 
       unable to install packages
 
-Fix was to create a ~/.Renviron for jenkins with this, to avoid the global repo. Need on any jenkins machine that runs R (not the ones that are h2o-only)
+Fix was to create a /var/lib/jenkins/.Renviron for jenkins with this, to avoid the global repo. Need on any jenkins machine that runs R (not the ones that are h2o-only). Jenkins home dir is /var/lib/jenkins
 
     R_LIBS_USER="~/.RLibrary"
      
