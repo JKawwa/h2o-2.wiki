@@ -82,8 +82,8 @@ correct operation. my_hh.sh has the following:
 
     hadoop dfs -rmr /user/kevin/hdfsOutputDirName
 
-    # first check whether you have mapred permissions?
-    hadoop jar $H2O_HADOOP/h2odriver_cdh3.jar water.hadoop.h2odriver -jt $CDH3_JOBTRACKER -libjars $H2O_JAR -mapperXmx 8g -nodes 3 -output hdfsOutputDirName
+    # h2o-one-node is a file created with ip:port of one node to talk to 
+    hadoop jar $H2O_HADOOP/h2odriver_cdh3.jar water.hadoop.h2odriver -jt $CDH3_JOBTRACKER -libjars $H2O_JAR -mapperXmx 8g -nodes 3 -output hdfsOutputDirName -notify h2o-one-node
 
 $ ./my_hh.sh
 
