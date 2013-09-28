@@ -121,4 +121,33 @@ $ ./my_hh.sh
         H2O node 192.168.1.176:54321 reports H2O cluster size 3
 
 
+mapr. Need to be able to create/write to the user directory? fixed by creating it first 
+(user is 0xdiag here)
+
+2013-09-28 15:27:04,7712 ERROR Client fs/client/fileclient/cc/client.cc:1176 Thread: 140432888858368 TraverseAndCreateDirs failed, could not create 0xdiag in Fid 2059.16.2
+2013-09-28 15:27:04,7808 ERROR JniCommon fs/client/fileclient/cc/jni_common.cc:1775 Thread: 140432888858368 mkdirs failed for /user/0xdiag/hdfsOutputDirName, error 13
+ERROR: Error: Permission denied(13), file: hdfsOutputDirName
+java.io.IOException: Error: Permission denied(13), file: hdfsOutputDirName
+	at com.mapr.fs.MapRFileSystem.makeDir(MapRFileSystem.java:633)
+	at com.mapr.fs.MapRFileSystem.mkdirs(MapRFileSystem.java:646)
+	at org.apache.hadoop.fs.FileSystem.mkdirs(FileSystem.java:1173)
+	at org.apache.hadoop.mapred.JobClient$2.run(JobClient.java:949)
+	at org.apache.hadoop.mapred.JobClient$2.run(JobClient.java:885)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at javax.security.auth.Subject.doAs(Subject.java:396)
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1127)
+	at org.apache.hadoop.mapred.JobClient.submitJobInternal(JobClient.java:885)
+	at org.apache.hadoop.mapreduce.Job.submit(Job.java:573)
+	at water.hadoop.h2odriver.run2(h2odriver.java:747)
+	at water.hadoop.h2odriver.run(h2odriver.java:808)
+	at org.apache.hadoop.util.ToolRunner.run(ToolRunner.java:65)
+	at org.apache.hadoop.util.ToolRunner.run(ToolRunner.java:79)
+	at water.hadoop.h2odriver.main(h2odriver.java:830)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:39)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:25)
+	at java.lang.reflect.Method.invoke(Method.java:597)
+	at org.apache.hadoop.util.RunJar.main(RunJar.java:197)
+
+
 
