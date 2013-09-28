@@ -22,9 +22,9 @@ Wrong jobtracker port used (50030)
         mapred.map.child.java.opts:  -Xms8g -Xmx8g
         Extra memory percent:        10
         mapreduce.map.memory.mb:     9011
-    13/09/28 01:07:15 ERROR security.UserGroupInformation: PriviledgedActionException as:kevin      (auth:SIMPLE) cause:java.io.IOException: Call to /192.168.1.176:50030 failed on local exception: java.io.EOFException
+    13/09/28 01:07:15 ERROR security.UserGroupInformation: PriviledgedActionException as:kevin       (auth:SIMPLE) cause:java.io.IOException: Call to /192.168.1.176:50030 failed on local exception: java.io.EOFException
     ERROR: Call to /192.168.1.176:50030 failed on local exception: java.io.EOFException
-java.io.IOException: Call to /192.168.1.176:50030 failed on local exception: java.io.EOFException
+    java.io.IOException: Call to /192.168.1.176:50030 failed on local exception: java.io.EOFException
 	at org.apache.hadoop.ipc.Client.wrapException(Client.java:1187)
 	at org.apache.hadoop.ipc.Client.call(Client.java:1155)
 	at org.apache.hadoop.ipc.RPC$Invoker.invoke(RPC.java:226)
@@ -57,17 +57,71 @@ java.io.IOException: Call to /192.168.1.176:50030 failed on local exception: jav
 
 
 directory already exists 
-13/09/28 01:32:50 ERROR security.UserGroupInformation: PriviledgedActionException as:kevin (auth:SIMPLE) cause:org.apache.hadoop.mapred.FileAlreadyExistsException: Output directory hdfsOutputDirName already exists
-ERROR: Output directory hdfsOutputDirName already exists
+
+    13/09/28 01:32:50 ERROR security.UserGroupInformation: PriviledgedActionException as:kevin (auth:SIMPLE) cause:org.apache.hadoop.mapred.FileAlreadyExistsException: Output directory hdfsOutputDirName already exists
+    ERROR: Output directory hdfsOutputDirName already exists
 
 ..have to delete using hadoop dfs .. ..created under /user/<username>
- $ hadoop dfs -ls
-Found 3 items
-drwxrwxrwx   - kevin supergroup          0 2013-08-26 17:00 /user/kevin/.Trash
-drwx------   - kevin supergroup          0 2013-09-28 01:32 /user/kevin/.staging
-drwxrwxrwx   - kevin supergroup          0 2013-09-28 01:26 /user/kevin/hdfsOutputDirName
+
+    $ hadoop dfs -ls
  
-$ hadoop dfs -rmr /user/kevin/hdfsOutputDirName
-Moved to trash: hdfs://mr-0x6.0xdata.loc:8020/user/kevin/hdfsOutputDirName
+    drwxrwxrwx   - kevin supergroup          0 2013-08-26 17:00 /user/kevin/.Trash
+    drwx------   - kevin supergroup          0 2013-09-28 01:32 /user/kevin/.staging
+    drwxrwxrwx   - kevin supergroup          0 2013-09-28 01:26 /user/kevin/hdfsOutputDirName
+ 
+    $ hadoop dfs -rmr /user/kevin/hdfsOutputDirName
+
+    Moved to trash: hdfs://mr-0x6.0xdata.loc:8020/user/kevin/hdfsOutputDirName
+
+correct operation. my_hh.sh has the following:
+
+    CDH3_JOBTRACKER=192.168.1.176:8021
+    CDH3_NODES=3
+    H2O_HADOOP=../../h2o-downloaded/hadoop
+    H2O_JAR=../../h2o-downloaded/h2o.jar
+
+    hadoop dfs -rmr /user/kevin/hdfsOutputDirName
+
+    # first check whether you have mapred permissions?
+    hadoop jar $H2O_HADOOP/h2odriver_cdh3.jar water.hadoop.h2odriver -jt $CDH3_JOBTRACKER -libjars $H2O_JAR -mapperXmx 8g -nodes 3 -output hdfsOutputDirName
+
+
+
+    $ ./my_hh.sh
+
+
+        rmr: cannot remove /user/kevin/hdfsOutputDirName: No such file or directory.
+        Determining driver host interface for mapper->driver callback...
+            [Possible callback IP address: 192.168.1.180]
+            [Possible callback IP address: 127.0.0.1]
+        Using mapper->driver callback IP address and port: 192.168.1.180:34724
+        (You can override these with -driverif and -driverport.)
+        Driver program compiled with MapReduce V1 (Classic)
+        Memory Settings:
+            mapred.child.java.opts:      -Xms8g -Xmx8g
+            mapred.map.child.java.opts:  -Xms8g -Xmx8g
+            Extra memory percent:        10
+            mapreduce.map.memory.mb:     9011
+        Job name 'H2O_43559' submitted
+        JobTracker job ID is 'job_201309210226_0034'
+        Waiting for H2O cluster to come up...
+        H2O node 192.168.1.176:54321 requested flatfile
+        H2O node 192.168.1.178:54321 requested flatfile
+        H2O node 192.168.1.177:54321 requested flatfile
+        Sending flatfiles to nodes...
+            [Sending flatfile to node 192.168.1.176:54321]
+            [Sending flatfile to node 192.168.1.178:54321]
+            [Sending flatfile to node 192.168.1.177:54321]
+        H2O node 192.168.1.178:54321 reports H2O cluster size 1
+        H2O node 192.168.1.177:54321 reports H2O cluster size 1
+        H2O node 192.168.1.176:54321 reports H2O cluster size 1
+        H2O node 192.168.1.177:54321 reports H2O cluster size 3
+        H2O cluster (3 nodes) is up
+        (Note: Use the -disown option to exit the driver after cluster formation)
+        (Press Ctrl-C to kill the cluster)
+        Blocking until the H2O cluster shuts down...
+        H2O node 192.168.1.178:54321 reports H2O cluster size 3
+        H2O node 192.168.1.176:54321 reports H2O cluster size 3
+
 
 
