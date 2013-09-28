@@ -63,7 +63,7 @@ directory already exists
 
 ..have to delete using hadoop dfs .. ..created under /user/<username>
 
-    $ hadoop dfs -ls
+$ hadoop dfs -ls
  
     drwxrwxrwx   - kevin supergroup          0 2013-08-26 17:00 /user/kevin/.Trash
     drwx------   - kevin supergroup          0 2013-09-28 01:32 /user/kevin/.staging
@@ -85,10 +85,7 @@ correct operation. my_hh.sh has the following:
     # first check whether you have mapred permissions?
     hadoop jar $H2O_HADOOP/h2odriver_cdh3.jar water.hadoop.h2odriver -jt $CDH3_JOBTRACKER -libjars $H2O_JAR -mapperXmx 8g -nodes 3 -output hdfsOutputDirName
 
-
-
-    $ ./my_hh.sh
-
+$ ./my_hh.sh
 
         rmr: cannot remove /user/kevin/hdfsOutputDirName: No such file or directory.
         Determining driver host interface for mapper->driver callback...
