@@ -124,10 +124,10 @@ $ ./my_hh.sh
 mapr. Need to be able to create/write to the user directory? fixed by creating it first 
 (user is 0xdiag here)
 
-2013-09-28 15:27:04,7712 ERROR Client fs/client/fileclient/cc/client.cc:1176 Thread: 140432888858368 TraverseAndCreateDirs failed, could not create 0xdiag in Fid 2059.16.2
-2013-09-28 15:27:04,7808 ERROR JniCommon fs/client/fileclient/cc/jni_common.cc:1775 Thread: 140432888858368 mkdirs failed for /user/0xdiag/hdfsOutputDirName, error 13
-ERROR: Error: Permission denied(13), file: hdfsOutputDirName
-java.io.IOException: Error: Permission denied(13), file: hdfsOutputDirName
+    2013-09-28 15:27:04,7712 ERROR Client fs/client/fileclient/cc/client.cc:1176 Thread: 140432888858368    TraverseAndCreateDirs failed, could not create 0xdiag in Fid 2059.16.2
+    2013-09-28 15:27:04,7808 ERROR JniCommon fs/client/fileclient/cc/jni_common.cc:1775 Thread: 140432888858368 mkdirs failed for /user/0xdiag/hdfsOutputDirName, error 13
+    ERROR: Error: Permission denied(13), file: hdfsOutputDirName
+    java.io.IOException: Error: Permission denied(13), file: hdfsOutputDirName
 	at com.mapr.fs.MapRFileSystem.makeDir(MapRFileSystem.java:633)
 	at com.mapr.fs.MapRFileSystem.mkdirs(MapRFileSystem.java:646)
 	at org.apache.hadoop.fs.FileSystem.mkdirs(FileSystem.java:1173)
