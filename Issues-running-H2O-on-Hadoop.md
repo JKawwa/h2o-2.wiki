@@ -1,1 +1,73 @@
-asd
+Not pointing to the jar correctly
+
+    Exception in thread "main" java.io.IOException: Error opening job jar: ../../h2o_downloaded/hadoop/h2odriver-cdh3.jar
+	at org.apache.hadoop.util.RunJar.main(RunJar.java:124)
+    Caused by: java.util.zip.ZipException: error in opening zip file
+	at java.util.zip.ZipFile.open(Native Method)
+	at java.util.zip.ZipFile.<init>(ZipFile.java:127)
+	at java.util.jar.JarFile.<init>(JarFile.java:136)
+	at java.util.jar.JarFile.<init>(JarFile.java:73)
+	at org.apache.hadoop.util.RunJar.main(RunJar.java:122)
+
+Wrong jobtracker port used (50030)
+
+    Determining driver host interface for mapper->driver callback...
+        [Possible callback IP address: 192.168.1.180]
+        [Possible callback IP address: 127.0.0.1]
+    Using mapper->driver callback IP address and port: 192.168.1.180:46479
+    (You can override these with -driverif and -driverport.)
+    Driver program compiled with MapReduce V1 (Classic)
+    Memory Settings:
+        mapred.child.java.opts:      -Xms8g -Xmx8g
+        mapred.map.child.java.opts:  -Xms8g -Xmx8g
+        Extra memory percent:        10
+        mapreduce.map.memory.mb:     9011
+    13/09/28 01:07:15 ERROR security.UserGroupInformation: PriviledgedActionException as:kevin      (auth:SIMPLE) cause:java.io.IOException: Call to /192.168.1.176:50030 failed on local exception: java.io.EOFException
+    ERROR: Call to /192.168.1.176:50030 failed on local exception: java.io.EOFException
+java.io.IOException: Call to /192.168.1.176:50030 failed on local exception: java.io.EOFException
+	at org.apache.hadoop.ipc.Client.wrapException(Client.java:1187)
+	at org.apache.hadoop.ipc.Client.call(Client.java:1155)
+	at org.apache.hadoop.ipc.RPC$Invoker.invoke(RPC.java:226)
+	at org.apache.hadoop.mapred.$Proxy1.getProtocolVersion(Unknown Source)
+	at org.apache.hadoop.ipc.RPC.getProxy(RPC.java:398)
+	at org.apache.hadoop.ipc.RPC.getProxy(RPC.java:384)
+	at org.apache.hadoop.mapred.JobClient.createRPCProxy(JobClient.java:511)
+	at org.apache.hadoop.mapred.JobClient.init(JobClient.java:496)
+	at org.apache.hadoop.mapred.JobClient.<init>(JobClient.java:479)
+	at org.apache.hadoop.mapreduce.Job$1.run(Job.java:539)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at javax.security.auth.Subject.doAs(Subject.java:396)
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1278)
+	at org.apache.hadoop.mapreduce.Job.connect(Job.java:537)
+	at org.apache.hadoop.mapreduce.Job.submit(Job.java:525)
+	at water.hadoop.h2odriver.run2(h2odriver.java:747)
+	at water.hadoop.h2odriver.run(h2odriver.java:808)
+	at org.apache.hadoop.util.ToolRunner.run(ToolRunner.java:65)
+	at org.apache.hadoop.util.ToolRunner.run(ToolRunner.java:79)
+	at water.hadoop.h2odriver.main(h2odriver.java:830)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:39)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:25)
+	at java.lang.reflect.Method.invoke(Method.java:597)
+	at org.apache.hadoop.util.RunJar.main(RunJar.java:197)
+    Caused by: java.io.EOFException
+	at java.io.DataInputStream.readInt(DataInputStream.java:375)
+	at org.apache.hadoop.ipc.Client$Connection.receiveResponse(Client.java:858)
+	at org.apache.hadoop.ipc.Client$Connection.run(Client.java:767)
+
+
+directory already exists 
+13/09/28 01:32:50 ERROR security.UserGroupInformation: PriviledgedActionException as:kevin (auth:SIMPLE) cause:org.apache.hadoop.mapred.FileAlreadyExistsException: Output directory hdfsOutputDirName already exists
+ERROR: Output directory hdfsOutputDirName already exists
+
+..have to delete using hadoop dfs .. ..created under /user/<username>
+ $ hadoop dfs -ls
+Found 3 items
+drwxrwxrwx   - kevin supergroup          0 2013-08-26 17:00 /user/kevin/.Trash
+drwx------   - kevin supergroup          0 2013-09-28 01:32 /user/kevin/.staging
+drwxrwxrwx   - kevin supergroup          0 2013-09-28 01:26 /user/kevin/hdfsOutputDirName
+ 
+$ hadoop dfs -rmr /user/kevin/hdfsOutputDirName
+Moved to trash: hdfs://mr-0x6.0xdata.loc:8020/user/kevin/hdfsOutputDirName
+
+
