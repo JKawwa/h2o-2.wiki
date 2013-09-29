@@ -149,5 +149,21 @@ mapr. Need to be able to create/write to the user directory? fixed by creating i
 	at java.lang.reflect.Method.invoke(Method.java:597)
 	at org.apache.hadoop.util.RunJar.main(RunJar.java:197)
 
+cdh4
+Evidently the command line commands have switched to "hdfs dfs" instead of "hadoop dfs" (deprecated). -rmr goes to '-rm -r'. Also 'hadoop job' is deprecated. Use 'mapred job'. for instance, 'mapred job -list' and 'mapred job -kill <jobid>'
+
+h2o on cdh4..Is this from h2o?
+
+    13/09/29 12:00:55 WARN conf.Configuration: mapreduce.map.class is deprecated. Instead, use mapreduce.job.map.class
+    13/09/29 12:00:55 WARN conf.Configuration: mapred.job.name is deprecated. Instead, use mapreduce.job.name
+    13/09/29 12:00:55 WARN conf.Configuration: mapred.job.tracker is deprecated. Instead, use mapreduce.jobtracker.address
+    13/09/29 12:00:55 WARN conf.Configuration: mapreduce.inputformat.class is deprecated. Instead, use mapreduce.job.inputformat.class
+    13/09/29 12:00:55 WARN conf.Configuration: mapred.input.dir is deprecated. Instead, use mapreduce.input.fileinputformat.inputdir
+    13/09/29 12:00:55 WARN conf.Configuration: mapred.output.dir is deprecated. Instead, use mapreduce.output.fileoutputformat.outputdir
+    13/09/29 12:00:55 WARN conf.Configuration: mapred.map.tasks is deprecated. Instead, use mapreduce.job.maps
+    13/09/29 12:00:55 WARN conf.Configuration: mapred.cache.files.timestamps is deprecated. Instead, use mapreduce.job.cache.files.timestamps
+    13/09/29 12:00:55 WARN conf.Configuration: mapred.output.key.class is deprecated. Instead, use mapreduce.job.output.key.class
+    13/09/29 12:00:55 WARN conf.Configuration: mapred.job.map.memory.mb is deprecated. Instead, use mapreduce.map.memory.mb
+    13/09/29 12:00:55 WARN conf.Configuration: mapred.working.dir is deprecated. Instead, use mapreduce.job.working.dir
 
 
