@@ -152,7 +152,8 @@ mapr. Need to be able to create/write to the user directory? fixed by creating i
 cdh4
 Evidently the command line commands havehttps://github.com/0xdata/h2o/wiki/Issues-running-H2O-on-Hadoop/_edit# switched to "hdfs dfs" instead of "hadoop dfs" (deprecated). -rmr goes to '-rm -r'. Also 'hadoop job' is deprecated. Use 'mapred job'. for instance, 'mapred job -list' and 'mapred job -kill <jobid>'
 
-h2o on cdh4..Is this from h2o?
+h2o on cdh4..Is this from h2o? 
+
     Determining driver host interface for mapper->driver callback...
         [Possible callback IP address: 10.0.4.1]
         [Possible callback IP address: 192.168.1.162]
@@ -186,4 +187,3 @@ h2o on cdh4..Is this from h2o?
     13/09/29 12:00:55 WARN conf.Configuration: mapred.output.key.class is deprecated. Instead, use mapreduce.job.output.key.class
     13/09/29 12:00:55 WARN conf.Configuration: mapred.job.map.memory.mb is deprecated. Instead, use mapreduce.map.memory.mb
     13/09/29 12:00:55 WARN conf.Configuration: mapred.working.dir is deprecated. Instead, use mapreduce.job.working.dir
-                                                                                                                      
