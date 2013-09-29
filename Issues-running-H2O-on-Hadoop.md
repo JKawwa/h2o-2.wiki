@@ -150,10 +150,31 @@ mapr. Need to be able to create/write to the user directory? fixed by creating i
 	at org.apache.hadoop.util.RunJar.main(RunJar.java:197)
 
 cdh4
-Evidently the command line commands have switched to "hdfs dfs" instead of "hadoop dfs" (deprecated). -rmr goes to '-rm -r'. Also 'hadoop job' is deprecated. Use 'mapred job'. for instance, 'mapred job -list' and 'mapred job -kill <jobid>'
+Evidently the command line commands havehttps://github.com/0xdata/h2o/wiki/Issues-running-H2O-on-Hadoop/_edit# switched to "hdfs dfs" instead of "hadoop dfs" (deprecated). -rmr goes to '-rm -r'. Also 'hadoop job' is deprecated. Use 'mapred job'. for instance, 'mapred job -list' and 'mapred job -kill <jobid>'
 
 h2o on cdh4..Is this from h2o?
-
+    Determining driver host interface for mapper->driver callback...
+        [Possible callback IP address: 10.0.4.1]
+        [Possible callback IP address: 192.168.1.162]
+        [Possible callback IP address: 127.0.0.1]
+    Using mapper->driver callback IP address and port: 192.168.1.162:38064
+    (You can override these with -driverif and -driverport.)
+    Driver program compiled with MapReduce V1 (Classic)
+    Memory Settings:
+        mapred.child.java.opts:      -Xms20g -Xmx20g
+        mapred.map.child.java.opts:  -Xms20g -Xmx20g
+        Extra memory percent:        10
+        mapreduce.map.memory.mb:     22528
+    13/09/29 12:00:53 WARN conf.Configuration: mapred.map.child.java.opts is deprecated. Instead, use mapreduce.map.java.opts
+    13/09/29 12:00:53 WARN conf.Configuration: mapred.used.genericoptionsparser is deprecated. Instead, use mapreduce.client.genericoptionsparser.used
+    13/09/29 12:00:53 WARN conf.Configuration: mapred.map.tasks.speculative.execution is deprecated. Instead, use mapreduce.map.speculative
+    13/09/29 12:00:53 WARN conf.Configuration: mapred.map.max.attempts is deprecated. Instead, use mapreduce.map.maxattempts
+    13/09/29 12:00:53 WARN conf.Configuration: mapred.job.reuse.jvm.num.tasks is deprecated. Instead, use mapreduce.job.jvm.numtasks
+    13/09/29 12:00:55 WARN conf.Configuration: mapred.job.classpath.files is deprecated. Instead, use mapreduce.job.classpath.files
+    13/09/29 12:00:55 WARN conf.Configuration: mapred.jar is deprecated. Instead, use mapreduce.job.jar
+    13/09/29 12:00:55 WARN conf.Configuration: mapred.cache.files is deprecated. Instead, use mapreduce.job.cache.files
+    13/09/29 12:00:55 WARN conf.Configuration: mapred.reduce.tasks is deprecated. Instead, use mapreduce.job.reduces
+    13/09/29 12:00:55 WARN conf.Configuration: mapred.output.value.class is deprecated. Instead, use mapreduce.job.output.value.class
     13/09/29 12:00:55 WARN conf.Configuration: mapreduce.map.class is deprecated. Instead, use mapreduce.job.map.class
     13/09/29 12:00:55 WARN conf.Configuration: mapred.job.name is deprecated. Instead, use mapreduce.job.name
     13/09/29 12:00:55 WARN conf.Configuration: mapred.job.tracker is deprecated. Instead, use mapreduce.jobtracker.address
@@ -165,5 +186,4 @@ h2o on cdh4..Is this from h2o?
     13/09/29 12:00:55 WARN conf.Configuration: mapred.output.key.class is deprecated. Instead, use mapreduce.job.output.key.class
     13/09/29 12:00:55 WARN conf.Configuration: mapred.job.map.memory.mb is deprecated. Instead, use mapreduce.map.memory.mb
     13/09/29 12:00:55 WARN conf.Configuration: mapred.working.dir is deprecated. Instead, use mapreduce.job.working.dir
-
-
+                                                                                                                      
