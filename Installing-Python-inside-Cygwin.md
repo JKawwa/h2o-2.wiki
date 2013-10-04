@@ -24,3 +24,7 @@ Step 4 - Inside cygwin, use easy_install to install requests and psutil. paramik
 
     easy_install requests
     easy_install psutil
+
+I gave up at this point, because cygwin couldn't find requests after I installed it. Maybe there's some PATH problems or ???. I also saw people on the web having problems with requests in cygwin, so maybe it's not really possible. Don't know.
+
+Don't think it's worth pursuing python install at the windows cmd line, as opposed to cygwin..so didn't try that.
