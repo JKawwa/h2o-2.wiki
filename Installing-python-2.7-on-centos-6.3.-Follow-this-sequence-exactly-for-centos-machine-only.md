@@ -73,6 +73,8 @@ You also need a few extra libs installed before compiling Python or else you wil
 
 It is important to use altinstall instead of install, otherwise you will end up with two different versions of Python in the filesystem both named python.
 
+(Depending on your version of wget, you may need to add the --no-check-certificate option to the wget command line.  Even better, upgrade to a version of wget that handles SNI appropriately.).
+
 After running the commands above your newly installed Python 2.7.3 interpreter will be available as /usr/local/bin/python2.7 and the system version of Python 2.6.6 will be available as /usr/bin/python and /usr/bin/python2.6.
 
 you can create a symbolic link in /usr/local/bin and things should be fine
