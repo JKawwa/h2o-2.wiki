@@ -4,16 +4,22 @@ Overtime, we'd like to see it organized based on usefulness both for testing and
 
 ## Open City Datasets:
 ### Chicago
-https://data.cityofchicago.org/
+- https://data.cityofchicago.org/
+- 20 yrs crime data
+  - https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-present/ijzp-q8t2
 
-20 yrs crime data
-https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-present/ijzp-q8t2
+### Palo Alto
+- Data source: http://paloalto.opendata.junar.com/dashboards/7576/geographic-information/
+- and example application in Cascading: https://github.com/Cascading/CoPA/wiki
 
 ### NYC
-https://nycopendata.socrata.com/
+- https://nycopendata.socrata.com/
+
+## Dryad - data source and publishing platform
+- http://datadryad.org/
 
 ## Rents & Neighborhoods
-http://www.huduser.org/portal/datasets/HUD_data_matrix.html
+- http://www.huduser.org/portal/datasets/HUD_data_matrix.html
 
 ##Many Eyes Community Datasets
  * http://www-958.ibm.com/software/analytics/manyeyes/
