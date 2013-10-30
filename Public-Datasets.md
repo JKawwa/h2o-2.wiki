@@ -10,7 +10,7 @@ Overtime, we'd like to see it organized based on usefulness both for testing and
 
 ### Palo Alto
 - Data source: http://paloalto.opendata.junar.com/dashboards/7576/geographic-information/
-- and example application in Cascading: https://github.com/Cascading/CoPA/wiki
+- and example application in Cascading: https://github.com/Cascading/CoPA/wiki and presentation http://www.slideshare.net/pacoid/using-cascalog-to-build-an-app-based-on-city-of-palo-alto-open-data
 
 ### NYC
 - https://nycopendata.socrata.com/
