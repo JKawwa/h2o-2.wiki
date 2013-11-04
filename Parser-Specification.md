@@ -8,6 +8,9 @@
 * row rules (eol etc)
 * special parsing ($, %, time)
 
+## updates needed
+Need to describe how using the Hive 0x1 separator allows single quote and double quote in tokens.
+Need to describe how the param "single_quote=1" makes single quote get treated as plain character everywhere.
 
 ## Parsing multiple files
 Normally, a beginning user only parses a single file. This file will have an optional header row, and data rows. The entire file is examined, and h2o deduces whether the first row is a header. The use of the first row as header can be forced with the header=1 param.
