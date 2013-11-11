@@ -45,6 +45,7 @@
 * [[How-to-run-H2O-tests-on-EC2-clusters]]
 * [[Issues-running-H2O-on-Hadoop]]
 * [[Cloud-Cloning-What's-That]]
+* [[how-to-run-python-tests-in-your-ide-debugger]]
 
 
 ## Information that is out of date
