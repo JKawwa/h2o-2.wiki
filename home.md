@@ -43,14 +43,8 @@
 
 ## Information that is out of date
 
-* [[Documents-Home]]
-* [[How-To-Use-R-Shell-in-H2O]]
 * [[GitHub-repositories]]
 * [[GLM]]
 * [[MapR]]
-* [[H2O-Logging]]
 * [[REST-API]]
-* [[Running-H2O-from-within-R]]
 * [[Running-H2O-on-a-Rackspace-VM]]
-* [[Simple-Demo-of-H2O]]
-* [[Useful-Links-in-Space]]
