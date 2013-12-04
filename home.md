@@ -1,9 +1,7 @@
-# Welcome to the H2O Wiki!
-
-## Documentation
-
-#### We recommend you also visit the project [documentation site (http://docs.0xdata.com)](http://docs.0xdata.com).
-
+<hr>
+# INFORMATION HERE IS PROBABLY OLD.
+## PLEASE VISIT http://docs.0xdata.com FOR UP TO DATE INFORMATION.
+<hr>
 
 ## Community topics
 
