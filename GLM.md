@@ -1,3 +1,5 @@
+# THIS PAGE IS OBSOLETE
+
 ##Description
 Compute generalized linear model with penalized maximum likelihood. Penalties include the lasso (L1 penalty), ridge regression (L2 penalty) or elastic net penalty (combination of L1 and L2) penalties. The penalty function is defined as follows: 
 
