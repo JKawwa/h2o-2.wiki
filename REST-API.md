@@ -1,3 +1,5 @@
+# THIS INFORMATION IS OBSOLETE
+
 ### Current urls that do things
 
 Substitute your IP address for the 192.168.1.17 shown (and port address if different)
