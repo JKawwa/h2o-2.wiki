@@ -1,5 +1,7 @@
 Instructions for Mapr
 
+# THIS PAGE IS OBSOLETE
+
 ### How do I launch H2O on Mapr?
 
 There are currently two choices for mapr
