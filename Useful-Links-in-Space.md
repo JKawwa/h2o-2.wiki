@@ -1,1 +1,0 @@
-Data Mining Map http://www.saedsayad.com/data_mining_map.htm
