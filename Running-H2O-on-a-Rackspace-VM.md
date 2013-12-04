@@ -1,3 +1,5 @@
+# THIS PAGE IS OBSOLETE
+
 # First you want to SSH into Rackspace.#  
 Once you get into Rackspace via SSH you will need your Rackspace IP address and password so make sure you have that handy. If your a windows user you need to install SSH on Cygwin or you can download Putty.
 
