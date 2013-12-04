@@ -1,4 +1,4 @@
-# THIS INFORMATION IS OBSOLETE
+# THIS PAGE IS OBSOLETE
 
 ### Current urls that do things
 
