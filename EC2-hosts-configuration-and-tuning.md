@@ -1,6 +1,2 @@
-# EC2 hosts
-
-## EC2 host configuration
-
-## EC2 host tuning
-
+see:
+http://docs.0xdata.com/newuser/ec2.html
