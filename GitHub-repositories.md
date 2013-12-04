@@ -1,3 +1,5 @@
+# THIS PAGE IS OBSOLETE
+
 # Private repositories
 
 ## General strategy
