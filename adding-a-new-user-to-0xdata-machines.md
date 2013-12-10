@@ -22,16 +22,16 @@ I started all the new user uid/gids at 2100
 
 The last user I added is shown below (both uid and gid should be the same)
 
-If you <tt>grep 211 *txt</tt>, you the uids and gids on all current, and pick the next biggest incremental number in the 21xx series
+If you <tt>grep 212 *txt</tt>, you the uids and gids on all current, and pick the next biggest incremental number in the 21xx series
 
 To add a user (need to do this as root)
 
 Note the group needs to be created first
 The list of secondary groups is what may be useful at 0xdata (we have 3 hdfs clusters with some special users and groups. Security within their hdfs filesystems is a whole 'nuther discussion!
 
-    addgroup --gid 2119 bai
-    adduser --uid 2119 -gid 2119 bai
-    usermod -a -G 'sudo,hduser,mapr,hdfs,mapred' bai
+    addgroup --gid 2120 arno
+    adduser --uid 2120 -gid 2120 arno
+    usermod -a -G 'sudo,hduser,mapr,hdfs,mapred' arno
    
 
     
