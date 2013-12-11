@@ -54,6 +54,6 @@ ssh-copy-id -i ~/.ssh/id_rsa.pub localhost
 `hadoop namenode -format`
 
 9. To launch a 2-node H2O Hadoop cluster (e.g., from the h2o directory), issue the following command:
-`hadoop jar target/hadoop/h2odriver_cdh4.jar water.hadoop.h2odriver -libjars target/h2o.jar -mapperXmx 1g -nodes 2 -output output`
+`hadoop jar target/hadoop/h2odriver_cdh4.jar water.hadoop.h2odriver -libjars target/h2o.jar -mapperXmx 1g -nodes 2 -output out`
 
 10. Open up the H2O UI by pointing your browser to http://localhost:54321
