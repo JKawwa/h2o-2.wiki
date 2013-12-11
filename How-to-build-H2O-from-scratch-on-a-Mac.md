@@ -1,6 +1,6 @@
 By following the steps below, you should be able to build and run H2O on your Mac.
 
-_Note: This _should_ work on a reasonably modern OS X (10.6 and up), but was only tested on OS X 10.9_
+_Note: This should work on a reasonably modern OS X (10.6 and up), but was only tested on OS X 10.9_
 
 1. Install Xcode via the Apple store https://itunes.apple.com/us/app/xcode/id497799835?ls=1&mt=12
 
