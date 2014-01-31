@@ -1,5 +1,4 @@
 
-
 on apu.0xdata.loc, after this install was done
 
     $ which python 
@@ -41,7 +40,7 @@ The easy_install's in /usr/bin are for 2.6
 ###I would recommend python 2.7 on all local machines
 I suspect  everyone is already ok?. To check:
 
-    [root@apu etc]# python2.7 -V
+    [root@apu etc]# python -V
     Python 2.7.3
 
 Instructions for python 2.7 install on windows 7, ubuntu, mac will be on another page.
