@@ -1,4 +1,4 @@
-## Using python on the centos machines (192.168.1.150-161)
+
 
 on apu.0xdata.loc, after this install was done
 
