@@ -1,11 +1,39 @@
 ## Using python on the centos machines (192.168.1.150-161)
 
-on apu.0xdata.loc
-"python" will give you python 2.6 (for yum)
+on apu.0xdata.loc, after this install was done
+    $ which python 
+    /usr/local/bin/python
 
+    $ python -V
+    Python 2.7.3
+
+    $ ls -ltr /usr/local/bin/pyth*
+    lrwxrwxrwx 1 root root      24 Jan 30  2013 /usr/local/bin/python -> /usr/local/bin/python2.7
+    -rwxr-xr-x 1 root root 6162289 Sep  3 00:59 /usr/local/bin/python2.7
+    -rwxr-xr-x 1 root root    1624 Sep  3 01:00 /usr/local/bin/python2.7-config
+
+
+So yum will use '/usr/bin/python' which is 2.6
+
+    $ /usr/bin/python -V
+    Python 2.6.6
+
+"python" will give you python 2.7
 "python2.7" will give you python 2.7
 
-"easy_install-2.7" will easy install for python 2.7
+"easy_install-2.7" will easy install for python 2.7. While separate files, they both seem to install into 
+ /usr/local/lib/python2.7/site-packages/
+
+    $ ls -ltr /usr/local/bin | grep easy_
+    -rwxr-xr-x   1 root root     340 Jan 30  2013 easy_install-2.7
+    -rwxr-xr-x   1 root root     332 Jan 30  2013 easy_install
+
+The easy_install's in /usr/bin are for 2.6
+    $ ls -ltr /usr/bin/easy*
+    -rwxr-xr-x. 1 root root 331 Nov 11  2010 /usr/bin/easy_install-2.6
+    -rwxr-xr-x. 1 root root 323 Nov 11  2010 /usr/bin/easy_install
+
+
 
 **note the dash before the 2.7**
 
@@ -35,7 +63,9 @@ I believe only the x86_64 zlib is needed. i.e. you don't need 32-bit and 64-bit,
     [root@apu etc]# cat /etc/redhat-release
     CentOS release 6.3 (Final)
 
-###How to install Python 2.7.3 on CentOS 6.2 (worked for 6.3 which is 0xdata install version)
+(also okay for centos 6.4)
+
+###How to install Python 2.7.3 on CentOS 6.3 (6.2 and 6.4 okay too, probably others)
 
 stolen from Daniel Eriksson. Thanks Daniel!
 
@@ -105,8 +135,5 @@ The commands above will generate the script /usr/local/bin/easy_install-2.7. Use
     easy_install-2.7 paramiko
 
     (easy_install should work too, if your PATH gets /usr/local/bin first)
-
-
-<some more?>
 
 etc     
