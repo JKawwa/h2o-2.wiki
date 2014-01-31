@@ -1,6 +1,7 @@
 ## Using python on the centos machines (192.168.1.150-161)
 
 on apu.0xdata.loc, after this install was done
+
     $ which python 
     /usr/local/bin/python
 
@@ -18,30 +19,27 @@ So yum will use '/usr/bin/python' which is 2.6
     $ /usr/bin/python -V
     Python 2.6.6
 
-"python" will give you python 2.7
-"python2.7" will give you python 2.7
+"python" will give you python 2.7.
 
-"easy_install-2.7" will easy install for python 2.7. While separate files, they both seem to install into 
- /usr/local/lib/python2.7/site-packages/
+"python2.7" will give you python 2.7.
+
+"easy_install" and "easy_install-2.7" will easy install for python 2.7. While separate files, they both seem to install into /usr/local/lib/python2.7/site-packages/
 
     $ ls -ltr /usr/local/bin | grep easy_
     -rwxr-xr-x   1 root root     340 Jan 30  2013 easy_install-2.7
     -rwxr-xr-x   1 root root     332 Jan 30  2013 easy_install
 
+
+**note the dash before the 2.7**
+
 The easy_install's in /usr/bin are for 2.6
+
     $ ls -ltr /usr/bin/easy*
     -rwxr-xr-x. 1 root root 331 Nov 11  2010 /usr/bin/easy_install-2.6
     -rwxr-xr-x. 1 root root 323 Nov 11  2010 /usr/bin/easy_install
 
-
-
-**note the dash before the 2.7**
-
-Hopefully most people don't have to be aware of this, since you normally run python on your local machine.
-only jenkins runs on apu (today)
-
 ###I would recommend python 2.7 on all local machines
-I suspect  everyone is already ok?
+I suspect  everyone is already ok?. To check:
 
     [root@apu etc]# python2.7 -V
     Python 2.7.3
