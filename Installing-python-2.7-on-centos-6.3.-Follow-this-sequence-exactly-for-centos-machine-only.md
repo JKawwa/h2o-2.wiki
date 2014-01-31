@@ -1,4 +1,3 @@
-
 on apu.0xdata.loc, after this install was done
 
     $ which python 
@@ -123,9 +122,12 @@ After installing Python 2.7.3 you also need to install distribute (setuptools) s
 
 The commands above will generate the script /usr/local/bin/easy_install-2.7. Use this script to install packages for your new Python version. You should be able to use "easy_install" if "which easy_install" points to the correct 2.7 versions
 
-    which easy_install
-    ls -ltr /usr/local/bin/easy_install*
+    $ which easy_install
+    /usr/local/bin/easy_install
 
+    $ ls -ltr /usr/local/bin/easy_install*
+    -rwxr-xr-x 1 root root 340 Jan 30  2013 /usr/local/bin/easy_install-2.7
+    -rwxr-xr-x 1 root root 332 Jan 30  2013 /usr/local/bin/easy_install
 
     easy_install-2.7 requests
     easy_install-2.7 psutil
