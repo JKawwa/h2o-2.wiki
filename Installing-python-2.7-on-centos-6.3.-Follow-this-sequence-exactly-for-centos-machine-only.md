@@ -90,7 +90,7 @@ You also need a few extra libs installed before compiling Python or else you wil
     yum install openssl-devel
     yum install ncurses-devel
 
-##Download, compile and install Python
+###Download, compile and install Python
 
     cd /opt
     wget http://www.python.org/ftp/python/2.7.3/Python-2.7.3.tar.bz2
@@ -112,7 +112,7 @@ be careful here:
     ls -ltr python*
     ln -s /usr/local/bin/python2.7 /usr/local/bin/python
 
-##Installing and configuring distribute (setuptools)
+###Installing and configuring distribute (setuptools)
 
 After installing Python 2.7.3 you also need to install distribute (setuptools) so you can easily install new packages in the right location.
 
