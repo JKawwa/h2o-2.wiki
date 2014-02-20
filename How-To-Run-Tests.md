@@ -461,8 +461,10 @@ Also, you may want to create a .Rprofile file before you start R, to specify the
 
 then do these in R, one at a time. 
 
+These first 3 are required, along with a good R 3.0.1 install, to successful do a H2O 'make'
     install.packages("RCurl")
     install.packages("rjson")
+    install.packages("statmod")    
 
     install.packages("xts")
     install.packages("randomForest")
