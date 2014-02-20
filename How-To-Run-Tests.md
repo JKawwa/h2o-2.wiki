@@ -459,10 +459,11 @@ Also, you may want to create a .Rprofile file before you start R, to specify the
     # Set CRAN mirror to a default location
     options(repos = "http://cran.stat.ucla.edu")
 
-then do these in R, one at a time.
+then do these in R, one at a time. 
 
     install.packages("RCurl")
     install.packages("rjson")
+
     install.packages("xts")
     install.packages("randomForest")
     install.packages("glmnet")
