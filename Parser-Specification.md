@@ -103,7 +103,11 @@ A header with  any tokens that match the number E-BNF will cause it to be treate
 The first two rows should have the same number of columns and this is required to be the max numbers of columns across all lines in the data
 
 ## Token parsing
-Each token can be quoted (single or double quoted). If the token is quoted then whatever lies inside the quotes (single or double) is part of the token. For instance "\<sp>1" is not the number 1, but a two character string: space followed by character 1.  
+Each token can be quoted (single or double quoted). Single quote is treated as a character though, unless the parameter single_quotes=1 is used for the parse. 
+
+If the token is quoted then whatever lies inside the quotes (single or double) is part of the token. For instance "\<sp>1" is not the number 1, but a two character string: space followed by character 1.  
+
+If single_quotes=1 is used, the single_quotes will be stripped, that surround a token, just like double quotes are normally.
 
 "1" will be parsed as number, since there is nothing other than the 1.
 
