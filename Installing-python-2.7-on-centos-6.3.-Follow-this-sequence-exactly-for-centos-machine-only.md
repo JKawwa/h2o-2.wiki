@@ -136,3 +136,5 @@ The commands above will generate the script /usr/local/bin/easy_install-2.7. Use
     (easy_install should work too, if your PATH gets /usr/local/bin first)
 
 etc     
+
+(also worked on centos 5.10)
