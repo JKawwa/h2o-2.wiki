@@ -1,4 +1,5 @@
-on apu.0xdata.loc, after this install was done
+Okay for centos 6.4 also
+On apu.0xdata.loc, after this install was done
 
     $ which python 
     /usr/local/bin/python
