@@ -51,6 +51,10 @@ Although you may just want to follow the Oracle Java 1.6 install directions (for
 Links are at 
 https://github.com/0xdata/h2o/wiki/Oracle-Java-install-links
 
+Here's a good page that shows how to do it manually (from the oracle rpms) on ubuntu 12.04
+
+    http://askubuntu.com/questions/56104/how-can-i-install-sun-oracles-proprietary-java-6-7-jre-or-jdk
+
 ### Install  a 64-bit python 2.7 (**don't** on Centos: see separate wiki page)
 This is only needed on machines that initiate tests. If you're doing multi-machine testing, you don't need python on all the target machines. (No python is executed on target machines in a cloud).
 
