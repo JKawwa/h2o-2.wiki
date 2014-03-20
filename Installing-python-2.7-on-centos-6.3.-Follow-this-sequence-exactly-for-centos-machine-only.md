@@ -125,6 +125,26 @@ If things don't look right, you might need to create a symbolic link in /usr/loc
     ls -ltr python*
     ln -s /usr/local/bin/python2.7 /usr/local/bin/python
 
+final check:
+
+
+    sudo sh
+    root@lg1:~ ] which python
+    /usr/bin/python
+    root@lg1:/home/0xdiag ] python
+    Python 2.6.6 (r266:84292, Jul 10 2013, 22:48:45) 
+    [GCC 4.4.7 20120313 (Red Hat 4.4.7-3)] on linux2
+    root@lg1:~ ] exit
+ 
+    sudo - user
+    user@lg1:~ ] which python
+    /usr/local/bin/python
+    user@lg1:~ ] python
+    Python 2.7.6 (default, Mar 19 2014, 22:45:29) 
+    [GCC 4.4.7 20120313 (Red Hat 4.4.7-4)] on linux2
+    Type "help", "copyright", "credits" or "license" for more information.
+
+
 ###Installing and configuring distribute (setuptools)
 
 After installing Python 2.7.6 you also need to install distribute (setuptools) so you can easily install new packages in the right location.
