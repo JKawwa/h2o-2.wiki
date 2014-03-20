@@ -105,8 +105,21 @@ It is important to use altinstall instead of install, otherwise you will end up 
 
 After running the commands above your newly installed Python 2.7.6 interpreter will be available as /usr/local/bin/python2.7 and the system version of Python 2.6.6 will be available as /usr/bin/python and /usr/bin/python2.6.
 
-you can create a symbolic link in /usr/local/bin and things should be fine
-be careful here:
+Check with:
+
+    root@lg1:/opt/Python-2.7.6 ] ls -ltr /usr/bin/python*
+
+    lrwxrwxrwx 1 root root    6 Nov 16  2002 /usr/bin/python2 -> python
+    -rwxr-xr-x 1 root root 1418 Jul 10  2013 /usr/bin/python2.6-config
+    -rwxr-xr-x 2 root root 4864 Jul 10  2013 /usr/bin/python2.6
+    -rwxr-xr-x 2 root root 4864 Jul 10  2013 /usr/bin/python
+    lrwxrwxrwx 1 root root   16 Oct 24 15:39 /usr/bin/python-config -> python2.6-config
+
+    root@lg1:/opt/Python-2.7.6 ] ls -ltr /usr/local/bin/python*
+    -rwxr-xr-x 1 root root 6214533 Mar 19 22:46 /usr/local/bin/python2.7
+    -rwxr-xr-x 1 root root    1674 Mar 19 22:46 /usr/local/bin/python2.7-config
+ 
+If things don't look right, you might need to create a symbolic link in /usr/local/bin
 
     cd /usr/local/bin
     ls -ltr python*
