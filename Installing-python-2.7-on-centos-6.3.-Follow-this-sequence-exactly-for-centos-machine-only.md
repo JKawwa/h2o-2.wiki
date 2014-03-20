@@ -172,5 +172,33 @@ The commands above will generate the script /usr/local/bin/easy_install-2.7. Use
 
     (for normal user, easy_install should work too, if your PATH gets /usr/local/bin first)
 
+
+I had to rename pip and easy_install in /user/local/bin and create links. The existing ones were 2.6 variants
+i.e.
+
+    cd /usr/local/bin
+    mv pip pip2.6
+    mv easy_install easy_install-2.6
+    ln -s pip2.7 pip
+    ln -s easy_install-2.7 easy_install
+
+result in /usr/local/bin
+
+    -rwxr-xr-x 1 root root 6214533 Mar 19 22:46 python2.7
+    -rwxr-xr-x 1 root root    1674 Mar 19 22:46 python2.7-config
+    lrwxrwxrwx 1 root root      24 Mar 19 22:51 python -> /usr/local/bin/python2.7
+    -rwxr-xr-x 1 root root     323 Mar 19 23:18 easy_install-2.6
+    -rwxr-xr-x 1 root root     331 Mar 19 23:18 easy_install-2.7
+    -rwxr-xr-x 1 root root     296 Mar 19 23:22 pip2.7
+    -rwxr-xr-x 1 root root     290 Mar 19 23:22 pip2.6
+    -rwxr-xr-x 1 root root     292 Mar 19 23:22 pip2
+    lrwxrwxrwx 1 root root      16 Mar 19 23:29 easy_install -> easy_install-2.7
  
+result in /usr/bin
+
+     ls -ltr /usr/bin/pip
+    -rwxr-xr-x 1 root root 281 Oct 24 15:38 /usr/bin/pip
  
+     ls -ltr /usr/bin/easy_install
+    -rwxr-xr-x 1 root root 323 Nov 11  2010 /usr/bin/easy_install
+
