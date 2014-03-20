@@ -61,18 +61,17 @@ I believe only the x86_64 zlib is needed. i.e. you don't need 32-bit and 64-bit,
 
 (also okay for centos 6.4)
 
-###How to install Python 2.7.3 on CentOS 6.3 (6.2 and 6.4 okay too, probably others)
+###How to install Python 2.7.6 on CentOS 6.3 (6.2 and 6.4 okay too, probably others)
 
 stolen from Daniel Eriksson. Thanks Daniel!
 
 http://toomuchdata.com/2012/06/25/how-to-install-python-2-7-3-on-centos-6-2/
 
-Posted on 2012/06/25
+(modified a little)
 
 CentOS 6.2 ships with Python 2.6.6 and depends on that specific version. Be careful not to replace it or bad things will happen. If you need access to a newer version of Python you must compile it yourself and install it side-by-side with the system version.
 
-Here are the steps necessary to install Python 2.7.3. The procedure is exactly the same for installing Python 3.2.3, just make sure you use the command "python3.2 setup.py install" when you install distribute.
-
+Here are the steps necessary to install Python 2.7.6. 
 Execute all the commands below as root. Either log in as root temporarily or use sudo.
 
 ###Install development tools
@@ -90,18 +89,20 @@ You also need a few extra libs installed before compiling Python or else you wil
 
 ###Download, compile and install Python
 
+The --no-check-certificate is optional
+
     cd /opt
-    wget http://www.python.org/ftp/python/2.7.3/Python-2.7.3.tar.bz2
-    tar xf Python-2.7.3.tar.bz2
-    cd Python-2.7.3
+    wget --no-check-certificate https://www.python.org/ftp/python/2.7.6/Python-2.7.6.tar.xz
+    tar xf Python-2.7.6.tar.xz
+    cd Python-2.7.6
     ./configure --prefix=/usr/local
     make && make altinstall
 
 It is important to use altinstall instead of install, otherwise you will end up with two different versions of Python in the filesystem both named python.
 
-(Depending on your version of wget, you may need to add the --no-check-certificate option to the wget command line.  Even better, upgrade to a version of wget that handles SNI appropriately.).
+(Depending on your version of wget, you may need to add the --no-check-certificate option to the wget command line.)
 
-After running the commands above your newly installed Python 2.7.3 interpreter will be available as /usr/local/bin/python2.7 and the system version of Python 2.6.6 will be available as /usr/bin/python and /usr/bin/python2.6.
+After running the commands above your newly installed Python 2.7.6 interpreter will be available as /usr/local/bin/python2.7 and the system version of Python 2.6.6 will be available as /usr/bin/python and /usr/bin/python2.6.
 
 you can create a symbolic link in /usr/local/bin and things should be fine
 be careful here:
@@ -112,7 +113,7 @@ be careful here:
 
 ###Installing and configuring distribute (setuptools)
 
-After installing Python 2.7.3 you also need to install distribute (setuptools) so you can easily install new packages in the right location.
+After installing Python 2.7.6 you also need to install distribute (setuptools) so you can easily install new packages in the right location.
 
     cd /opt
     wget http://pypi.python.org/packages/source/d/distribute/distribute-0.6.27.tar.gz
