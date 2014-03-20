@@ -149,11 +149,10 @@ final check:
 
 After installing Python 2.7.6 you also need to install distribute (setuptools) so you can easily install new packages in the right location.
 
-    cd /opt
-    wget http://pypi.python.org/packages/source/d/distribute/distribute-0.6.27.tar.gz
-    tar xf distribute-0.6.27.tar.gz
-    cd distribute-0.6.27
-    python2.7 setup.py install
+Setuptools may be installed to a user-local path:
+
+    wget https://bitbucket.org/pypa/setuptools/raw/bootstrap/ez_setup.py -O - | python - --user
+ 
 
 The commands above will generate the script /usr/local/bin/easy_install-2.7. Use this script to install packages for your new Python version. You should be able to use "easy_install" if "which easy_install" points to the correct 2.7 versions
 
