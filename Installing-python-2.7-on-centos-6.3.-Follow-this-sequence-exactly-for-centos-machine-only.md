@@ -152,10 +152,12 @@ After installing Python 2.7.6 you also need to install distribute (setuptools) s
  
     wget https://bitbucket.org/pypa/setuptools/raw/bootstrap/ez_setup.py
     sudo /usr/local/bin/python2.7 ez_setup.py
-    easy_install-2.7 pip
+    sudo /usr/local/bin/easy_install-2.7 pip
  
 
 The commands above will generate the script /usr/local/bin/easy_install-2.7. Use this script to install packages for your new Python version. You should be able to use "easy_install" if "which easy_install" points to the correct 2.7 versions
+    0xdiag@lg1:~ ] which pip
+    /usr/local/bin/pip
 
     $ which easy_install
     /usr/local/bin/easy_install
@@ -164,11 +166,11 @@ The commands above will generate the script /usr/local/bin/easy_install-2.7. Use
     -rwxr-xr-x 1 root root 340 Jan 30  2013 /usr/local/bin/easy_install-2.7
     -rwxr-xr-x 1 root root 332 Jan 30  2013 /usr/local/bin/easy_install
 
-    easy_install-2.7 requests
-    easy_install-2.7 psutil
-    easy_install-2.7 paramiko
+    sudo /usr/local/bin/easy_install-2.7 requests
+    sudo /usr/local/bin/easy_install-2.7 psutil
+    sudo /usr/local/bin/easy_install-2.7 paramiko
 
-    (easy_install should work too, if your PATH gets /usr/local/bin first)
+    (for normal user, easy_install should work too, if your PATH gets /usr/local/bin first)
 
  
  
