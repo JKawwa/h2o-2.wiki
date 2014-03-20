@@ -280,10 +280,10 @@ At the command line (Using cmd window in windows should work, if you did a windo
 
 returns on my windows machine. pcrypto was installed as a dependency for paramiko.
 
-    paramiko==1.9.0
-    psutil==0.6.1
-    pycrypto==2.6
-    requests=0.14.2
+    paramiko==1.13.0
+    psutil==2.0.0
+    pycrypto==2.6.1
+    requests=2.2.1
 
 You can uninstall a package:
 
