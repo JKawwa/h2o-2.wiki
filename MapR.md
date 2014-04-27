@@ -4,9 +4,20 @@ Instructions for Mapr
 
 ### How do I launch H2O on Mapr?
 
+we don't really support standalone h2o talking to mapr anymore. 
+You should launch h2o on mapr like this, while on node in a mapr cluster. This assumes you build the jars using 'make' in the h2o directory:
+    
+    cd /home/kevin/h2o/hadoop/target
+    hadoop dfs -rmr /user/$USER/hdfsOutputDirName
+    hadoop jar h2odriver_mapr2.1.3.jar water.hadoop.h2odriver -jt 192.168.1.173:9001 -libjars ../../target  /h2o.jar -mapperXmx 16g -nodes 5 -output hdfsOutputDirName 
+
+
+    
+
+if standalone h2o works:
 There are currently two choices for mapr
 
-    -hdfs_version 0.20.2mapr
+    -hdfs_version mapr3.0.1
 
 or
 
