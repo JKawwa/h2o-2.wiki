@@ -281,36 +281,5 @@ Note the schema is maprfs, not hdfs. I got distracted trying to use MapR's NFS s
     -rw-r--r--   3 mapr mapr       9993 2012-10-26 16:32 /var/mapr/metrics/October.26.2012
     -rw-r--r--   3 mapr mapr        215 2012-10-26 17:02 /var/mapr/metrics/October.27.2012
 
-
-https://192.168.1.170:8443/#dashboard
-
-Until we fully understand username and groups in hdfs/mapr, it's probably best to su - mapr (password mapr) so files you copy to the maprfs have username=mapr permissions, so everyone can read and write them (including h2o???) unclear how h2o permissions are resolved.
-
-###Admin
-
-How to restart mapr:
-
-    # service mapr-zookeeper start
-    JMX enabled by default
-    Using config: /opt/mapr/zookeeper/zookeeper-3.3.2/conf/zoo.cfg
-    Starting zookeeper ... STARTED
-
-    # service mapr-warden start
-    Starting WARDEN, logging to /opt/mapr/logs/warden.log
-    For diagnostics look at /opt/mapr/logs/ for createsystemvolumes.log, warden.log and configured services log files
-
-Then as user mapr
-(assume hadoop resolves as /opt/mapr/hadoop/hadoop-0.20.2/bin/hadoop)
-
-    $ hadoop fs -ls /var/mapr
-    Found 1 items
-    drwxr-xr-x   - mapr mapr          4 2012-10-28 13:32 /var/mapr/metrics
-
-    $ hadoop fs -copyFromLocal prostate_long.csv.gz  /var/mapr
-    
-    $ hadoop fs -ls /var/mapr
-    Found 2 items
-    drwxr-xr-x   - mapr mapr          4 2012-10-28 13:32 /var/mapr/metrics
-    -rwxr-xr-x   3 mapr mapr     110707 2012-10-28 15:51 /var/mapr/prostate_long.csv.gz
-
-***
+ 
+ 
