@@ -149,6 +149,67 @@ Added feature: spotting % as "percentage" - and auto-dividing by 100. So "100%" 
 
 Added feature: ignore $ in numeric columns.
 
+## NEW STUFF
+There are no token recognitions, for something called 'strings' and something called "uuid"
+also: time stamp type needs definition
+to-be-written-up.
+
+here's a place holder for some special handling around binomial enums with 0 for specifying NA
+
+
+
+Answers are for tomas-parse branch, as of right now, everything is tested on small files.
+
+> On 07/29/2014 04:49 AM, Tom Kraljevic wrote:
+>> (dataset) —> (h2o in mem representation)
+>> 0 —> NA
+>> N —> N
+>> Y —> Y
+>
+> questions:
+>
+> Are there only 3 possible values in the response column? (0/N/Y)
+Yes, either 0/N/Y or 0/n/y or 0/F/T or 0/f/t
+
+> what happens if there are other values, or missing value? are any other "types" for parse possible in that column as error? (strings, other numbers, etc)
+then it’ll fall back to default behavior, could become enum or numbers
+
+> can N and Y be lower case?
+yes, as long as it’s consistent
+
+> what about single or double quotes surrounding 0/N/Y? Not interesting or ?
+yes, as long as it’s consistent
+
+> Is there a particular column separator?
+no, anything goes
+
+> What's the expected line-end?
+as always, windows or linux
+
+> Is this multi-file or single file?
+so far only single file
+
+> gz or not gz?
+gz is failing right now, not clear why
+
+> is there a separate header file or is the header embedded??
+no header needed, it’s the new “heuristic"
+
+> Is N and Y legal for header or no?
+Can be problematic if the other columns’ header names are also confused as data, but should be fine in general.
+
+>
+> Is the response column always a particular column or can it be any column?
+any
+
+> What's the # of cols and rows expected to be at the customer?
+dunno
+
+> what's the largest number of machines that will parse the dataset?
+dunno
+
+
+
 ##  Sparse libsvm or svmlight data format.
 
 There are no headers in libsvm format. All the language above about headers should be ignored.
