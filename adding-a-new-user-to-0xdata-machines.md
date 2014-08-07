@@ -34,6 +34,8 @@ The list of secondary groups is what may be useful at 0xdata (we have 3 hdfs clu
     usermod -a -G 'sudo,hduser,mapr,hdfs,mapred,0xdiag' brandon
    
 Advanced: it's possible to reclaim old unused users, and their gid/uid by renaming the user and his home dir.
+
+
 .bashrc may have been customized so should be copied from a virgin source. Check user groups and login behavior if you do this method. Get the command right otherwise user and groupname will be in an odd state and take more work to recover
 from http://www.ubuntututorials.com/change-username-ubuntu-12-04/
 
