@@ -47,6 +47,15 @@ It's good to redo this when you're done
     ./gather_gid1.sh
     ./gather_uid1.sh
 
-and grep the txt files created for the old/new username/groupname, to make sure everything is as expected. And ls /home/newname and /home/oldname
-Look for old hidden files /home/newname/.bash_history and /home/newname/.viminfo  /home/newname/.vimrc 
+and grep the txt files created for the old/new username/groupname, to make sure everything is as expected. And 
+
+    ls /home/newname
+    ls /home/oldname
+
+Look for old hidden files like
+
+    /home/newname/.bash_history 
+    /ome/newname/.viminfo  
+    /home/newname/.vimrc 
+
 etc
