@@ -24,7 +24,7 @@ The last user I added is shown below (both uid and gid should be the same)
 
 If you <tt>grep 212 *txt</tt>, you the uids and gids on all current, and pick the next biggest incremental number in the 21xx series
 
-To add a user (need to do this as root)
+#### To add a user (need to do this as root)
 
 Note the group needs to be created first
 The list of secondary groups is what may be useful at 0xdata (we have 3 hdfs clusters with some special users and groups. Security within their hdfs filesystems is a whole 'nuther discussion!
@@ -33,7 +33,7 @@ The list of secondary groups is what may be useful at 0xdata (we have 3 hdfs clu
     adduser --uid 2124 -gid 2124 brandon
     usermod -a -G 'sudo,hduser,mapr,hdfs,mapred,0xdiag' brandon
    
-Advanced: it's possible to reclaim old unused users, and their gid/uid by renaming the user and his home dir.
+#### Advanced: it's possible to reclaim old unused users, and their gid/uid by renaming the user and his home dir.
 
 
 .bashrc may have been customized so should be copied from a virgin source. Check user groups and login behavior if you do this method. Get the command right otherwise user and groupname will be in an odd state and take more work to recover
