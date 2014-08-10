@@ -417,6 +417,14 @@ add this. This apparently distributes 3.0 of R, which is a significant release. 
 
      deb http://cran.stat.ucla.edu/bin/linux/ubuntu precise/ 
 
+you need the security also, like this on ubuntu
+
+    sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E084DAB9 
+
+or refer to here for ubuntu install procedures
+
+    http://cran.r-project.org/bin/linux/ubuntu/
+
 then
 
      sudo apt-get update
@@ -460,6 +468,7 @@ Also, you may want to create a .Rprofile file before you start R, to specify the
     options(repos = "http://cran.stat.ucla.edu")
 
 then do these in R, one at a time. 
+(Note: this is superseded by h2o/R/release_tests/Rsetup.sh -f )
 
 These first 3 are required, along with a good R 3.0.1 install, to successful do a H2O 'make'
     install.packages("RCurl")
