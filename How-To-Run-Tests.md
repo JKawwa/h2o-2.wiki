@@ -390,9 +390,6 @@ And you can always 'Upload' from anywhere you have access to.
 ### Installing R on ec2 machine that runs python (not h2o targets)
 
 Need to add something for installing R on client machines that are not EC2.
-This works for ubuntu 12.04 (precise). it will install R version 3.0.1
-when you're done:
-R version 3.0.1 (2013-05-16) -- "Good Sport"
 
 (point to the right pem file here)
 
@@ -443,6 +440,12 @@ background reading:http://www.omegahat.org/RCurl/FAQ.html
     sudo apt-get install libcurl4-openssl-dev
     locate libcurl
 
+The preferred way to setup the R environment and install necessary packages is now
+
+
+
+older info:
+
 If you want to install the following packages in R in the site-library for R, you may need to be sudo, if you get this message (or use a personal library)
 
     Installing package(s) into ‘/usr/local/lib/R/site-library’
@@ -468,7 +471,7 @@ Also, you may want to create a .Rprofile file before you start R, to specify the
     options(repos = "http://cran.stat.ucla.edu")
 
 then do these in R, one at a time. 
-(Note: this is superseded by h2o/R/release_tests/Rsetup.sh -f )
+
 
 These first 3 are required, along with a good R 3.0.1 install, to successful do a H2O 'make'
     install.packages("RCurl")
