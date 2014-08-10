@@ -23,11 +23,7 @@ This will create 'h2o' dir (legacy: was hexbase?)
 or thru http
     git clone https://github.com/0xdata/h2o.git
 
-datasets can be slow to pull. we don't update it often.
 
-It's good to create this in parallel to 'h2o' it will be called 'datasets' dir
-
-    git clone git@github.com:0xdata/datasets.git
 
 ### Install Java
 you want 64-bit jdk. jre may not be enough.
