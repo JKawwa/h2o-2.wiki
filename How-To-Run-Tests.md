@@ -442,9 +442,11 @@ background reading:http://www.omegahat.org/RCurl/FAQ.html
 
 The preferred way to setup the R environment and install necessary packages is now
 
+    cd ~/h2o/py/testdir_release
+    ./Rsetup.sh -f
 
 
-older info:
+The following old info is probably not needed if you use Rsetup.h -f
 
 If you want to install the following packages in R in the site-library for R, you may need to be sudo, if you get this message (or use a personal library)
 
