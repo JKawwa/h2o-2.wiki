@@ -30,7 +30,7 @@ Note the group needs to be created first
 The list of secondary groups is what may be useful at 0xdata (we have 3 hdfs clusters with some special users and groups. Security within their hdfs filesystems is a whole 'nuther discussion!
 
     addgroup --gid 2124 brandon
-    adduser --uid 2124 -gid 2124 brandon
+    adduser --uid 2124 -gid 2125 brandon
     usermod -a -G 'sudo,hduser,mapr,hdfs,mapred,0xdiag' brandon
    
 #### Advanced: it's possible to reclaim old unused users, and their gid/uid by renaming the user and his home dir.
@@ -39,7 +39,23 @@ The list of secondary groups is what may be useful at 0xdata (we have 3 hdfs clu
 .bashrc may have been customized so should be copied from a virgin source. Check user groups and login behavior if you do this method. Get the command right otherwise user and groupname will be in an odd state and take more work to recover
 from http://www.ubuntututorials.com/change-username-ubuntu-12-04/
 
-    usermod -m -d /home/newname -l newname oldname
+
+
+    usermod -m -d /home/oldname -l newname oldname
+    groupmod -n newname oldname
+    mv /home/oldname /home/newname
+    chown newname:newname -R /home/newname
+    usermod -d /home/newname newname
+
+or maybe it's better to remove the user then add new user with the old gid/uid
+i.e 
+   
+    userdel irene
+    rm -rf /home/irene
+    addgroup --gid 2108 radu
+    adduser --uid 2108 -gid 2108 radu
+    usermod -a -G 'sudo,hduser,mapr,hdfs,mapred,0xdiag' radu
+   
 
 It's good to redo this when you're done
 
