@@ -29,9 +29,10 @@ If you <tt>grep 212 *txt</tt>, you the uids and gids on all current, and pick th
 Note the group needs to be created first
 The list of secondary groups is what may be useful at 0xdata (we have 3 hdfs clusters with some special users and groups. Security within their hdfs filesystems is a whole 'nuther discussion!
 
-    addgroup --gid 2124 brandon
-    adduser --uid 2124 -gid 2125 brandon
-    usermod -a -G 'sudo,hduser,mapr,hdfs,mapred,0xdiag' brandon
+    addgroup --gid 2125 ops
+    adduser --uid 2125 -gid 2125 ops
+    usermod -a -G 'sudo,hduser,mapr,hdfs,mapred,0xdiag' ops
+
    
 #### Advanced: it's possible to reclaim old unused users, and their gid/uid by renaming the user and his home dir.
 
