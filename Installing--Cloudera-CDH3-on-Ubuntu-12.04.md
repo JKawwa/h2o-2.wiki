@@ -116,12 +116,13 @@ https://ccp.cloudera.com/display/CDHDOC/CDH3+Installation
        # don't need source
        # deb-src http://archive.cloudera.com/cm4/ubuntu/precise/amd64/cm precise-cm4 contrib
 
-Update: just use cloudera.list and specify a particular cm4 to make sure hue packages aren't installed
+Update: just use cloudera.list and specify a particular cm4 to make sure hue packages aren't installed.
+Note that arch=amd64 is required for the cm4
 
     cd /etc/apt/sources.list.d
     sudo vi cloudera.list
         deb http://archive.cloudera.com/debian maverick-cdh3u6 contrib
-        deb http://archive.cloudera.com/cm4/ubuntu/precise/amd64/cm precise-cm4.0.1 contrib
+        deb [arch=amd64] http://archive.cloudera.com/cm4/ubuntu/precise/amd64/cm precise-cm4.0.1 contrib
 
 add the GPG key for confirming good downloads
 
