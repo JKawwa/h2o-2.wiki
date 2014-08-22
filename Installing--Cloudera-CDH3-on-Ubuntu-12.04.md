@@ -200,6 +200,9 @@ Host Inspector in the browser will say there are these chkconfig's (startup scri
 
 
 ### Add hdfs and mapred services using <cloudera server ip>:7180 and browser
+
+When you first go to the managers :7180 address with the browser, you'll go thru an install. Let it complete and fail on the hue install. Don't cancel it as it will rollback and not save state saying the install is "done". Just go to the  :7180 port again by typing in the URL in the browser. You should see the cloudera manager home page then.
+
 admin/admin is user/password
 best to start with fresh dirs for all the dfs namenode and datanode directories. There can be odd behaviors with namespace ids getting out of sync on namenode vs datanode when you format otherwise. They don't format the datanodes.
 
