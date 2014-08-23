@@ -1,3 +1,21 @@
+Can't seem to select packages any more with cm4
+can't keep it from trying to install hue-common which depends on python2.6
+which it doesn't want to install because of ubuntu-desktop ?
+trying this to install python2.6
+
+    Run below command to add PPA to your repository
+
+    sudo add-apt-repository ppa:fkrull/deadsnakes
+
+    Then you can update your repository and install Python 2.6
+
+    sudo apt-get update
+
+s   sudo apt-get install python2.6 python2.6-dev
+
+
+
+--
 This is a bit of a Frankstein since there isn't an official Cloudera release for Ubuntu 12.04 LTS.
 There is a 'Maverick" release (3 Ubuntu versions before the 12.04 "Precise" release) that seems to work.
 
