@@ -11,11 +11,11 @@ trying this to install python2.6
 
     sudo apt-get update
 
-s   sudo apt-get install python2.6 python2.6-dev
+    sudo apt-get install python2.6
+ 
+python2.6-dev is available also
 
-
-
---
+-------------------
 This is a bit of a Frankstein since there isn't an official Cloudera release for Ubuntu 12.04 LTS.
 There is a 'Maverick" release (3 Ubuntu versions before the 12.04 "Precise" release) that seems to work.
 
