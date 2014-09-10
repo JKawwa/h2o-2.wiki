@@ -1,7 +1,6 @@
-<hr>
+
 # This page is maintained for in-house 0xdata work, mostly test and machine issues.
 ## If you're looking for user or developer information: h2o http://docs.0xdata.com 
-<hr>
 
 ## Community topics
 
