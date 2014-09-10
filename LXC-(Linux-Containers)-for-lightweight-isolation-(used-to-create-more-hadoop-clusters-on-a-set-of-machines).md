@@ -273,9 +273,10 @@ password admin
 web panel config file :  /srv/lwp/lwp.conf
 
 
-### Make the lxc containers startup automaticaly at host boot
+### Make the lxc containers startup automatically at host boot
 To make a container autostart, you simply need to symlink its config file into the /etc/lxc/auto directory:
- 
+
+(I've not checked whether they really restart on reboot with this)
 
     # with the new lxc, have to create the auto directory?
     mkdir /etc/lxc/auto
