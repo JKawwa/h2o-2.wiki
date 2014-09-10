@@ -10,7 +10,7 @@ LXC combines cgroups and namespace support to provide an isolated environment fo
 
 LXC provides operating system-level virtualization through a virtual environment that has its own process and network space, instead of creating a full-fledged virtual machine. LXC relies on the Linux kernel cgroups functionality that was released in version 2.6.24. It also relies on other kinds of namespace-isolation functionality, which were developed and integrated into the mainline Linux kernel.
 
-### clusterssh and byobu is your friend
+### clusterssh and byobu are your friends
 screens
 
     apt-get install byobu
@@ -19,6 +19,8 @@ screens
     apt-get install clusterssh
 
     clusterssh -o "-X" -l root 192.168.1.171 192.168.1.172 192.168.1.173 192.168.1.174 192.168.1.175 192.168.1.176 192.168.1.177 192.168.1.178 192.168.1.179 192.168.1.180
+
+nicely if you detach, you can ssh back and byobu again, and reattach to the old session.
 
 I rarely ssh directly to the container IPs, but you can since the setup below makes them public just like any other machine
 
