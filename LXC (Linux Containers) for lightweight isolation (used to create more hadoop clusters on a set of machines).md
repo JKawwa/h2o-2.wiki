@@ -250,7 +250,7 @@ htop
 
     apt-get install htop
 
-### LXC create/tart/stop
+### LXC create/start/stop
 
     lxc-create -n cntr1 -t ubuntu
 
