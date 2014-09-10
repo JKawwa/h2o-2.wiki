@@ -125,6 +125,12 @@ as root:
     # up should be last 
     lxc.network.flags = up
 
+then add this to cntr1/config (remember you have the latest lxc installed via ppa, to use lxc-include)
+    
+    lxc-include = /var/lib/lxc/my_cntr1_network
+
+None of the above network lines should be in the cntr1 config. (it actually points  to a common config with a lxc-include too! (if you did lxc-create after you installed the latest lxc)
+
 Host eth0 is changed to be a bridge. I had problems adding a separate bridge, requires NAT forwarding and maybe promiscious mode, which has performance issues? This seems robust (tried on both 12.04 LTS and hwe trusty (kernel 3.2 and 3.13)
 
 edit /etc/network/interfaces on host. Best to reboot after, but /etc/init.d/networking restart sometimes is enough
