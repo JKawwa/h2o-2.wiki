@@ -20,7 +20,9 @@ screens
 
     clusterssh -o "-X" -l root 192.168.1.171 192.168.1.172 192.168.1.173 192.168.1.174 192.168.1.175 192.168.1.176 192.168.1.177 192.168.1.178 192.168.1.179 192.168.1.180
 
-nicely if you detach, you can ssh back and byobu again, and reattach to the old session.
+I typically add -X for X windows stuff. so I can get X stuff back on my local machine if needed.
+
+byobu: nicely if you detach, you can ssh back and byobu again, and reattach to the old session.
 
 I rarely ssh directly to the container IPs, but you can since the setup below makes them public just like any other machine
 
