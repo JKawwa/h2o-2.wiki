@@ -10,6 +10,24 @@ LXC combines cgroups and namespace support to provide an isolated environment fo
 
 LXC provides operating system-level virtualization through a virtual environment that has its own process and network space, instead of creating a full-fledged virtual machine. LXC relies on the Linux kernel cgroups functionality that was released in version 2.6.24. It also relies on other kinds of namespace-isolation functionality, which were developed and integrated into the mainline Linux kernel.
 
+### byobu is your friend
+screens
+
+    apt-get install byobu
+    byobu
+
+I use clusterssh to ssh to all machines, then byobu. Then I use f2 to create a new set of screens, and lxc-stop -n cntr1 and lxc-start -n cntr1 on all the machines. Then I can login. Then I have all ten of the virtual machines, and I can f3 to shift byobu to the 10 host machines
+
+Warning: keep track of what machines you're on! It's really easy to trash the wrong machines.
+
+All of the container machines I create, end in -cntr<n>
+so 
+ 
+    mr-0x1-cntr1
+
+is on
+    mr-0x1
+
 ### Let's start your containers
 
 Here's ifconfig on the host with a running container. The lxcbr0 is left over, because I didn't delete it as described above. It doesn't hurt anyone. Note that the eth0 doesn't get the ip address, the br0 does. 
@@ -187,4 +205,12 @@ some of that might be okay with default settings, but I include all for clarity.
               collisions:0 txqueuelen:1000
               RX bytes:1442535306 (1.4 GB)  TX bytes:5001986154 (5.0 GB)
 
+
+### Make the lxc containers startup automaticaly at host boot
+To make a container autostart, you simply need to symlink its config file into the /etc/lxc/auto directory:
+ 
+
+    # with the new lxc, have to create the auto directory?
+    mkdir /etc/lxc/auto
+    ln -s /var/lib/lxc/cntr1/config /etc/lxc/auto/cntr1.conf
 
