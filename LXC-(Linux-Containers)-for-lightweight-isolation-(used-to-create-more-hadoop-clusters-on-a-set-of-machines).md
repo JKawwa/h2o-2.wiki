@@ -1,0 +1,121 @@
+http://en.wikipedia.org/wiki/LXC
+
+(This is the same as Docker technology)
+
+LXC (LinuX Containers) is an operating system–level virtualization method for running multiple isolated Linux systems (containers) on a single control host.
+
+The Linux kernel comprises cgroups for resource isolation (CPU, memory, block I/O, network, etc.) that does not require starting any virtual machines. Cgroups also provides namespace isolation to completely isolate applications' view of the operating environment, including process trees, network, user ids and mounted file systems.
+
+LXC combines cgroups and namespace support to provide an isolated environment for applications. Docker can also use LXC as one of its execution drivers, enabling image management and providing deployment services.
+
+LXC provides operating system-level virtualization through a virtual environment that has its own process and network space, instead of creating a full-fledged virtual machine. LXC relies on the Linux kernel cgroups functionality that was released in version 2.6.24. It also relies on other kinds of namespace-isolation functionality, which were developed and integrated into the mainline Linux kernel.
+
+## In use on 171 thru 180
+Links are dropped in for additional research if curious. What is used is not exactly described at any site, so treat as research.
+
+https://www.digitalocean.com/community/tutorials/getting-started-with-lxc-on-an-ubuntu-13-04-vps
+
+I use the latest backport from the developers for lxc install. I need the lxc-include functionality in the config, for network config maintenance. That wasn't in the normal ubuntu apt-get install. Here's the ppa:
+
+This PPA contains backports of stable version of LXC for all supported Ubuntu releases.
+ 
+http://sylvain.fankhauser.name/setting-up-lxc-containers-in-30-minutes-debian-wheezy.html
+
+as root:
+
+    add-apt-repository ppa:ubuntu-lxc/stable
+    apt-get update
+    apt-get upgrade
+
+Note that lxc-shutdown is gone. The lxc-stop is what you want: a clean shutdown, followed by kill if that doesn't work. Has --no_kill if you want to avoid a kill.
+
+http://man7.org/linux/man-pages/man1/lxc-stop.1.html
+
+    apt-get install lxc
+
+To check:
+
+    lxc-checkconfig
+
+Turn off the default NAT, since we're going to expose the IPs as public
+http://bj0z.wordpress.com/2011/08/19/howto-build-a-base-lxc-container-in-ubuntu-11-04/
+
+edit the file: /etc/default/lxc and change 
+
+    USE_LXC_BRIDGE="TRUE" 
+
+to 
+
+    USE_LXC_BRIDGE="FALSE" 
+
+and restart lxc? (reboot?)
+
+On a running system, after you've done everything below, you can remove the lxcbr0 bridge (unused) if you forget this step (although it will be recreated if you don't do the above, on reboot?)
+
+The bridge-utils package provides the brctl and bridge_ports extenstion to /etc/network interfaces
+
+    apt-get install bridge-utils
+
+
+Some say libvirt should be used instead, because of suspected bug in bridge-utils when used with some other VM environments? I've not had any issues with bridge-utils, and don't have another VM environment.
+
+Removing existing lxcbr0 bridge (not critical)
+
+    ip link set lxcbr0 down
+    brctl delbr lxcbr0 
+
+Before booting a new kernel, you can check its configuration
+
+     CONFIG=/path/to/config /usr/bin/lxc-checkconfig
+
+## Pointing to another place for the created lxc files
+
+https://help.ubuntu.com/12.04/serverguide/lxc.html
+
+I have /home2 on 171-175 and /home3 on 176-180 partitioned for use by lxc
+It's just normal filesystem so visible from the host. It's not like the hidden mapr partitions.
+
+I replace the normal lxc directories with symbolic links:
+could make it home3 and sit on home2 but that can be confusing and create hidden files if home2 isn't mounted
+
+    NEWDIR=home2
+    sudo mkdir /$NEWDIR/lxclib /$NEWDIR/lxccache
+
+    NEWDIR=home3
+    sudo mkdir /$NEWDIR/lxclib /$NEWDIR/lxccache
+
+    # don't do these if the directories already exist above! assume these links were created
+    sudo rm -rf /var/lib/lxc /var/cache/lxc
+    sudo ln -s /$NEWDIR/lxclib /var/lib/lxc
+    sudo ln -s /$NEWDIR/lxccache /var/cache/lxc
+
+
+## Cloning containers
+ 
+For rapid provisioning, you may wish to customize a canonical container according to your needs and then make multiple copies of it. This can be done with the lxc-clone program. Given an existing container called C1, a new container called C2 can be created using
+
+    # but I have to hardwire the IP's correctly? and hostname maybe
+    sudo lxc-clone -o C1 -n C2
+
+# lxc-include used for having separate file for network configuration. means easier copying/cloning
+
+My current setup only requires /etc/hostname to be changed (because it wants to be globally unique) and the my_cntr1_network file to be modified with ip/mac info. The mac info is randomly generated on a lxc-create, and should use that on into the my_cntr1_network (cut it out)
+
+
+as root:
+
+    cd /var/lib/lxc
+    lxc-create -n cntr1 -t ubuntu
+    cd cntr1
+    # edit config. Cut/save these lines out to ../my_cntr1_network. Make it one dir above so not lost if lxc-destroy
+
+    # Network configuration. first 3 lines are unique. kbn 9/9/14
+    lxc.utsname = mr-0x10-cntr1
+    lxc.network.type = veth
+    lxc.network.link = br0
+    lxc.network.hwaddr = 00:16:3e:8d:77:2b
+    lxc.network.ipv4 = 192.168.1.120/24
+    lxc.network.ipv4.gateway = auto
+    # up should be last 
+    lxc.network.flags = up
+
