@@ -55,7 +55,10 @@ Note that lxc-shutdown is gone. The lxc-stop is what you want: a clean shutdown,
 
 http://man7.org/linux/man-pages/man1/lxc-stop.1.html
 
-    apt-get install lxc
+    apt-get install lxc lxctl bridge-utils lxc-templates
+
+lxctl and lxc-templates might not be needed. I believe the above installs the lxc web panel. nothing extra needed for that if you want to use (I don't)
+
 
 To check:
 
@@ -151,10 +154,10 @@ None of the above network lines should be in the cntr1 config. (it actually poin
 
 Host eth0 is changed to be a bridge. I had problems adding a separate bridge, requires NAT forwarding and maybe promiscious mode, which has performance issues? This seems robust (tried on both 12.04 LTS and hwe trusty (kernel 3.2 and 3.13)
 
-edit /etc/network/interfaces on host. Best to reboot after, but /etc/init.d/networking restart sometimes is enough
+edit /etc/network/interfaces on host. Best to reboot after, but /etc/init.d/networking restart sometimes is enough.
 
-auto eth0
-iface eth0 inet manual
+    auto eth0
+    iface eth0 inet manual
 
     auto br0
     iface br0 inet static
@@ -169,6 +172,13 @@ iface eth0 inet manual
         broadcast 192.168.1.255
         gateway 192.168.1.1
         dns-nameservers 192.168.1.200
+
+Heads up: if you do this on your home machine, the network-manager won't be usable anymore, so you can't start vpn with it. I installed vpnc which is nice, and use vpnc-connect and vpnc-disconnect. So at home I can test LXC and still have a VPN connected, even though network-manager disables itself because it saw /etc/network/interfaces was in use (the default Ubuntu /etc/NetworkManager/NetworkManager.conf has managed=true)
+
+The 0xdata machines have static ips, and network-manager removed
+
+     apt-get purge network-manager
+
 
 some of that might be okay with default settings, but I include all for clarity.
 
@@ -204,6 +214,52 @@ some of that might be okay with default settings, but I include all for clarity.
               TX packets:8389488 errors:0 dropped:0 overruns:0 carrier:0
               collisions:0 txqueuelen:1000
               RX bytes:1442535306 (1.4 GB)  TX bytes:5001986154 (5.0 GB)
+
+### What to change when you log into the container
+The containers /etc/network/interfaces  looks like this..leave it with dhcp. It will get the static ip from the lxc config but get the dns server (192.168.1.200) from dhcp
+
+
+    auto lo
+    iface lo inet loopback
+
+    auto eth0
+    iface eth0 inet manual
+
+i sudo sh, use passwd to give root a password. 
+
+Install hava with ppa
+per http://www.webupd8.org/2012/01/install-oracle-java-jdk-7-in-ubuntu-via.html
+
+    sudo add-apt-repository ppa:webupd8team/java
+    sudo apt-get update
+    sudo apt-get install oracle-java7-installer
+
+
+htop
+
+    apt-get install htop
+
+### LXC create/tart/stop
+
+    lxc-create -n cntr1 -t ubuntu
+
+    lxc-start -n cntr1
+
+    lxc-stop -n cntr1
+
+I never use this console attach
+
+    lxc-console -n cntr1
+
+### LXC web panel (I don't use)
+
+open broswer
+
+http://localhost:5000
+username :  admin
+password admin
+
+web panel config file :  /srv/lwp/lwp.conf
 
 
 ### Make the lxc containers startup automaticaly at host boot
