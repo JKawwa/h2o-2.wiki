@@ -10,7 +10,7 @@ LXC combines cgroups and namespace support to provide an isolated environment fo
 
 LXC provides operating system-level virtualization through a virtual environment that has its own process and network space, instead of creating a full-fledged virtual machine. LXC relies on the Linux kernel cgroups functionality that was released in version 2.6.24. It also relies on other kinds of namespace-isolation functionality, which were developed and integrated into the mainline Linux kernel.
 
-## In use on 171 thru 180
+### In use on 171 thru 180
 Links are dropped in for additional research if curious. What is used is not exactly described at any site, so treat as research.
 
 https://www.digitalocean.com/community/tutorials/getting-started-with-lxc-on-an-ubuntu-13-04-vps
@@ -68,7 +68,7 @@ Before booting a new kernel, you can check its configuration
 
      CONFIG=/path/to/config /usr/bin/lxc-checkconfig
 
-## Pointing to another place for the created lxc files
+### Pointing to another place for the created lxc files
 
 https://help.ubuntu.com/12.04/serverguide/lxc.html
 
@@ -90,14 +90,14 @@ could make it home3 and sit on home2 but that can be confusing and create hidden
     sudo ln -s /$NEWDIR/lxccache /var/cache/lxc
 
 
-## Cloning containers
+### Cloning containers
  
 For rapid provisioning, you may wish to customize a canonical container according to your needs and then make multiple copies of it. This can be done with the lxc-clone program. Given an existing container called C1, a new container called C2 can be created using
 
     # but I have to hardwire the IP's correctly? and hostname maybe
     sudo lxc-clone -o C1 -n C2
 
-# lxc-include used for having separate file for network configuration. means easier copying/cloning
+    # lxc-include used for having separate file for network configuration. means easier copying/cloning
 
 My current setup only requires /etc/hostname to be changed (because it wants to be globally unique) and the my_cntr1_network file to be modified with ip/mac info. The mac info is randomly generated on a lxc-create, and should use that on into the my_cntr1_network (cut it out)
 
@@ -119,3 +119,25 @@ as root:
     # up should be last 
     lxc.network.flags = up
 
+Host eth0 is changed to be a bridge. I had problems adding a separate bridge, requires NAT forwarding and maybe promiscious mode, which has performance issues? This seems robust (tried on both 12.04 LTS and hwe trusty (kernel 3.2 and 3.13)
+
+edit /etc/network/interfaces on host. Best to reboot after, but /etc/init.d/networking restart sometimes is enough
+
+auto eth0
+iface eth0 inet manual
+
+    auto br0
+    iface br0 inet static
+        bridge_ports eth0
+        bridge_fd 0
+        bridge_maxwait 0
+        bridge_stp off
+
+        address 192.168.1.180
+        netmask 255.255.255.0
+        network 192.168.1.0
+        broadcast 192.168.1.255
+        gateway 192.168.1.1
+        dns-nameservers 192.168.1.200
+
+some of that might be okay with default settings, but I include all for clarity.
