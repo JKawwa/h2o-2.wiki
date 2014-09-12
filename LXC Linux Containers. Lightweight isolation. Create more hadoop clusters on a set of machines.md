@@ -116,13 +116,13 @@ To check:
 Turn off the default NAT, since we're going to expose the IPs as public
 http://bj0z.wordpress.com/2011/08/19/howto-build-a-base-lxc-container-in-ubuntu-11-04/
 
-edit the file: /etc/default/lxc and change 
+edit the file: /etc/default/lxc (update: apparently /etc/init/lxc-net.conf now is where to do the change? (with latest lxc from ppa) ..in any case change:
 
-    USE_LXC_BRIDGE="TRUE" 
+    USE_LXC_BRIDGE="true" 
 
 to 
 
-    USE_LXC_BRIDGE="FALSE" 
+    USE_LXC_BRIDGE="false" 
 
 and restart lxc? (reboot?)
 
