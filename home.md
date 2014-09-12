@@ -26,6 +26,7 @@ If you're looking for user or developer information on h2o, go here: http://docs
 * [[Interesting-Ubuntu-sysadmin-links]]
 * [[Notes-on-Hive-and-S3]]
 * [[Using-windows-cygwin-as-a-target-machine-with-python-test-framework]]
+* [[LXC-Linux-Containers-for-lightweight-isolation-used-to-create-more-hadoop-clusters-on-a-set-of-machines]]
 
 ### Testing
 
