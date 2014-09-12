@@ -83,7 +83,7 @@ I show all this, to show that it's robust even in a more complicated case.
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
     ...
 
-### In use on 171 thru 180
+### Installing LXC and doing config before initial container create/start
 Links are dropped in for additional research if curious. What is used is not exactly described at any site, so treat as research.
 
 https://www.digitalocean.com/community/tutorials/getting-started-with-lxc-on-an-ubuntu-13-04-vps
