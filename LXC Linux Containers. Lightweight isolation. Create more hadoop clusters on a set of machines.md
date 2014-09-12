@@ -235,44 +235,14 @@ The 0xdata machines have static ips, and network-manager removed
      apt-get purge network-manager
 
 
-some of that might be okay with default settings, but I include all for clarity.
+Some of that might be okay with default settings, but I include all for clarity. See resulting ifconfig above 
 
-    eth0      Link encap:Ethernet  HWaddr d4:3d:7e:32:37:19
-              UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-              RX packets:13199914 errors:0 dropped:26596 overruns:0 frame:0
-              TX packets:10248714 errors:0 dropped:0 overruns:0 carrier:0
-              collisions:0 txqueuelen:1000
-              RX bytes:7342008224 (7.3 GB)  TX bytes:5986244972 (5.9 GB)
+    /etc/init.d/networking restart
 
-    lo        Link encap:Local Loopback
-              inet addr:127.0.0.1  Mask:255.0.0.0
-              inet6 addr: ::1/128 Scope:Host
-              UP LOOPBACK RUNNING  MTU:65536  Metric:1
-              RX packets:7529522 errors:0 dropped:0 overruns:0 frame:0
-              TX packets:7529522 errors:0 dropped:0 overruns:0 carrier:0
-              collisions:0 txqueuelen:0
-              RX bytes:6793825871 (6.7 GB)  TX bytes:6793825871 (6.7 GB)
-
-    lxcbr0    Link encap:Ethernet  HWaddr 00:00:00:00:00:00
-              inet addr:10.0.3.1  Bcast:10.0.3.255  Mask:255.255.255.0
-              inet6 addr: fe80::8459:b3ff:fedb:ab84/64 Scope:Link
-              UP BROADCAST MULTICAST  MTU:1500  Metric:1
-              RX packets:26 errors:0 dropped:0 overruns:0 frame:0
-              TX packets:205 errors:0 dropped:0 overruns:0 carrier:0
-              collisions:0 txqueuelen:0
-              RX bytes:2504 (2.5 KB)  TX bytes:32536 (32.5 KB)
-
-    veth3TOY0D Link encap:Ethernet  HWaddr fe:f5:9a:a6:c9:25
-              inet6 addr: fe80::fcf5:9aff:fea6:c925/64 Scope:Link
-              UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-              RX packets:6352989 errors:0 dropped:0 overruns:0 frame:0
-              TX packets:8389488 errors:0 dropped:0 overruns:0 carrier:0
-              collisions:0 txqueuelen:1000
-              RX bytes:1442535306 (1.4 GB)  TX bytes:5001986154 (5.0 GB)
+Might be enough, but to be sure, you should reboot.
 
 ### What to change when you log into the container
 The containers /etc/network/interfaces  looks like this..leave it with dhcp. It will get the static ip from the lxc config but get the dns server (192.168.1.200) from dhcp
-
 
     auto lo
     iface lo inet loopback
