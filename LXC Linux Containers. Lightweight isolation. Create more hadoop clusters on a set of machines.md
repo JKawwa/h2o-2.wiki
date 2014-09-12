@@ -53,53 +53,35 @@ I show all this, to show that it's robust even in a more complicated case.
           inet addr:192.168.0.34  Bcast:192.168.0.255  Mask:255.255.255.0
           inet6 addr: fe80::d63d:7eff:fe18:db22/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:72039 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:69758 errors:0 dropped:0 overruns:0 carrier:0
-          collisions:0 txqueuelen:0 
-          RX bytes:29389049 (29.3 MB)  TX bytes:7516679 (7.5 MB)
+    ...
 
     eth0  Link encap:Ethernet  HWaddr d4:3d:7e:18:db:22  
           inet6 addr: fe80::d63d:7eff:fe18:db22/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:72204 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:69793 errors:0 dropped:0 overruns:0 carrier:0
-          collisions:0 txqueuelen:1000 
-          RX bytes:30413439 (30.4 MB)  TX bytes:7547560 (7.5 MB)
+    ...
 
     lo    Link encap:Local Loopback  
           inet addr:127.0.0.1  Mask:255.0.0.0
           inet6 addr: ::1/128 Scope:Host
           UP LOOPBACK RUNNING  MTU:65536  Metric:1
-          RX packets:6365 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:6365 errors:0 dropped:0 overruns:0 carrier:0
-          collisions:0 txqueuelen:0 
-          RX bytes:389244 (389.2 KB)  TX bytes:389244 (389.2 KB)
+    ...
 
     lxcbr0 Link encap:Ethernet  HWaddr 2e:2c:9c:54:39:a3  
           inet addr:10.0.3.1  Bcast:10.0.3.255  Mask:255.255.255.0
           inet6 addr: fe80::2c2c:9cff:fe54:39a3/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:137 errors:0 dropped:0 overruns:0 carrier:0
-          collisions:0 txqueuelen:0 
-          RX bytes:0 (0.0 B)  TX bytes:23620 (23.6 KB)
+    ...
 
     tun0  Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  
           inet addr:192.168.1.226  P-t-P:192.168.1.226  Mask:255.255.255.255
           UP POINTOPOINT RUNNING NOARP MULTICAST  MTU:1412  Metric:1
-          RX packets:8066 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:8563 errors:0 dropped:0 overruns:0 carrier:0
-          collisions:0 txqueuelen:500 
-          RX bytes:1319129 (1.3 MB)  TX bytes:528695 (528.6 KB)
+    ...
 
 
     vethL7EZtF Link encap:Ethernet  HWaddr fa:8f:c0:f6:36:f7  
           inet6 addr: fe80::f88f:c0ff:fef6:36f7/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:26 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:40 errors:0 dropped:0 overruns:0 carrier:0
-          collisions:0 txqueuelen:1000 
-          RX bytes:2616 (2.6 KB)  TX bytes:6319 (6.3 KB)
+    ...
 
 ### In use on 171 thru 180
 Links are dropped in for additional research if curious. What is used is not exactly described at any site, so treat as research.
