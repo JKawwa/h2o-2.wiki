@@ -203,22 +203,28 @@ None of the above network lines should be in the cntr1 config. (it actually poin
 
 Host eth0 is changed to be a bridge. I had problems adding a separate bridge, requires NAT forwarding and maybe promiscious mode, which has performance issues? This seems robust (tried on both 12.04 LTS and hwe trusty (kernel 3.2 and 3.13)
 
-edit /etc/network/interfaces on host. Best to reboot after, but /etc/init.d/networking restart sometimes is enough.
+edit /etc/network/interfaces on host. Best to reboot after, but /etc/init.d/networking restart sometimes is enough. MAKE SURE THIS IS EXACTLY RIGHT (subsitute correct addresses for your machine) and bridge-utils is installed. Otherwise bridge_ports won't work, and you'll have no network access and need to plug in a console to fix! hard to do if remote and no IPMI!
 
+
+    auto lo
+    iface lo inet loopback
+
+    # double check that your device is eth0! it might be eth1, eth2 or eth3 due to renaming. Use ifconfig.
     auto eth0
     iface eth0 inet manual
 
     auto br0
     iface br0 inet static
+        # double check that your device is eth0! it might be eth1, eth2 or eth3 due to renaming
         bridge_ports eth0
         bridge_fd 0
         bridge_maxwait 0
         bridge_stp off
 
-        address 192.168.1.180
+        address 192.168.1.180 # change
         netmask 255.255.255.0
         network 192.168.1.0
-        broadcast 192.168.1.255
+        broadcast 192.168.1.255 # not needed? is it automatic from the address + netmask?
         gateway 192.168.1.1
         dns-nameservers 192.168.1.200
 
