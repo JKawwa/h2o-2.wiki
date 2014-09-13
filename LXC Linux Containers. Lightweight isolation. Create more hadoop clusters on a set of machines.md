@@ -14,10 +14,11 @@ LXC provides operating system-level virtualization through a virtual environment
 screens
 
     apt-get install byobu
+    # to run
     byobu
 
     apt-get install clusterssh
-
+    # to run
     clusterssh -o "-X" -l root 192.168.1.171 192.168.1.172 192.168.1.173 192.168.1.174 192.168.1.175 192.168.1.176 192.168.1.177 192.168.1.178 192.168.1.179 192.168.1.180
 
 I typically add -X for X windows stuff. so I can get X stuff back on my local machine if needed.
