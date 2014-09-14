@@ -1,3 +1,30 @@
+## New notes to be placed below
+
+LXC 8.0 allows 
+
+    lxc.network.ipv4.gateway = 172.16.0.1
+
+so you can specify the gateway.
+
+You can specify the broadcast if necessary on the same line as the ipv4
+
+    lxc.network.ipv4 = 172.16.2.112/16 172.16.2.255.255
+
+To make sure restarting networking in the container inits eth0 (or something else if you aren't using the default name)
+
+http://askubuntu.com/questions/277758/after-starting-a-particular-lxc-container-with-a-static-ip-no-default-gateway-r
+
+add
+
+    eth0=eth0
+
+to /run/networking/ifstate in the container
+
+
+## Overview
+
+
+
 http://en.wikipedia.org/wiki/LXC
 
 (This is the same as Docker technology)
@@ -296,4 +323,3 @@ To make a container autostart, you simply need to symlink its config file into t
     # with the new lxc, have to create the auto directory?
     mkdir /etc/lxc/auto
     ln -s /var/lib/lxc/cntr1/config /etc/lxc/auto/cntr1.conf
-
