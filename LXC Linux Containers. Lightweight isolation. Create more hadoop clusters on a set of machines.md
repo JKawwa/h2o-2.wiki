@@ -142,6 +142,7 @@ Removing existing lxcbr0 bridge (not critical)
 
     ip link set lxcbr0 down
     brctl delbr lxcbr0 
+    ifconfig
 
 Before booting a new kernel, you can check its configuration
 
