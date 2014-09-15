@@ -321,5 +321,5 @@ add
 
     eth0=eth0
 
-to /run/networking/ifstate in the container
+to /run/network/ifstate in the container
 
