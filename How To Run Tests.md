@@ -40,6 +40,7 @@ per http://www.webupd8.org/2012/01/install-oracle-java-jdk-7-in-ubuntu-via.html
     sudo apt-get update
     sudo apt-get install oracle-java7-installer
  
+
 on an LXC ubuntu install, you may need to do this to get the add-apt-repository command
 
     sudo apt-get install python-software-properties
@@ -602,3 +603,16 @@ Some of the *-recommended might not be needed. I installed in this order until i
     sudo apt-get install texlive-latex-recommended # yes
  
     sudo apt-get install texlive-generic-recommended # not needed
+
+make also requires these R packages. Best to use h2o/py/test_release/Rsetup.sh though
+
+    make build_rjar 1> target/logs/rjar_build.log
+    make -C R PROJECT_VERSION=2.7.0.99999 BUILD_NUMBER=99999 1> target/logs/r_build.log
+    Converting Rd files to LaTeX ...........
+
+    ERROR: dependencies ‘RCurl’, ‘rjson’, ‘statmod’ are not available for package ‘h2o’
+    * removing ‘/home/kevin/h2o/R/tmp_build/h2o’
+    tar (child): h2o_2.7.0.99999_R_x86_64-pc-linux-gnu.tar.gz: Cannot open: No such file or directory
+    tar (child): Error is not recoverable: exiting now
+ 
+ 
