@@ -43,6 +43,19 @@ on ubuntu, it might just be
     texlive-base
     texlive-fonts-extra
 
+I think it gets these 9 installed
+
+    ii  texlive-base                                2009-15                                 TeX Live: Essential programs and files
+    ii  texlive-binaries                            2009-11ubuntu2                          Binaries for TeX Live
+    ii  texlive-common                              2009-15                                 TeX Live: Base component
+    ii  texlive-doc-base                            2009-2                                  TeX Live: TeX Live documentation
+    ii  texlive-fonts-extra                         2009-10ubuntu1                          TeX Live: Extra fonts
+    ii  texlive-fonts-extra-doc                     2009-10ubuntu1                          TeX Live: Documentation files for texlive-fonts-extra
+    ii  texlive-latex-base                          2009-15                                 TeX Live: Basic LaTeX packages
+    ii  texlive-latex-base-doc                      2009-15                                 TeX Live: Documentation files for texlive-latex-base
+    ii  texlive-luatex                              2009-15                                 TeX Live: LuaTeX packages
+
+
 These were the prior 12 installed, I'm not sure which ones texlive-base cause to be installed
 
     dpkg -l | grep texlive
