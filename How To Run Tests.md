@@ -1,7 +1,9 @@
 ### things to add
 doing make
 
-    apt-get install python-sphinx sphinx-doc
+    apt-get install python-sphinx
+
+(sphinx-doc not required?)
 
 pdflatex?
 
