@@ -256,7 +256,7 @@ The containers /etc/network/interfaces  looks like this..leave it with dhcp. It 
 
 i sudo sh, use passwd to give root a password. 
 
-Install hava with ppa
+Install java with ppa
 per http://www.webupd8.org/2012/01/install-oracle-java-jdk-7-in-ubuntu-via.html
 
     sudo apt-get install python-software-properties
