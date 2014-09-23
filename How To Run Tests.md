@@ -1,6 +1,8 @@
-things to add
+### things to add
 doing make
+
 install python-sphinx sphinx-doc
+
 pdflatex?
 
 175 MB for this install
