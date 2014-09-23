@@ -171,6 +171,8 @@ could make it home3 and sit on home2 but that can be confusing and create hidden
 
 
 ### Cloning containers
+
+UPDATE: I'm having problems with the network config when I clone. I now copy the original config (cntr1/config) to the cloned (cntr2/config) and then edit it and s/cntr1/cntr2. The cloned config looks very different than the original. I suspect maybe with the latest lxc they have some issues? This hand copy/edit of the config seems to make the clone work. I sometimes have to also add the network stuff to /etc/network/interfaces inside the clone and stop/start. Not sure if I need that always, yet.
  
 For rapid provisioning, you may wish to customize a canonical container according to your needs and then make multiple copies of it. This can be done with the lxc-clone program. Given an existing container called C1, a new container called C2 can be created using
 
