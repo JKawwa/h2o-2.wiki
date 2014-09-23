@@ -43,7 +43,7 @@ on ubuntu, it might just be
     texlive-base
     texlive-fonts-extra
 
-I think it gets these 9 installed
+I think it gets these 9 installed. This might be the minimal set.
 
     ii  texlive-base                                2009-15                                 TeX Live: Essential programs and files
     ii  texlive-binaries                            2009-11ubuntu2                          Binaries for TeX Live
@@ -56,7 +56,7 @@ I think it gets these 9 installed
     ii  texlive-luatex                              2009-15                                 TeX Live: LuaTeX packages
 
 
-These were the prior 12 installed, I'm not sure which ones texlive-base cause to be installed
+I think it worked whne these were the prior 12 installed, I'm not sure which ones texlive-base cause to be installed
 
     dpkg -l | grep texlive
     ii  texlive-base                                2009-15                                             TeX Live:     Essential programs and files
