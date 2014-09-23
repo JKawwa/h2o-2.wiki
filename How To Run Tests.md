@@ -1,77 +1,3 @@
-### things to add
-doing make
-
-    apt-get install python-sphinx
-
-(sphinx-doc not required? see http://sphinx-doc.org/install.html )
-
-pdflatex?
-
-this is not enough
-
-    dpkg -l | grep texlive
-    ii  texlive-base                                2009-15                                 TeX Live: Essential  programs and files
-    ii  texlive-binaries                            2009-11ubuntu2                          Binaries for TeX Live
-    ii  texlive-common                              2009-15                                 TeX Live: Base component
-    ii  texlive-doc-base                            2009-2                                  TeX Live: TeX Live documentation
-    ii  texlive-latex-base                          2009-15                                 TeX Live: Basic LaTeX packages
-    ii  texlive-latex-base-doc                      2009-15                                 TeX Live: Documentation files for texlive-latex-base
-    ii  texlive-luatex                              2009-15                                 TeX Live: LuaTeX packages
-
-
-175 MB for this install
-
-    sudo apt-get install texlive-latex-base
-
-but that's not enough..you get
-
-    make -C R PROJECT_VERSION=2.7.0.99999 BUILD_NUMBER=99999 1> target/logs/r_build.log
-    Converting Rd files to LaTeX ...........
-    Error in texi2dvi(file = file, pdf = TRUE, clean = clean, quiet = quiet,  : 
-       unable to run 'pdflatex' on 'Rd2.tex'
-    Error in running tools::texi2pdf()
-    make[2]: [build_rh2o] Error 1 (ignored)
-    cp: cannot stat `h2o_package.pdf': No such file or directory
-
-texlive-fonts-extra is 106 MB
-this might be the needed package. make worked after I installed it
-
-(I compared one system that was working vs one that wasn't)
-
-on ubuntu, it might just be
-
-    texlive-base
-    texlive-fonts-extra
-
-I think it gets these 9 installed. This might be the minimal set.
-
-    ii  texlive-base                                2009-15                                 TeX Live: Essential programs and files
-    ii  texlive-binaries                            2009-11ubuntu2                          Binaries for TeX Live
-    ii  texlive-common                              2009-15                                 TeX Live: Base component
-    ii  texlive-doc-base                            2009-2                                  TeX Live: TeX Live documentation
-    ii  texlive-fonts-extra                         2009-10ubuntu1                          TeX Live: Extra fonts
-    ii  texlive-fonts-extra-doc                     2009-10ubuntu1                          TeX Live: Documentation files for texlive-fonts-extra
-    ii  texlive-latex-base                          2009-15                                 TeX Live: Basic LaTeX packages
-    ii  texlive-latex-base-doc                      2009-15                                 TeX Live: Documentation files for texlive-latex-base
-    ii  texlive-luatex                              2009-15                                 TeX Live: LuaTeX packages
-
-
-I think it worked when these were the prior 12 installed, I'm not sure which ones texlive-base cause to be installed
-
-    dpkg -l | grep texlive
-    ii  texlive-base                                2009-15                                             TeX Live:     Essential programs and files
-    ii  texlive-binaries                            2009-11ubuntu2                                      Binaries for TeX Live
-    ii  texlive-common                              2009-15                                             TeX Live: Base component
-    ii  texlive-doc-base                            2009-2                                              TeX Live: TeX Live documentation
-    ii  texlive-extra-utils                         2009-10ubuntu1                                      TeX Live: TeX auxiliary programs
-    ii  texlive-fonts-extra                         2009-10ubuntu1                                      TeX Live: Extra fonts
-    ii  texlive-fonts-recommended                   2009-15                                             TeX Live: Recommended fonts
-    ii  texlive-generic-recommended                 2009-15                                             TeX Live: Recommended generic package
-    ii  texlive-latex-base                          2009-15                                             TeX Live: Basic LaTeX packages
-    ii  texlive-latex-extra                         2009-10ubuntu1                                      TeX Live: LaTeX supplementary packages
-    ii  texlive-latex-recommended                   2009-15                                             TeX Live: LaTeX recommended packages
-    ii  texlive-pictures                            2009-15                                             TeX Live: Graphics packages and programs
-
 
 ### Assumption
 The assumption is you want to be able to run tests on your laptop. While you'll be able to do something with just 4GB dram, typically you'll want 16GB to run big RF tests. Since we chunk data at 1Mbyte boundaries, chunk boundaries are interesting, and we tend to run with larger datasets, and some bugs only show up with larger datasets.
@@ -592,3 +518,78 @@ The next step may need Python.h first, to do the psutil upgrade
 may need to make sure the python psutil is up to date
 
     sudo easy_install --upgrade psutil
+
+### things to add for errors during h2o make
+doing make
+
+    apt-get install python-sphinx
+
+(sphinx-doc not required? see http://sphinx-doc.org/install.html )
+
+pdflatex?
+
+this is not enough
+
+    dpkg -l | grep texlive
+    ii  texlive-base                                2009-15                                 TeX Live: Essential  programs and files
+    ii  texlive-binaries                            2009-11ubuntu2                          Binaries for TeX Live
+    ii  texlive-common                              2009-15                                 TeX Live: Base component
+    ii  texlive-doc-base                            2009-2                                  TeX Live: TeX Live documentation
+    ii  texlive-latex-base                          2009-15                                 TeX Live: Basic LaTeX packages
+    ii  texlive-latex-base-doc                      2009-15                                 TeX Live: Documentation files for texlive-latex-base
+    ii  texlive-luatex                              2009-15                                 TeX Live: LuaTeX packages
+
+
+175 MB for this install
+
+    sudo apt-get install texlive-latex-base
+
+but that's not enough..you get
+
+    make -C R PROJECT_VERSION=2.7.0.99999 BUILD_NUMBER=99999 1> target/logs/r_build.log
+    Converting Rd files to LaTeX ...........
+    Error in texi2dvi(file = file, pdf = TRUE, clean = clean, quiet = quiet,  : 
+       unable to run 'pdflatex' on 'Rd2.tex'
+    Error in running tools::texi2pdf()
+    make[2]: [build_rh2o] Error 1 (ignored)
+    cp: cannot stat `h2o_package.pdf': No such file or directory
+
+texlive-fonts-extra is 106 MB
+this might be the needed package. make worked after I installed it
+
+(I compared one system that was working vs one that wasn't)
+
+on ubuntu, it might just be
+
+    texlive-base
+    texlive-fonts-extra
+
+I think it gets these 9 installed. This might be the minimal set.
+
+    ii  texlive-base                                2009-15                                 TeX Live: Essential programs and files
+    ii  texlive-binaries                            2009-11ubuntu2                          Binaries for TeX Live
+    ii  texlive-common                              2009-15                                 TeX Live: Base component
+    ii  texlive-doc-base                            2009-2                                  TeX Live: TeX Live documentation
+    ii  texlive-fonts-extra                         2009-10ubuntu1                          TeX Live: Extra fonts
+    ii  texlive-fonts-extra-doc                     2009-10ubuntu1                          TeX Live: Documentation files for texlive-fonts-extra
+    ii  texlive-latex-base                          2009-15                                 TeX Live: Basic LaTeX packages
+    ii  texlive-latex-base-doc                      2009-15                                 TeX Live: Documentation files for texlive-latex-base
+    ii  texlive-luatex                              2009-15                                 TeX Live: LuaTeX packages
+
+
+I think it worked when these were the prior 12 installed, I'm not sure which ones texlive-base cause to be installed
+
+    dpkg -l | grep texlive
+    ii  texlive-base                                2009-15                                             TeX Live:     Essential programs and files
+    ii  texlive-binaries                            2009-11ubuntu2                                      Binaries for TeX Live
+    ii  texlive-common                              2009-15                                             TeX Live: Base component
+    ii  texlive-doc-base                            2009-2                                              TeX Live: TeX Live documentation
+    ii  texlive-extra-utils                         2009-10ubuntu1                                      TeX Live: TeX auxiliary programs
+    ii  texlive-fonts-extra                         2009-10ubuntu1                                      TeX Live: Extra fonts
+    ii  texlive-fonts-recommended                   2009-15                                             TeX Live: Recommended fonts
+    ii  texlive-generic-recommended                 2009-15                                             TeX Live: Recommended generic package
+    ii  texlive-latex-base                          2009-15                                             TeX Live: Basic LaTeX packages
+    ii  texlive-latex-extra                         2009-10ubuntu1                                      TeX Live: LaTeX supplementary packages
+    ii  texlive-latex-recommended                   2009-15                                             TeX Live: LaTeX recommended packages
+    ii  texlive-pictures                            2009-15                                             TeX Live: Graphics packages and programs
+
