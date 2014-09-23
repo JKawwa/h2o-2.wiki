@@ -596,9 +596,9 @@ Finally got make to work after installing these
 
 Some of the *-recommended might not be needed. I installed in this order until it worked
 
-    apt-get install texlive-base
-    apt-get install texlive-fonts-extra
-    apt-get install texlive-fonts-recommended
-    apt-get install texlive-generic-recommended
-    apt-get install texlive-latex-recommended
+    sudo apt-get install texlive-base # yes
+    sudo apt-get install texlive-fonts-extra # yes
+    sudo apt-get install texlive-fonts-recommended # yes
+    sudo apt-get install texlive-latex-recommended # yes
  
+    sudo apt-get install texlive-generic-recommended # not needed
