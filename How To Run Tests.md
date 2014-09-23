@@ -3,7 +3,7 @@ doing make
 
     apt-get install python-sphinx
 
-(sphinx-doc not required?)
+(sphinx-doc not required? see http://sphinx-doc.org/install.html )
 
 pdflatex?
 
