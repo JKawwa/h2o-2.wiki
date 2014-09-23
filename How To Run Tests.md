@@ -1,4 +1,3 @@
-
 ### Assumption
 The assumption is you want to be able to run tests on your laptop. While you'll be able to do something with just 4GB dram, typically you'll want 16GB to run big RF tests. Since we chunk data at 1Mbyte boundaries, chunk boundaries are interesting, and we tend to run with larger datasets, and some bugs only show up with larger datasets.
 
@@ -593,3 +592,13 @@ I think it worked when these were the prior 12 installed, I'm not sure which one
     ii  texlive-latex-recommended                   2009-15                                             TeX Live: LaTeX recommended packages
     ii  texlive-pictures                            2009-15                                             TeX Live: Graphics packages and programs
 
+Finally got make to work after installing these
+
+Some of the *-recommended might not be needed. I installed in this order until it worked
+
+    apt-get install texlive-base
+    apt-get install texlive-fonts-extra
+    apt-get install texlive-fonts-recommended
+    apt-get install texlive-generic-recommended
+    apt-get install texlive-latex-recommended
+ 
