@@ -30,17 +30,28 @@ on ubuntu, it might just be
 These were the prior 12 installed, I'm not sure which ones texlive-base cause to be installed
 ``
 dpkg -l | grep texlive
-ii  texlive-base                                2009-15                                             TeX Live: Essential programs and files
+ii  texlive-base                                2009-15                                             TeX Live:     
+Essential programs and files
 ii  texlive-binaries                            2009-11ubuntu2                                      Binaries for TeX Live
+
 ii  texlive-common                              2009-15                                             TeX Live: Base component
+
 ii  texlive-doc-base                            2009-2                                              TeX Live: TeX Live documentation
+
 ii  texlive-extra-utils                         2009-10ubuntu1                                      TeX Live: TeX auxiliary programs
+
 ii  texlive-fonts-extra                         2009-10ubuntu1                                      TeX Live: Extra fonts
+
 ii  texlive-fonts-recommended                   2009-15                                             TeX Live: Recommended fonts
+
 ii  texlive-generic-recommended                 2009-15                                             TeX Live: Recommended generic packages
+
 ii  texlive-latex-base                          2009-15                                             TeX Live: Basic LaTeX packages
+
 ii  texlive-latex-extra                         2009-10ubuntu1                                      TeX Live: LaTeX supplementary packages
+
 ii  texlive-latex-recommended                   2009-15                                             TeX Live: LaTeX recommended packages
+
 ii  texlive-pictures                            2009-15                                             TeX Live: Graphics packages and programs
 ``
 
