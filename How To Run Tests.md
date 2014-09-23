@@ -7,6 +7,18 @@ doing make
 
 pdflatex?
 
+this is not enough
+
+    dpkg -l | grep texlive
+    ii  texlive-base                                2009-15                                 TeX Live: Essential  programs and files
+    ii  texlive-binaries                            2009-11ubuntu2                          Binaries for TeX Live
+    ii  texlive-common                              2009-15                                 TeX Live: Base component
+    ii  texlive-doc-base                            2009-2                                  TeX Live: TeX Live documentation
+    ii  texlive-latex-base                          2009-15                                 TeX Live: Basic LaTeX packages
+    ii  texlive-latex-base-doc                      2009-15                                 TeX Live: Documentation files for texlive-latex-base
+    ii  texlive-luatex                              2009-15                                 TeX Live: LuaTeX packages
+
+
 175 MB for this install
 
     sudo apt-get install texlive-latex-base
