@@ -1,3 +1,21 @@
+things to add
+doing make
+install python-sphinx sphinx-doc
+pdflatex?
+
+# 175 MB
+sudo apt-get install texlive-latex-base
+
+make -C R PROJECT_VERSION=2.7.0.99999 BUILD_NUMBER=99999 1> target/logs/r_build.log
+Converting Rd files to LaTeX ...........
+Error in texi2dvi(file = file, pdf = TRUE, clean = clean, quiet = quiet,  : 
+  unable to run 'pdflatex' on 'Rd2.tex'
+Error in running tools::texi2pdf()
+make[2]: [build_rh2o] Error 1 (ignored)
+cp: cannot stat `h2o_package.pdf': No such file or directory
+
+
+
 ### Assumption
 The assumption is you want to be able to run tests on your laptop. While you'll be able to do something with just 4GB dram, typically you'll want 16GB to run big RF tests. Since we chunk data at 1Mbyte boundaries, chunk boundaries are interesting, and we tend to run with larger datasets, and some bugs only show up with larger datasets.
 
