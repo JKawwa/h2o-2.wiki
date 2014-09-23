@@ -33,7 +33,7 @@ but that's not enough..you get
     make[2]: [build_rh2o] Error 1 (ignored)
     cp: cannot stat `h2o_package.pdf': No such file or directory
 
-texlive-fonts-extra
+texlive-fonts-extra is 106 MB
 this might be the needed package. make worked after I installed it
 
 (I compared one system that was working vs one that wasn't)
