@@ -28,7 +28,7 @@ on ubuntu, it might just be
     texlive-fonts-extra
 
 These were the prior 12 installed, I'm not sure which ones texlive-base cause to be installed
-''
+``
 dpkg -l | grep texlive
 ii  texlive-base                                2009-15                                             TeX Live: Essential programs and files
 ii  texlive-binaries                            2009-11ubuntu2                                      Binaries for TeX Live
