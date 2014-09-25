@@ -236,7 +236,10 @@ edit /etc/network/interfaces on host. Best to reboot after, but /etc/init.d/netw
         gateway 192.168.1.1
         dns-nameservers 192.168.1.200
 
-Heads up: if you do this on your home machine, the network-manager won't be usable anymore, so you can't start vpn with it. I installed vpnc which is nice, and use vpnc-connect and vpnc-disconnect. So at home I can test LXC and still have a VPN connected, even though network-manager disables itself because it saw /etc/network/interfaces was in use (the default Ubuntu /etc/NetworkManager/NetworkManager.conf has managed=true)
+Heads up: if you do this on your home machine, the network-manager won't be usable anymore, so you can't start vpn with it. I installed vpnc which is nice, and use vpnc-connect and vpnc-disconnect. vpnc uses a config file, search for "vpnc package" on this page https://help.ubuntu.com/community/VPNClient
+for instructions (or google).
+
+So at home I can test LXC and still have a VPN connected, even though network-manager disables itself because it saw /etc/network/interfaces was in use (the default Ubuntu /etc/NetworkManager/NetworkManager.conf has managed=true)
 
 The 0xdata machines have static ips, and network-manager removed
 
