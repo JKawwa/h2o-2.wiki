@@ -281,6 +281,19 @@ I never use this console attach
 
     lxc-console -n cntr1
 
+### Oh! Big problem I've run into (I think it's a lxc bug)
+
+To make sure restarting networking in the container inits eth0 (or something else if you aren't using the default name)
+
+http://askubuntu.com/questions/277758/after-starting-a-particular-lxc-container-with-a-static-ip-no-default-gateway-r
+
+add
+
+    eth0=eth0
+
+to /run/network/ifstate in the container
+
+
 ### What to change when you log into the container
 The containers /etc/network/interfaces  looks like this..leave it with dhcp. It will get the static ip from the lxc config but get the dns server (192.168.1.200) from dhcp
 
@@ -308,17 +321,7 @@ Check the eth0 ip with ifconfig. Sometimes  I have to manually set the /etc/netw
 
 Then /etc/init.d/networking restart
 
-### Oh! Big problem I've run into (I think it's a lxc bug)
 
-To make sure restarting networking in the container inits eth0 (or something else if you aren't using the default name)
-
-http://askubuntu.com/questions/277758/after-starting-a-particular-lxc-container-with-a-static-ip-no-default-gateway-r
-
-add
-
-    eth0=eth0
-
-to /run/network/ifstate in the container
 
 make hostname unique. 
 
