@@ -18,6 +18,11 @@ http://containerops.org/2013/11/19/lxc-networking/
 more powerful use of lxc
 https://www.stgraber.org/2013/12/21/lxc-1-0-your-second-container/ 
 
+I'm going to try attaching raw disk devices for use in mapr. Not sure if it will work.
+like this (but with partition names)
+
+    sudo lxc-device add -n p1 /dev/ttyUSB0 /dev/ttyS0
+
 ### clusterssh and byobu are your friends..even more so with dual monitors!
 screens
 
