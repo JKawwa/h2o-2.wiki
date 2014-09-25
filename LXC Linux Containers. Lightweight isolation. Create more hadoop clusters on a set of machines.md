@@ -130,8 +130,14 @@ To check:
 Turn off the default NAT, since we're going to expose the IPs as public
 http://bj0z.wordpress.com/2011/08/19/howto-build-a-base-lxc-container-in-ubuntu-11-04/
 
-edit the file: /etc/default/lxc (update: apparently /etc/init/lxc-net.conf (what about /etc/default/lxc-net ??)  is now where to do the change? (with latest lxc from ppa) ..in any case change:
+edit these files: 
 
+    /etc/default/lxc 
+    # update: apparently these files arrived with latest lxc?
+    /etc/init/lxc-net.conf 
+    /etc/default/lxc-net 
+
+this line
     USE_LXC_BRIDGE="true" 
 
 to 
@@ -306,6 +312,11 @@ to /run/network/ifstate in the container
 
 
 ### What to change when you log into the container
+
+remove this line from the /etc/hosts
+
+    127.0.1.1 cntr1
+
 The containers /etc/network/interfaces  looks like this..leave it with dhcp. It will get the static ip from the lxc config but get the dns server (192.168.1.200) from dhcp
 
     auto lo
@@ -314,7 +325,7 @@ The containers /etc/network/interfaces  looks like this..leave it with dhcp. It 
     auto eth0
     iface eth0 inet manual
 
-Check the eth0 ip with ifconfig. Sometimes  I have to manually set the /etc/network/interfaces in the container for some reason. Like this:
+Check the eth0 ip with ifconfig. I have to manually set the /etc/network/interfaces in the container for some reason. It seems like it's the only reliable way to get static ips (regardless of the outside settings) and dns nameservers. Like this:
 
     auto lo
     iface lo inet loopback
