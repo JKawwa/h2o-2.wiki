@@ -326,9 +326,9 @@ The containers /etc/network/interfaces  looks like this..leave it with dhcp. It 
     iface lo inet loopback
 
     auto eth0
-    iface eth0 inet manual
+    iface eth0 inet dhcp
 
-Check the eth0 ip with ifconfig. I have to manually set the /etc/network/interfaces in the container for some reason. It seems like it's the only reliable way to get static ips (regardless of the outside settings) and dns nameservers. Like this:
+Check the eth0 ip with ifconfig. I have to manually set the /etc/network/interfaces in the container for some reason. Sometimes it seems like it's the only reliable way to get static ips (regardless of the outside settings) and dns nameservers. Like this:
 
     auto lo
     iface lo inet loopback
