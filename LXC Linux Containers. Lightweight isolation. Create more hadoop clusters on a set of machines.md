@@ -15,6 +15,9 @@ LXC provides operating system-level virtualization through a virtual environment
 some deeper stuff with vagrant I might explore
 http://containerops.org/2013/11/19/lxc-networking/
 
+more powerful use of lxc
+https://www.stgraber.org/2013/12/21/lxc-1-0-your-second-container/ 
+
 ### clusterssh and byobu are your friends..even more so with dual monitors!
 screens
 
@@ -122,7 +125,7 @@ To check:
 Turn off the default NAT, since we're going to expose the IPs as public
 http://bj0z.wordpress.com/2011/08/19/howto-build-a-base-lxc-container-in-ubuntu-11-04/
 
-edit the file: /etc/default/lxc (update: apparently /etc/init/lxc-net.conf now is where to do the change? (with latest lxc from ppa) ..in any case change:
+edit the file: /etc/default/lxc (update: apparently /etc/init/lxc-net.conf (what about /etc/default/lxc-net ??)  is now where to do the change? (with latest lxc from ppa) ..in any case change:
 
     USE_LXC_BRIDGE="true" 
 
