@@ -12,6 +12,9 @@ LXC combines cgroups and namespace support to provide an isolated environment fo
 
 LXC provides operating system-level virtualization through a virtual environment that has its own process and network space, instead of creating a full-fledged virtual machine. LXC relies on the Linux kernel cgroups functionality that was released in version 2.6.24. It also relies on other kinds of namespace-isolation functionality, which were developed and integrated into the mainline Linux kernel.
 
+some deeper stuff with vagrant I might explore
+http://containerops.org/2013/11/19/lxc-networking/
+
 ### clusterssh and byobu are your friends..even more so with dual monitors!
 screens
 
