@@ -211,6 +211,8 @@ Host eth0 is changed to be a bridge. I had problems adding a separate bridge, re
 
 edit /etc/network/interfaces on host. Best to reboot after, but /etc/init.d/networking restart sometimes is enough. MAKE SURE THIS IS EXACTLY RIGHT (subsitute correct addresses for your machine) and bridge-utils is installed. Otherwise bridge_ports won't work, and you'll have no network access and need to plug in a console to fix! hard to do if remote and no IPMI!
 
+    <on host>
+    sudo vi /etc/network/interfaces
 
     auto lo
     iface lo inet loopback
