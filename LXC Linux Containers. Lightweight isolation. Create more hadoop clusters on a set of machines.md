@@ -229,12 +229,14 @@ edit /etc/network/interfaces on host. Best to reboot after, but /etc/init.d/netw
         bridge_maxwait 0
         bridge_stp off
 
-        address 192.168.1.180 # change
-        netmask 255.255.255.0
-        network 192.168.1.0
-        broadcast 192.168.1.255 # not needed? is it automatic from the address + netmask?
-        gateway 192.168.1.1
-        dns-nameservers 192.168.1.200
+        address 172.16.2.180
+        # Note my network uses a supernetted netmask here. Adjust as necessary
+        netmask 255.255.0.0
+        # inline comments might break things. Don't do. These are not needed.
+        # network 172.16.0.0
+        # broadcast 172.16.255.255
+        gateway 172.16.0.1
+        dns-nameservers 172.16.0.200
 
 Heads up: if you do this on your home machine, the network-manager won't be usable anymore, so you can't start vpn with it. I installed vpnc which is nice, and use vpnc-connect and vpnc-disconnect. vpnc uses a config file, search for "vpnc package" on this page https://help.ubuntu.com/community/VPNClient
 for instructions (or google).
@@ -252,6 +254,33 @@ Some of that might be okay with default settings, but I include all for clarity.
 
 Might be enough, but to be sure, you should reboot.
 
+### LXC create/start/stop
+
+    lxc-create -n cntr1 -t ubuntu
+
+With the latest lxc stuff, you'll see error messages from some services being terminated. That's okay.
+
+    lxc-start -n cntr1
+
+output looks like. Because of dhcp delays? you might have to wait 30 secs to login
+
+    root@mr-0x5:/var/lib/lxc/cntr1# lxc-start -n cntr1
+    <4>init: hwclock main process (7) terminated with status 77
+    <4>init: ureadahead main process (8) terminated with status 5
+    <4>init: udev-fallback-graphics main process (53) terminated with status 1
+    <4>init: setvtrgb main process (71) terminated with status 1
+    <4>init: console-setup main process (100) terminated with status 1
+    <30>udevd[149]: starting version 175
+
+
+Stopping (this does clean stop. Kills if necessary. This is in the new lxc (you don't need the older twwo commands)
+
+    lxc-stop -n cntr1
+
+I never use this console attach
+
+    lxc-console -n cntr1
+
 ### What to change when you log into the container
 The containers /etc/network/interfaces  looks like this..leave it with dhcp. It will get the static ip from the lxc config but get the dns server (192.168.1.200) from dhcp
 
@@ -261,7 +290,35 @@ The containers /etc/network/interfaces  looks like this..leave it with dhcp. It 
     auto eth0
     iface eth0 inet manual
 
+Check the eth0 ip with ifconfig. Sometimes  I have to manually set the /etc/network/interfaces in the container for some reason. Like this:
+
+    auto lo
+    iface lo inet loopback
+
+    auto eth0
+    iface eth0 inet static
+        address 172.16.2.110 # change
+        # Note my network uses a supernetted netmask here. Adjust as necessary
+        netmask 255.255.0.0
+        # inline comments might break things. don't do that. These are unneeded.
+        # network 172.16.2.0 
+        # broadcast 172.16.255.255
+        gateway 172.16.0.1
+        dns-nameservers 192.168.0.200
+
+Then /etc/init.d/networking restart
+
+
 i sudo sh, use passwd to give root a password. 
+
+    apt-get install vim
+
+edit ~/.vimrc
+
+    :set expandtab
+    au BufEnter * set tabstop=4 shiftwidth=4
+    au BufEnter *.java set tabstop=2 shiftwidth=2
+
 
 Install java with ppa
 per http://www.webupd8.org/2012/01/install-oracle-java-jdk-7-in-ubuntu-via.html
@@ -276,21 +333,11 @@ htop
 
     apt-get install htop
 
-### LXC create/start/stop
 
-    lxc-create -n cntr1 -t ubuntu
-
-    lxc-start -n cntr1
-
-    lxc-stop -n cntr1
-
-I never use this console attach
-
-    lxc-console -n cntr1
 
 ### LXC web panel (I don't use)
 
-open broswer
+open browser
 
 http://localhost:5000
 username :  admin
