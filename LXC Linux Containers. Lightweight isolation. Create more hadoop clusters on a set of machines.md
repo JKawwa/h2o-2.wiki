@@ -51,6 +51,7 @@ so
     mr-0x1-cntr1
 
 is on
+
     mr-0x1
 
 ### ifconfig afterwards
@@ -138,6 +139,7 @@ edit these files:
     /etc/default/lxc-net 
 
 this line
+
     USE_LXC_BRIDGE="true" 
 
 to 
