@@ -110,7 +110,8 @@ This PPA contains backports of stable version of LXC for all supported Ubuntu re
 http://sylvain.fankhauser.name/setting-up-lxc-containers-in-30-minutes-debian-wheezy.html
 
 as root:
-
+ 
+    apt-get update
     add-apt-repository ppa:ubuntu-lxc/stable
     apt-get update
     apt-get upgrade
