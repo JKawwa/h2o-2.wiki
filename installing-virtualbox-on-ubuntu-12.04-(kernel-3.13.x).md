@@ -22,7 +22,7 @@ After adding the repository url, the next step is to import the keys.
 
     wget -q http://download.virtualbox.org/virtualbox/debian/oracle_vbox.asc -O- | sudo apt-key add -
 
-    Update the apt cache and install
+### Update the apt cache and install
 
 ### Install the package
 Now the repository is fully setup, so move ahead to installing the package.
