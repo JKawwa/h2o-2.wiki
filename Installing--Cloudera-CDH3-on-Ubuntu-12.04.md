@@ -1,3 +1,7 @@
+this info may be old, since cm4 maybe supported cdh3 more directly at some point. In any case cdh3 is deprecated.
+
+-------------------------
+
 Can't seem to select packages any more with cm4
 can't keep it from trying to install hue-common which depends on python2.6
 which it doesn't want to install because of ubuntu-desktop ?
