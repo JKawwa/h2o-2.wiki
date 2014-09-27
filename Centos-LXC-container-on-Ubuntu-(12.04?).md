@@ -1,4 +1,3 @@
-
 http://www.boynux.com/lxc-centos-container-in-ubuntu/
 http://www.bonusbits.com/main/HowTo:Setup_CentOS_LXC_Container_on_Ubuntu
 http://en.community.dell.com/techcenter/os-applications/w/wiki/7440.lxc-containers-in-ubuntu-server-14-04-lts-part-2
@@ -6,6 +5,17 @@ http://en.community.dell.com/techcenter/os-applications/w/wiki/7440.lxc-containe
 Install Yum and Dependencies
 
         sudo apt-get install librpm2 librpmbuild2 librpmio2 librpmsign0 libsqlite0 python-rpm python-sqlite python-sqlitecachec python-support python-urlgrabber rpm rpm-common rpm2cpio yum debootstrap bridge-utils
+
+UPDATE...the lxc-centos stuff below didn't work
+with the latest lxc-templates from the lxc ppa I have, the -t centos worked.
+
+I installed the above to ubuntu first, maybe that was necessary. maybe not, but it didn't hurt.
+
+
+        lxc-create -n centos1 -t centos
+  
+
+-------------------------------------------------------------------------------------
 
 Download lxc-centos template
 
