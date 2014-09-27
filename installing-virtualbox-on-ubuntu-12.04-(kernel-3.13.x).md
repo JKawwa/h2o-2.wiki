@@ -16,6 +16,10 @@ http://download.virtualbox.org/virtualbox/4.3.16/virtualbox-4.3_4.3.16-95972~Ubu
 ### Add the repo
     sudo apt-add-repository 'deb http://download.virtualbox.org/virtualbox/debian precise contrib' -y
 
+they don't provide the source, so to avoid errors on the source during apt-get update, 
+https://www.virtualbox.org/ticket/10560
+remove the 'deb-src' line from your /etc/apt/sources.list. 
+
 ### Import the key
 
 After adding the repository url, the next step is to import the keys.
