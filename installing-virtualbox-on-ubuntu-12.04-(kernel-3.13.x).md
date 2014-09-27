@@ -33,3 +33,4 @@ Now the repository is fully setup, so move ahead to installing the package.
     sudo apt-get update
     sudo apt-get install virtualbox-4.3
 
+http://extr3metech.wordpress.com/2012/10/25/centos-6-3-installation-in-virtual-box-with-screenshots/
