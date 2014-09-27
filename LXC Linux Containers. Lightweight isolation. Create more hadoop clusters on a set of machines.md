@@ -172,7 +172,7 @@ Before booting a new kernel, you can check its configuration
 
 https://help.ubuntu.com/12.04/serverguide/lxc.html
 
-I have /home2 on 171-175 and /home3 on 176-180 partitioned for use by lxc
+I have /home2 on 171-175 and /home3 on 176-180 and 181-190 partitioned for use by lxc
 It's just normal filesystem so visible from the host. It's not like the hidden mapr partitions.
 
 I replace the normal lxc directories with symbolic links:
