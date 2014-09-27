@@ -1,6 +1,7 @@
 Instructions for Mapr
 
-# THIS PAGE IS OBSOLETE
+Mapr has a new one-step installer for mapr 3.1.1
+some of this info is still useful, but it hasn't been updated in a while.
 
 ### How do I launch H2O on Mapr?
 
