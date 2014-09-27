@@ -24,7 +24,6 @@ After adding the repository url, the next step is to import the keys.
 
 ### Update the apt cache and install
 
-### Install the package
 Now the repository is fully setup, so move ahead to installing the package.
 
     sudo apt-get update
