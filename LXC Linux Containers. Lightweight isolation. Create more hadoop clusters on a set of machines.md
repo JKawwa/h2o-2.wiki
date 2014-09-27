@@ -190,16 +190,9 @@ could make it home3 and sit on home2 but that can be confusing and create hidden
     sudo ln -s /$NEWDIR/lxccache /var/cache/lxc
 
 
-### Cloning containers
 
-UPDATE: I'm having problems with the network config when I clone. I now copy the original config (cntr1/config) to the cloned (cntr2/config) and then edit it and s/cntr1/cntr2. The cloned config looks very different than the original. I suspect maybe with the latest lxc they have some issues? This hand copy/edit of the config seems to make the clone work. I sometimes have to also add the network stuff to /etc/network/interfaces inside the clone and stop/start. Not sure if I need that always, yet.
  
-For rapid provisioning, you may wish to customize a canonical container according to your needs and then make multiple copies of it. This can be done with the lxc-clone program. Given an existing container called C1, a new container called C2 can be created using
-
-    # but I have to hardwire the IP's correctly? and hostname maybe
-    sudo lxc-clone -o C1 -n C2
-
-    # lxc-include used for having separate file for network configuration. means easier copying/cloning
+### Creating containers
 
 My current setup only requires /etc/hostname to be changed (because it wants to be globally unique) and the my_cntr1_network file to be modified with ip/mac info. The mac info is randomly generated on a lxc-create, and should use that on into the my_cntr1_network (cut it out)
 
@@ -300,8 +293,16 @@ Stopping (this does clean stop. Kills if necessary. This is in the new lxc (you 
 I never use this console attach
 
     lxc-console -n cntr1
+### Cloning containers
 
-### Oh! Big problem I've run into (I think it's a lxc bug)
+UPDATE: I'm having problems with the network config when I clone. I now copy the original config (cntr1/config) to the cloned (cntr2/config) and then edit it and s/cntr1/cntr2. The cloned config looks very different than the original. I suspect maybe with the latest lxc they have some issues? This hand copy/edit of the config seems to make the clone work. I sometimes have to also add the network stuff to /etc/network/interfaces inside the clone and stop/start. Not sure if I need that always, yet.
+ 
+For rapid provisioning, you may wish to customize a canonical container according to your needs and then make multiple copies of it. This can be done with the lxc-clone program. Given an existing container called C1, a new container called C2 can be created using
+
+    # but I have to hardwire the IP's correctly? and hostname maybe
+    sudo lxc-clone -o C1 -n C2
+
+### Oh! problem I've run into ..maybe not real? the file may be auto-recreated.
 
 To make sure restarting networking in the container inits eth0 (or something else if you aren't using the default name)
 
