@@ -1,0 +1,32 @@
+I have the latest hwe, trusty backport of 3.13.x on mr-0xd1 through mr-0xd10
+going to install virtualbox. 
+
+This documents the process/issues.
+
+http://www.binarytides.com/install-virtualbox-4-3-ubuntu/
+
+4.3 is the latest?
+
+http://www.oracle.com/technetwork/server-storage/virtualbox/downloads/index.html
+
+For precise, this is the deb, although it's better to get it thru apt-get (below
+http://download.virtualbox.org/virtualbox/4.3.16/virtualbox-4.3_4.3.16-95972~Ubuntu~precise_amd64.deb
+ 
+
+### Add the repo
+    sudo apt-add-repository 'deb http://download.virtualbox.org/virtualbox/debian precise contrib' -y
+
+### Import the key
+
+After adding the repository url, the next step is to import the keys.
+
+    wget -q http://download.virtualbox.org/virtualbox/debian/oracle_vbox.asc -O- | sudo apt-key add -
+
+    Update the apt cache and install
+
+### Install the package
+Now the repository is fully setup, so move ahead to installing the package.
+
+    sudo apt-get update
+    sudo apt-get install virtualbox-4.3
+
