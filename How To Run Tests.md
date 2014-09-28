@@ -615,4 +615,17 @@ make also requires these R packages. Best to use h2o/py/test_release/Rsetup.sh t
     tar (child): h2o_2.7.0.99999_R_x86_64-pc-linux-gnu.tar.gz: Cannot open: No such file or directory
     tar (child): Error is not recoverable: exiting now
  
+
+### Bower (makefile)
+
+sudo apt-get install nodejs
+
+
+sudo apt-get install npm
+
+
+sudo npm install bower -g
+
+
+
  
