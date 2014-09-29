@@ -43,6 +43,9 @@ They recommend Ubuntu Server..but I'm trying Ubuntu Desktop
     sudo apt-add-repository ppa:maas-maintainers/stable
     sudo apt-add-repository ppa:cloud-installer/ppa
 
+or cloud-installer experimental
+    sudo apt-add-repository ppa:cloud-installer/experimental
+ 
 I had to update the /etc/apt/sources.list.d/cloudera-installer-ppa-precise.list
 to point to the trusty repos. Hopefully they'll work? I have the trusty backport to 12.04 (hwe) so I have the 3.13 kernel even though it's 12.04
 I modified to this:
@@ -101,3 +104,39 @@ To uninstall and cleanup your system run the following
 
     sudo cloud-install -u
 
+### kvm support within a lxc container?
+
+Adam says:
+Create the necessary character files for kvm support within lxc via mknod, also persist them through reboots.
+(translated to my cntr1)
+
+do this on the host or rc.local in the container
+
+cat <<-EOF | sudo tee /var/lib/lxc/cntr1/rootfs/etc/rc.local
+#!/bin/sh
+mkdir -p /dev/net || true
+mknod /dev/kvm c 10 232
+mknod /dev/net/tun c 10 200
+exit 0
+EOF
+
+Just to give a more visual representation of the setup:
+LXC's within LXC?
+
+install this in the container
+
+    apt-get install -qyf libvirt-bin uvtool uvtool-libvirt software-properties-common
+
+ubuntu user should be group libvirtd
+
+    usermod -a -G libvirtd ubuntu
+
+    Baremetal Machine
+    - LXC Container
+      - Runs juju bootstrap agent
+      - KVM (machine 1)
+        - Houses a bunch of LXC's for the openstack services
+      - KVM (machine 2)
+        - Houses nova-compute
+      - KVM (machine 3)
+        - Houses quantum-gateway
