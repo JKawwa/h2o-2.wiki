@@ -1,6 +1,32 @@
 Cribbing my notes from the ubuntu-cloud-installer pages. Please forgive. Check, for instance, 
 http://ubuntu-cloud-installer.readthedocs.org/en/latest/multi-installer.guide.html
 
+### Take snapshot of a container
+
+It’s also possible to take snapshot of a container. To take snapshot of the container ubuntu01, enter the following command:
+
+    lxc-stop -n ubuntu01
+    lxc-snapshot -n ubuntu01
+
+Sample output:
+
+    lxc-snapshot -n ubuntu01
+    lxc_container: Snapshot of directory-backed container requested.
+    lxc_container: Making a copy-clone.  If you do want snapshots, then
+    lxc_container: please create an aufs or overlayfs clone first, snapshot that
+   lxc_container: and keep the original container pristine.
+
+The snapshots will be stored in /var/lib/lxcsnaps/ directory of your original host computer.
+
+    ls /var/lib/lxcsnaps/
+    ubuntu01
+
+Restoring Snapshots
+
+To restore a container from the snapshot, use the following command.
+
+    lxc-snapshot -n ubuntu01 -r snap0
+
 ### install juju
 using mr-0x9-cntr1
 
@@ -69,6 +95,7 @@ So will see if this works. If not, may switch to a machine with the 3.13 kernel
 The installer should be run as a non-root user
 
     adduser kevin
+    su - kevin
     sudo cloud-install
 
 ah. wants python3
