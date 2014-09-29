@@ -1,5 +1,24 @@
-Cribbing my notes from the ubuntu-cloud-installer pages. Please forgive. Check, for instance, 
+Cribbing my notes from the ubuntu-cloud-installer pages. Please forgive. 
+
+Check, for instance, 
 http://ubuntu-cloud-installer.readthedocs.org/en/latest/multi-installer.guide.html
+
+This method requires ubuntu 14.04 (trusty) so am trying to do that with a container on 12.04 (precise)
+
+
+I have some LXC containers with both kernel 3.2 and kernel 3.13 underneath (both ubuntu 12.04 but the 3.13 is the hwe update)
+
+Apparently I can create a container with a specify trusty release. even on the 3.2 kernel and it thinks it's ubuntu 14.04
+
+And I didn't know you can snapshot containers. Maybe useful for debug.
+
+
+
+### create ubuntu 14.04 container
+
+    # to make a trusty ubuntu
+    sudo lxc-create -t download -n trusty1 -- --dist ubuntu --release trusty --arch amd64
+
 
 ### Take snapshot of a container
 
@@ -11,10 +30,8 @@ It’s also possible to take snapshot of a container. To take snapshot of the co
 Sample output:
 
     lxc-snapshot -n ubuntu01
-    lxc_container: Snapshot of directory-backed container requested.
-    lxc_container: Making a copy-clone.  If you do want snapshots, then
-    lxc_container: please create an aufs or overlayfs clone first, snapshot that
-   lxc_container: and keep the original container pristine.
+        Snapshot of directory-backed container requested.
+        Making a copy-clone.  If you do want snapshots, then please create an aufs or overlayfs clone first, snapshot that lxc_container: and keep the original container pristine.
 
 The snapshots will be stored in /var/lib/lxcsnaps/ directory of your original host computer.
 
@@ -26,6 +43,8 @@ Restoring Snapshots
 To restore a container from the snapshot, use the following command.
 
     lxc-snapshot -n ubuntu01 -r snap0
+
+
 
 ### install juju
 using mr-0x9-cntr1
