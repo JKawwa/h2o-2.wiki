@@ -97,6 +97,11 @@ To set your installed python as default, run the below commands one by one (You 
     rm /usr/local/bin/python  
     ln -s /usr/local/bin/python3.4 /usr/local/bin/python
 
+or maybe /usr/bin
+
+    rm /usr/bin/python  
+    ln -s /usr/bin/python3.4 /usr/bin/python
+
 ### Setting a password
 
 When asked to set the openstack password it should be noted that this password is used throughout all openstack related services (ie Horizon login password). The only service that does not use this password is juju-gui.
