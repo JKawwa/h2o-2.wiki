@@ -44,6 +44,7 @@ They recommend Ubuntu Server..but I'm trying Ubuntu Desktop
     sudo apt-add-repository ppa:cloud-installer/ppa
 
 or cloud-installer experimental
+
     sudo apt-add-repository ppa:cloud-installer/experimental
  
 I had to update the /etc/apt/sources.list.d/cloudera-installer-ppa-precise.list
@@ -112,13 +113,13 @@ Create the necessary character files for kvm support within lxc via mknod, also 
 
 do this on the host or rc.local in the container
 
-cat <<-EOF | sudo tee /var/lib/lxc/cntr1/rootfs/etc/rc.local
-#!/bin/sh
-mkdir -p /dev/net || true
-mknod /dev/kvm c 10 232
-mknod /dev/net/tun c 10 200
-exit 0
-EOF
+    cat <<-EOF | sudo tee /var/lib/lxc/cntr1/rootfs/etc/rc.local
+    #!/bin/sh
+    mkdir -p /dev/net || true
+    mknod /dev/kvm c 10 232
+    mknod /dev/net/tun c 10 200
+    exit 0
+    EOF
 
 Just to give a more visual representation of the setup:
 LXC's within LXC?
