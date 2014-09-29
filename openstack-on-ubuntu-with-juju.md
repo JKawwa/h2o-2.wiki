@@ -1,4 +1,3 @@
-
 ### install juju
 https://juju.ubuntu.com/install/
 
@@ -6,7 +5,7 @@ https://juju.ubuntu.com/install/
     sudo add-apt-repository ppa:juju/stable
     sudo apt-get update && sudo apt-get install juju-core
 
-# alternatives: juju-deployer, devstack
+### alternatives: juju-deployer, devstack
 http://astokes.org/ubuntu-openstack-installer/
 
 Requirements
