@@ -223,12 +223,10 @@ or (change subsequent names to trusty1 if this container is used)
     # up should be last 
     lxc.network.flags = up
 
-then add this to cntr1/config (remember you have the latest lxc installed via ppa, to use lxc-include)
-    
-    lxc-include = /var/lib/lxc/my_cntr1_network
-
-None of the above network lines should be in the cntr1 config. (it actually points  to a common config with a lxc-include too! (if you did lxc-create after you installed the latest lxc)
-
+WRONG: then add this to cntr1/config (remember you have the latest lxc installed via ppa, to use lxc-include)
+MAJOR ERROR: there is already a lxc-include in the config. You can't have 2. So have to paste the lines in the config. Save in /var/lib/lxc/my_cntr1_network for reference.
+ 
+ 
 Host eth0 is changed to be a bridge. I had problems adding a separate bridge, requires NAT forwarding and maybe promiscious mode, which has performance issues? This seems robust (tried on both 12.04 LTS and hwe trusty (kernel 3.2 and 3.13)
 
 edit /etc/network/interfaces on host. Best to reboot after, but /etc/init.d/networking restart sometimes is enough. MAKE SURE THIS IS EXACTLY RIGHT (subsitute correct addresses for your machine) and bridge-utils is installed. Otherwise bridge_ports won't work, and you'll have no network access and need to plug in a console to fix! hard to do if remote and no IPMI!
