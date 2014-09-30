@@ -223,9 +223,12 @@ or (change subsequent names to trusty1 if this container is used)
     # up should be last 
     lxc.network.flags = up
 
-WRONG: then add this to cntr1/config (remember you have the latest lxc installed via ppa, to use lxc-include)
-MAJOR ERROR: there is already a lxc-include in the config. You can't have 2. So have to paste the lines in the config. Save in /var/lib/lxc/my_cntr1_network for reference.
+Then add this to cntr1/config (remember you have the latest lxc installed via ppa, to use lxc.include)
  
+ 
+    lxc.include = /var/lib/lxc/my_cntr1_network
+
+Don't say lxc-include in error. No error detecting, it will just be ignored.
  
 Host eth0 is changed to be a bridge. I had problems adding a separate bridge, requires NAT forwarding and maybe promiscious mode, which has performance issues? This seems robust (tried on both 12.04 LTS and hwe trusty (kernel 3.2 and 3.13)
 
