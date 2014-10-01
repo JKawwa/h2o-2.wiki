@@ -353,7 +353,7 @@ Check the eth0 ip with ifconfig. I have to manually set the /etc/network/interfa
         # network 172.16.2.0 
         # broadcast 172.16.255.255
         gateway 172.16.0.1
-        dns-nameservers 192.168.0.200
+        dns-nameservers 172.16.0.200
 
 Then /etc/init.d/networking restart
 
