@@ -117,7 +117,7 @@ The installer should be run as a non-root user
     su - kevin
     sudo cloud-install
 
-ah. wants python3
+ah. wants python3 and python > 2.7. No way around this. have to install ubuntu 14.04 in my container. kernel is 3.13 from trusty, so that's good..
 The following packages have unmet dependencies:
 
      cloud-installer : Depends: python3-maasclient but it is not going to be installed
