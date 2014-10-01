@@ -379,7 +379,11 @@ edit ~/.vimrc
 Install java with ppa
 per http://www.webupd8.org/2012/01/install-oracle-java-jdk-7-in-ubuntu-via.html
 
-    sudo apt-get install python-software-properties
+ubuntu 12.04?
+    sudo apt-get install python-software-properties 
+ubuntu 14.04
+    sudo apt-get install software-properties-common
+
     sudo add-apt-repository ppa:webupd8team/java
     sudo apt-get update
     sudo apt-get install oracle-java7-installer
