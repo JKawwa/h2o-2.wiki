@@ -194,3 +194,23 @@ ubuntu user should be group libvirtd
         - Houses nova-compute
       - KVM (machine 3)
         - Houses quantum-gateway
+
+### Decided to enable the dns (also to switch to lxcbr0 instead of br0 for the container to host)
+  
+
+Uncomment this line /etc/default/lxc-net
+
+    #LXC_DHCP_CONFILE=/etc/lxc/dnsmasq.conf
+
+stop all containers, restart lxc-net:
+
+    service lxc-net restart
+
+Configure ip addresses in /etc/lxc/dnsmasq.conf
+
+    dhcp-host={NAME},10.0.3.2
+
+where {NAME} is the name of your LXC container:
+
+    /var/lib/lxc/{NAME}
+
