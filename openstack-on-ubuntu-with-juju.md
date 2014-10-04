@@ -112,18 +112,16 @@ So will see if this works. If not, may switch to a machine with the 3.13 kernel
 I went back to having the default use of lxcbr0 in the container, and whatever dhcp it uses for the local network. Openstack seems to want dchp and a local network by default. It actually tries to modify the host /etc/network/interfaces if you say you want things visible when you get to that prompt. Don't do for now..just assume we want a openstack that only sees itself and is bridged thru the host with lxcbr0
 
 #### Check the container ifconfig and whether you can ping out beforehand
-root@trusty1:~# ping mr-0x1
-PING mr-0x1 (172.16.2.171) 56(84) bytes of data.
-64 bytes from mr-0x1.0xdata.loc (172.16.2.171): icmp_seq=1 ttl=63 time=16.0 ms
-64 bytes from mr-0x1.0xdata.loc (172.16.2.171): icmp_seq=2 ttl=63 time=140 ms
-64 bytes from mr-0x1.0xdata.loc (172.16.2.171): icmp_seq=3 ttl=63 time=69.0 ms
-64 bytes from mr-0x1.0xdata.loc (172.16.2.171): icmp_seq=4 ttl=63 time=103 ms
-^C
---- mr-0x1 ping statistics ---
-4 packets transmitted, 4 received, 0% packet loss, time 3004ms
-rtt min/avg/max/mdev = 16.046/82.311/140.489/45.846 ms
-root@trusty1:~# ifconfig
-eth0      Link encap:Ethernet  HWaddr 00:16:3e:9a:1c:d0  
+
+    root@trusty1:~# ping mr-0x1
+    PING mr-0x1 (172.16.2.171) 56(84) bytes of data.
+    64 bytes from mr-0x1.0xdata.loc (172.16.2.171): icmp_seq=1 ttl=63 time=16.0 ms
+    64 bytes from mr-0x1.0xdata.loc (172.16.2.171): icmp_seq=2 ttl=63 time=140 ms
+    64 bytes from mr-0x1.0xdata.loc (172.16.2.171): icmp_seq=3 ttl=63 time=69.0 ms
+    64 bytes from mr-0x1.0xdata.loc (172.16.2.171): icmp_seq=4 ttl=63 time=103 ms
+ 
+    root@trusty1:~# ifconfig
+    eth0  Link encap:Ethernet  HWaddr 00:16:3e:9a:1c:d0  
           inet addr:10.0.3.68  Bcast:10.0.3.255  Mask:255.255.255.0
           inet6 addr: fe80::216:3eff:fe9a:1cd0/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
@@ -132,7 +130,7 @@ eth0      Link encap:Ethernet  HWaddr 00:16:3e:9a:1c:d0
           collisions:0 txqueuelen:1000 
           RX bytes:29246567 (29.2 MB)  TX bytes:786539 (786.5 KB)
 
-lo        Link encap:Local Loopback  
+    lo    Link encap:Local Loopback  
           inet addr:127.0.0.1  Mask:255.0.0.0
           inet6 addr: ::1/128 Scope:Host
           UP LOOPBACK RUNNING  MTU:65536  Metric:1
@@ -140,6 +138,46 @@ lo        Link encap:Local Loopback
           TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:0 
 
+### kvm support within a lxc container?
+
+This is needed to get the openstack install inside the container.
+Note we're just editting (adding) to the rc.local for the container. Can do this manually (which is probably safer for not corrupting any current contents)
+
+Adam says:
+Create the necessary character files for kvm support within lxc via mknod, also persist them through reboots.
+(translated to my cntr1)
+
+do this on the host or rc.local in the container
+Use the right container name if not trusty1
+
+    cat <<-EOF | sudo tee /var/lib/lxc/trusty1/rootfs/etc/rc.local
+    #!/bin/sh
+    mkdir -p /dev/net || true
+    mknod /dev/kvm c 10 232
+    mknod /dev/net/tun c 10 200
+    exit 0
+    EOF
+
+Just to give a more visual representation of the setup:
+LXC's within LXC?
+
+install this in the container
+
+    apt-get install -qyf libvirt-bin uvtool uvtool-libvirt software-properties-common
+
+ubuntu user should be group libvirtd
+
+    usermod -a -G libvirtd ubuntu
+
+    Baremetal Machine
+    - LXC Container
+      - Runs juju bootstrap agent
+      - KVM (machine 1)
+        - Houses a bunch of LXC's for the openstack services
+      - KVM (machine 2)
+        - Houses nova-compute
+      - KVM (machine 3)
+        - Houses quantum-gateway
 
 ##### install
 
@@ -188,52 +226,13 @@ or maybe /usr/bin
 
 When asked to set the openstack password it should be noted that this password is used throughout all openstack related services (ie Horizon login password). The only service that does not use this password is juju-gui.
 
+
 ### Uninstall
 
 To uninstall and cleanup your system run the following
 
     sudo cloud-install -u
 
-### kvm support within a lxc container?
-
-This is needed to get the openstack install inside the container.
-Note we're just editting (adding) to the rc.local for the container. Can do this manually (which is probably safer for not corrupting any current contents)
-
-Adam says:
-Create the necessary character files for kvm support within lxc via mknod, also persist them through reboots.
-(translated to my cntr1)
-
-do this on the host or rc.local in the container
-Use the right container name if not trusty1
-
-    cat <<-EOF | sudo tee /var/lib/lxc/trusty1/rootfs/etc/rc.local
-    #!/bin/sh
-    mkdir -p /dev/net || true
-    mknod /dev/kvm c 10 232
-    mknod /dev/net/tun c 10 200
-    exit 0
-    EOF
-
-Just to give a more visual representation of the setup:
-LXC's within LXC?
-
-install this in the container
-
-    apt-get install -qyf libvirt-bin uvtool uvtool-libvirt software-properties-common
-
-ubuntu user should be group libvirtd
-
-    usermod -a -G libvirtd ubuntu
-
-    Baremetal Machine
-    - LXC Container
-      - Runs juju bootstrap agent
-      - KVM (machine 1)
-        - Houses a bunch of LXC's for the openstack services
-      - KVM (machine 2)
-        - Houses nova-compute
-      - KVM (machine 3)
-        - Houses quantum-gateway
 
 ### Decided to enable the dns (also to switch to lxcbr0 instead of br0 for the container to host)
   
