@@ -185,7 +185,7 @@ LXC's within LXC?
 ##### install
 
     sudo apt-get update
-    sud apt-get install cloud-installer
+    sudo apt-get install cloud-installer
 
 The installer should be run as a non-root user
 
