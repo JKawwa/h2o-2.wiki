@@ -117,6 +117,7 @@ The installer should be run as a non-root user
     su - kevin
     sudo cloud-install
 
+### Ignore this section. Was trying to hack python3/2.7 on a 12.04 system. Don't do. Just get 14.04 on the container
 ah. wants python3 and python > 2.7. No way around this. have to install ubuntu 14.04 in my container. kernel is 3.13 from trusty, so that's good..
 The following packages have unmet dependencies:
 
@@ -148,7 +149,7 @@ or maybe /usr/bin
     rm /usr/bin/python  
     ln -s /usr/bin/python3.4 /usr/bin/python
 
-### Setting a password
+### Setting a openstack password
 
 When asked to set the openstack password it should be noted that this password is used throughout all openstack related services (ie Horizon login password). The only service that does not use this password is juju-gui.
 
