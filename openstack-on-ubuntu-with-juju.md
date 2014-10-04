@@ -158,16 +158,19 @@ Use the right container name if not trusty1
     exit 0
     EOF
 
-Just to give a more visual representation of the setup:
-LXC's within LXC?
+
 
 install this in the container
 
     apt-get install -qyf libvirt-bin uvtool uvtool-libvirt software-properties-common
 
-ubuntu user should be group libvirtd
+users should be group libvirtd
 
     usermod -a -G libvirtd ubuntu
+    usermod -a -G libvirtd kevin
+
+Just to give a more visual representation of the setup:
+LXC's within LXC?
 
     Baremetal Machine
     - LXC Container
@@ -252,4 +255,3 @@ Configure ip addresses in /etc/lxc/dnsmasq.conf
 where {NAME} is the name of your LXC container:
 
     /var/lib/lxc/{NAME}
-
