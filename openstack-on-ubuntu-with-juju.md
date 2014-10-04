@@ -161,13 +161,17 @@ To uninstall and cleanup your system run the following
 
 ### kvm support within a lxc container?
 
+This is needed to get the openstack install inside the container.
+Note we're just editting (adding) to the rc.local for the container. Can do this manually (which is probably safer for not corrupting any current contents)
+
 Adam says:
 Create the necessary character files for kvm support within lxc via mknod, also persist them through reboots.
 (translated to my cntr1)
 
 do this on the host or rc.local in the container
+Use the right container name if not trusty1
 
-    cat <<-EOF | sudo tee /var/lib/lxc/cntr1/rootfs/etc/rc.local
+    cat <<-EOF | sudo tee /var/lib/lxc/trusty1/rootfs/etc/rc.local
     #!/bin/sh
     mkdir -p /dev/net || true
     mknod /dev/kvm c 10 232
