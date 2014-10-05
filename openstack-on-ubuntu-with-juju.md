@@ -274,7 +274,7 @@ here's another interesting bridge that was created in my container
           RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
 
 
-My host seems to listening for the 10.0.3.x dns. Also another 10.0.4.x dnsmasq seems visible there?
+My host seems to listening for the 10.0.3.x dns. Also another 10.0.4.x dnsmasq seems visible there? That might be from inside the container
 
     125       1817  0.0  0.0  25976  1008 ?        S    10:11   0:00 dnsmasq -u lxc-dnsmasq --strict-order --bind-interfaces --pid-file=/run/lxc/dnsmasq.pid --conf-file=/etc/lxc/dnsmasq.conf --listen-address 10.0.3.1 --dhcp-range 10.0.3.2,10.0.3.254 --dhcp-lease-max=253 --dhcp-no-override --except-interface=lo --interface=lxcbr0 --dhcp-leasefile=/var/lib/misc/dnsmasq.lxcbr0.leases --dhcp-authoritative
 
