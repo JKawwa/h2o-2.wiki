@@ -295,7 +295,7 @@ need to enable root login to the container /etc/sshd*
 ubuntu 14.04 has more restrictive default
 
 /etc/ssh/sshd_config:
-j
+
     PermitRootLogin without-password
 
 change to
