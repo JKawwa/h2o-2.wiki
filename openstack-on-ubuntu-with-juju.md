@@ -159,7 +159,9 @@ Use the right container name if not trusty1
     exit 0
     EOF
 
+in the container, this should now work
 
+    sudo kvm-ok
 
 install this in the container
 
@@ -379,18 +381,15 @@ I'll use kevin. I added libvirtd group above to kevin and ubuntu
 
 ### Another paper (nice with pictures). This might help before I do cloud-install in the container.
 
-For me, all this is within a LXC container..i.e. LXC within LXC
+For me, all this is within a LXC container..i.e. LXCs within my trusty1 LXC
 
 https://insights.ubuntu.com/wp-content/uploads/Using_Juju_Local_Provider_KVM_and_LXC_Ubuntu_1404LTS.pdf
-Using Juju with a Local Provider with 
-KVM and LXC in Ubuntu 14.04 LTS
+Using Juju with a Local Provider with  KVM and LXC in Ubuntu 14.04 LTS
 A Dell and Canonical Technical White Paper
 Mark Wenning
 Canonical Field Engineer 
 Jose De la Rosa
 Dell Software Engineer
-### Other possibilities
-https://juju.ubuntu.com/docs/config-LXC.html
 
 ##### KVM
 The first step is to install virtualization packages:
@@ -399,8 +398,7 @@ The first step is to install virtualization packages:
 
 
 virt-manager and qemu-system are nice if you want to watch the VMs be created as the juju charms 
-are brought up.
-After installing KVM, it is a good idea to reboot your system.
+are brought up. After installing KVM, it is a good idea to reboot your system (container)
 
 ##### Juju
 
@@ -416,16 +414,47 @@ As of this writing, the “stock” Trusty install will install juju 1.18.1. In 
 Juju plug-ins are a set of scripts that add functionality to Juju. Though optional, they make it much 
 easier to debug and observe what is going on. Fetch the plug-in source:
 
+    su - kevin
     cd ~/.
     sudo apt-get install git
     git clone https://github.com/juju/plugins.git ~/.juju-plugins
 
 Update your system path so that juju can find the new scripts:
+(why not bashrc. decided to use .bashrc instead)
 
     echo 'PATH=$PATH:$HOME/.juju-plugins' >> ~/.bash_profile
     source ~/.bash_profile
 
+##### juju help plugins
 You can run “juju help plugins” to see the new plugin commands.
+ 
+    $ juju help plugins
+    ERROR 'juju-pdb --description': exit status 2
+    ERROR 'juju-get-filter --description': exit status 1
+    ERROR 'juju-run --description': exit status 2
+    ERROR 'juju-backup --description': exit status 255
+
+    Juju Plugins
+
+    Plugins are implemented as stand-alone executable files somewhere in the user's PATH.
+    The executable command must be of the format juju-<plugin name>.
+
+    backup      error occurred running 'juju-backup --description'
+    bundle      Tools for managing bundles
+    charm       Tools for authoring and maintaining charms
+    clean       Destroy environment and clean any remaining files
+    debug       Resolve a unit and immediately launch debug hooks
+    get-filter  error occurred running 'juju-get-filter --description'
+    git-charm   Clone and keep up-to-date a git repository containing a Juju charm for easy source managing.
+    kill        Destroy a juju object and reap the environment.
+    metadata    tools for generating and validating image and tools metadata
+    pdb         error occurred running 'juju-pdb --description'
+    pprint      Collapsed, pretty version of juju status
+    quickstart  set up a Juju environment (including the GUI) in very few steps
+    restore     Restore a backup made with juju backup
+    run         error occurred running 'juju-run --description'
+    setall      Set a configuration option across all services
+    test        Execute a charms functional tests
 
 ##### Spectating
 
@@ -438,3 +467,6 @@ creates and starts them.
 
 Once juju-gui is up, you can also log into that service and see the charms and relationships as 
 they are created.
+
+### Other possibilities
+https://juju.ubuntu.com/docs/config-LXC.html
