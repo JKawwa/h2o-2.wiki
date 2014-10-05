@@ -255,3 +255,127 @@ Configure ip addresses in /etc/lxc/dnsmasq.conf
 where {NAME} is the name of your LXC container:
 
     /var/lib/lxc/{NAME}
+
+Seems like my container with lxcbr0 to host is using 10.0.3.x addresses, but the dnsmasq that's now running uses 10.0.4.x addresses
+
+
+    lxc-dns+   667  0.0  0.0  28208   964 ?        S    18:42   0:00 dnsmasq -u lxc-dnsmasq --strict-order --bind-interfaces --pid-file=/run/lxc/dnsmasq.pid --conf-file= --listen-address 10.0.4.1 --dhcp-range 10.0.4.2,10.0.4.254 --dhcp-lease-max=253 --dhcp-no-override --except-interface=lo --interface=lxcbr0 --dhcp-leasefile=/var/lib/misc/dnsmasq.lxcbr0.leases --dhcp-authoritative
+
+    libvirt+   798  0.0  0.0  28208   968 ?        S    18:42   0:00 /usr/sbin/dnsmasq --conf-file=/var/lib/libvirt/dnsmasq/default.conf
+
+
+
+This lxcbr0 is running in my container
+
+     lxcbr0    Link encap:Ethernet  HWaddr de:05:37:ad:a7:ce  
+          inet addr:10.0.4.1  Bcast:10.0.4.255  Mask:255.255.255.0
+          inet6 addr: fe80::dc05:37ff:fead:a7ce/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:37 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0 
+          RX bytes:0 (0.0 B)  TX bytes:6606 (6.6 KB)
+
+
+My container uses this
+
+    eth0  Link encap:Ethernet  HWaddr 00:16:3e:9a:1c:d0  
+          inet addr:10.0.3.2  Bcast:10.0.3.255  Mask:255.255.255.0
+          inet6 addr: fe80::216:3eff:fe9a:1cd0/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:597 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:436 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:695543 (695.5 KB)  TX bytes:50776 (50.7 KB)
+
+here's another interesting bridge that was created in my container
+
+
+    virbr0    Link encap:Ethernet  HWaddr 02:39:0a:23:7d:23  
+          inet addr:192.168.122.1  Bcast:192.168.122.255  Mask:255.255.255.0
+          UP BROADCAST MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0 
+          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+
+
+My host seems to listening for the 10.0.3.x dns. Also another 10.0.4.x dnsmasq seems visible there?
+
+    125       1817  0.0  0.0  25976  1008 ?        S    10:11   0:00 dnsmasq -u lxc-dnsmasq --strict-order --bind-interfaces --pid-file=/run/lxc/dnsmasq.pid --conf-file=/etc/lxc/dnsmasq.conf --listen-address 10.0.3.1 --dhcp-range 10.0.3.2,10.0.3.254 --dhcp-lease-max=253 --dhcp-no-override --except-interface=lo --interface=lxcbr0 --dhcp-leasefile=/var/lib/misc/dnsmasq.lxcbr0.leases --dhcp-authoritative
+
+    usbmux   13480  0.0  0.0  28208   964 ?        S    11:42   0:00 dnsmasq -u lxc-dnsmasq --strict-order --bind-interfaces --pid-file=/run/lxc/dnsmasq.pid --conf-file= --listen-address 10.0.4.1 --dhcp-range 10.0.4.2,10.0.4.254 --dhcp-lease-max=253 --dhcp-no-override --except-interface=lo --interface=lxcbr0 --dhcp-leasefile=/var/lib/misc/dnsmasq.lxcbr0.leases --dhcp-authoritative
+
+    avahi    13694  0.0  0.0  28208   968 ?        S    11:42   0:00 /usr/sbin/dnsmasq --conf-file=/var/lib/libvirt/dnsmasq/default.conf
+
+
+He says
+
+    The floating IP’s are automatically configured based on your current network. On the nova-cloud-installer machine we place a script in /tmp/nova-controller-setup.sh which defines the networks used in Openstack. If your IP’s differ from what your network device uses then you’ll want to manually create your networks in neutron.
+
+Trying ssh into 10.0.3.1 (host) and 10.0.4.1 (container) to see where they go.
+e
+need to say okay for authorized keys
+need to enable root login to the container /etc/sshd*
+
+ubuntu 14.04 has more restrictive default
+
+/etc/ssh/sshd_config:
+j
+    PermitRootLogin without-password
+
+change to
+
+    PermitRootLogin yes
+
+then
+
+    service ssh restart
+
+Probably want to exchange keys for passwordless ssh? (in the container)
+    
+    ssh-keygen
+<lots of enters>
+
+    ssh-copy-id -i ~/.ssh/id_rsa.pub 10.0.3.1
+    ssh-copy-id -i ~/.ssh/id_rsa.pub 10.0.4.1
+
+
+Then test that it worked.
+
+hmm..what about this guy
+    virbr0    Link encap:Ethernet  HWaddr 02:39:0a:23:7d:23  
+          inet addr:192.168.122.1  Bcast:192.168.122.255  Mask:255.255.255.0
+
+he's there
+
+    ping 192.168.122.1
+    PING 192.168.122.1 (192.168.122.1) 56(84) bytes of data.
+    64 bytes from 192.168.122.1: icmp_seq=1 ttl=64 time=0.045 ms
+
+ssh to him too for good measure
+
+
+    ssh 192.168.122.1
+    The authenticity of host '192.168.122.1 (192.168.122.1)' can't be established.
+    ECDSA key fingerprint is be:c8:55:bf:48:93:07:13:b5:61:dc:d8:24:87:21:d1.
+    Are you sure you want to continue connecting (yes/no)? yes
+    Warning: Permanently added '192.168.122.1' (ECDSA) to the list of known hosts.
+    Welcome to Ubuntu 14.04.1 LTS (GNU/Linux 3.13.0-36-generic x86_64)
+ 
+(I removed the experimental cloud-installer from  /etc/apt/sources.list.d just have the stable one)
+
+now sudo cloud-install
+Doesn't like me as root (/var/log/cloud-install.log)
+I'll use kevin. I added libvirtd group above to kevin and ubuntu
+
+    2014-10-05 19:22:13 + sudo -H -u root juju bootstrap
+    2014-10-05 19:22:14 WARNING unused config option: "tools-dir" -> ""
+    2014-10-05 19:22:14 uploading tools for series [precise trusty]
+    2014-10-05 19:22:17 WARNING unused config option: "tools-dir" ->     "/root/.juju/local/storage/tools/releases"
+    2014-10-05 19:22:17 Bootstrap failed, destroying environment
+    2014-10-05 19:22:17 ERROR bootstrapping a local environment must not be done as root
+
+
+### Other possibilities
+https://juju.ubuntu.com/docs/config-LXC.html
