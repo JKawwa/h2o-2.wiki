@@ -145,7 +145,7 @@ Use the right container name if not trusty1
     exit 0
     EOF
 
-in the container, this should now work
+in the container, this should now work (after container reboot and install of cloud-installer)
 
     sudo kvm-ok
 
