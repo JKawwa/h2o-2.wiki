@@ -149,6 +149,9 @@ in the container, this should now work (after container reboot and install of cl
 
     sudo kvm-ok
 
+You can google search about ubuntu kvm support (kernel hardware virtualization)
+http://www.howtogeek.com/117635/how-to-install-kvm-and-create-virtual-machines-on-ubuntu/
+
 install this in the container
 
     apt-get install -qyf libvirt-bin uvtool uvtool-libvirt software-properties-common
@@ -429,12 +432,13 @@ You can run “juju help plugins” to see the new plugin commands.
 
 ##### Spectating
 
-Start up a second terminal and run “watch juju status” to watch as the charms and machines 
-get created and started. For a more concise status (only showing the services), run “watch 
-juju pprint”.
+Start up a second terminal and run “watch juju status” to watch as the charms and machines get created and started. For a more concise status (only showing the services), run “watch juju pprint”.
 
 Run “virt-manager” to bring up the VM manager GUI. This will show the KVM sessions as juju 
-creates and starts them.
+creates and starts them. (oddly, ubuntu 14.04 will just say "can't find" if you don't install it first)
+
+    sudo apt-get install virt-manager
+    sudo virt-manager
 
 Once juju-gui is up, you can also log into that service and see the charms and relationships as 
 they are created.
