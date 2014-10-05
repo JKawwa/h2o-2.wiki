@@ -1,4 +1,5 @@
 Cribbing my notes from the ubuntu-cloud-installer pages. Please forgive. 
+This is all work in progress, and I'm not successful yet. Will update to be a good recipe once I get there.
 
 Check, for instance, 
 http://ubuntu-cloud-installer.readthedocs.org/en/latest/multi-installer.guide.html
@@ -314,7 +315,7 @@ He says
     The floating IP’s are automatically configured based on your current network. On the nova-cloud-installer machine we place a script in /tmp/nova-controller-setup.sh which defines the networks used in Openstack. If your IP’s differ from what your network device uses then you’ll want to manually create your networks in neutron.
 
 Trying ssh into 10.0.3.1 (host) and 10.0.4.1 (container) to see where they go.
-e
+
 need to say okay for authorized keys
 need to enable root login to the container /etc/sshd*
 
@@ -376,6 +377,64 @@ I'll use kevin. I added libvirtd group above to kevin and ubuntu
     2014-10-05 19:22:17 Bootstrap failed, destroying environment
     2014-10-05 19:22:17 ERROR bootstrapping a local environment must not be done as root
 
+### Another paper (nice with pictures). This might help before I do cloud-install in the container.
 
+For me, all this is within a LXC container..i.e. LXC within LXC
+
+https://insights.ubuntu.com/wp-content/uploads/Using_Juju_Local_Provider_KVM_and_LXC_Ubuntu_1404LTS.pdf
+Using Juju with a Local Provider with 
+KVM and LXC in Ubuntu 14.04 LTS
+A Dell and Canonical Technical White Paper
+Mark Wenning
+Canonical Field Engineer 
+Jose De la Rosa
+Dell Software Engineer
 ### Other possibilities
 https://juju.ubuntu.com/docs/config-LXC.html
+
+##### KVM
+The first step is to install virtualization packages:
+
+    sudo apt-get install qemu-kvm libvirt-bin ubuntu-vm-builder bridge-utils  virt-manager qemu-system
+
+
+virt-manager and qemu-system are nice if you want to watch the VMs be created as the juju charms 
+are brought up.
+After installing KVM, it is a good idea to reboot your system.
+
+##### Juju
+
+As of this writing, the “stock” Trusty install will install juju 1.18.1. In order to use some of the “advanced”  features here, we will need at least juju 1.18.3. Therefore, we must install from the juju “stable” PPA  (Personal Package Archive):
+    
+    sudo add-apt-repository ppa:juju/stable  
+
+    sudo apt-get update
+    sudo apt-get install juju-core charm-tools juju-local juju-quickstart
+    sudo apt-get install uvtool-libvirt uvtool
+
+##### Juju plug-ins
+Juju plug-ins are a set of scripts that add functionality to Juju. Though optional, they make it much 
+easier to debug and observe what is going on. Fetch the plug-in source:
+
+    cd ~/.
+    sudo apt-get install git
+    git clone https://github.com/juju/plugins.git ~/.juju-plugins
+
+Update your system path so that juju can find the new scripts:
+
+    echo 'PATH=$PATH:$HOME/.juju-plugins' >> ~/.bash_profile
+    source ~/.bash_profile
+
+You can run “juju help plugins” to see the new plugin commands.
+
+##### Spectating
+
+Start up a second terminal and run “watch juju status” to watch as the charms and machines 
+get created and started. For a more concise status (only showing the services), run “watch 
+juju pprint”.
+
+Run “virt-manager” to bring up the VM manager GUI. This will show the KVM sessions as juju 
+creates and starts them.
+
+Once juju-gui is up, you can also log into that service and see the charms and relationships as 
+they are created.
