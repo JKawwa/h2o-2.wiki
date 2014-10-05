@@ -375,6 +375,13 @@ edit ~/.vimrc
     au BufEnter * set tabstop=4 shiftwidth=4
     au BufEnter *.java set tabstop=2 shiftwidth=2
 
+set timezone with
+
+    sudo dpkg-reconfigure tzdata
+
+Can install ntp if you want
+
+    apt-get install ntp
 
 Install java with ppa
 per http://www.webupd8.org/2012/01/install-oracle-java-jdk-7-in-ubuntu-via.html
