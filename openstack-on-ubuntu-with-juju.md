@@ -1,3 +1,8 @@
+UPDATE: I've switched to using the exact recipe on 
+http://astokes.org/containerize-jujus-local-provider/
+
+ignore this page
+
 Cribbing my notes from the ubuntu-cloud-installer pages. Please forgive. 
 This is all work in progress, and I'm not successful yet. Will update to be a good recipe once I get there.
 
@@ -129,6 +134,23 @@ I went back to having the default use of lxcbr0 in the container, and whatever d
 
 This is needed to get the openstack install inside the container.
 Note we're just editting (adding) to the rc.local for the container. Can do this manually (which is probably safer for not corrupting any current contents)
+
+Adam says:
+http://astokes.org/containerize-jujus-local-provider/
+
+I didn't do this before. My container was with lxcbr0 on 10.0.3.1
+
+    Update the container’s lxcbr0 to be on its own network:
+
+    ubuntu@fluffy:~$ cat <<-EOF | sudo tee /var/lib/lxc/joojoo/rootfs/etc/default/lxc-net
+    USE_LXC_BRIDGE="true"
+    LXC_BRIDGE="lxcbr0"
+    LXC_ADDR="10.0.4.1"
+    LXC_NETMASK="255.255.255.0"
+    LXC_NETWORK="10.0.4.0/24"
+    LXC_DHCP_RANGE="10.0.4.2,10.0.4.254"
+    LXC_DHCP_MAX="253"
+    EOF
 
 Adam says:
 Create the necessary character files for kvm support within lxc via mknod, also persist them through reboots.
