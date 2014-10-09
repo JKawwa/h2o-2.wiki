@@ -22,7 +22,26 @@ I'm going to try attaching raw disk devices for use in mapr. Not sure if it will
 like this (but with partition names)
 
 container has to be running
-    sudo lxc-device -n p1 add /dev/ttyUSB0 /dev/ttyS0
+
+    sudo lxc-device -n p1 add /dev/sdb5 /dev/sdb5
+
+
+Didn't seem to work with mapr? libvirt means a disk attach rather than a device attach
+
+This page seems to show a method with mounts thru fstab
+http://it.randomthemes.com/2012/07/16/how-to-mount-disk-to-lxc-container/
+
+but we need it to be a block device..from
+http://s3hh.wordpress.com/2012/10/22/easily-making-a-blockdev-available-to-a-container/
+
+Easily making a blockdev available to a container
+Posted on October 22, 2012 by s3hh
+
+Often it would be nice to mount an existing (lvm) block device into a container. For instance, to emulate an Amazon ec2 environment, I’d like to have /dev/vdb or /dev/xvdb as a block device.
+
+But he says lxc-device now should work?
+
+
 
 ### clusterssh and byobu are your friends..even more so with dual monitors!
 screens
