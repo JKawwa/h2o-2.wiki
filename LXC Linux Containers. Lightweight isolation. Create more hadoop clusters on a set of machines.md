@@ -21,7 +21,8 @@ https://www.stgraber.org/2013/12/21/lxc-1-0-your-second-container/
 I'm going to try attaching raw disk devices for use in mapr. Not sure if it will work.
 like this (but with partition names)
 
-    sudo lxc-device add -n p1 /dev/ttyUSB0 /dev/ttyS0
+container has to be running
+    sudo lxc-device -n p1 add /dev/ttyUSB0 /dev/ttyS0
 
 ### clusterssh and byobu are your friends..even more so with dual monitors!
 screens
