@@ -380,6 +380,16 @@ set timezone with
 
     sudo dpkg-reconfigure tzdata
 
+or command line only (PST)
+
+    echo "America/Los_Angeles" | sudo tee /etc/timezone
+    sudo dpkg-reconfigure --frontend noninteractive tzdata
+
+gives
+    Current default time zone: 'America/Los_Angeles'
+    Local time is now:      Wed Oct  8 21:18:11 PDT 2014.
+    Universal Time is now:  Thu Oct  9 04:18:11 UTC 2014.
+
 Can install ntp if you want
 
     apt-get install ntp
@@ -388,11 +398,11 @@ Install java with ppa
 per http://www.webupd8.org/2012/01/install-oracle-java-jdk-7-in-ubuntu-via.html
 
 ubuntu 12.04?
-
+    apt-get update
     sudo apt-get install python-software-properties 
 
 ubuntu 14.04
-
+    apt-get update
     sudo apt-get install software-properties-common
 
     sudo add-apt-repository ppa:webupd8team/java
