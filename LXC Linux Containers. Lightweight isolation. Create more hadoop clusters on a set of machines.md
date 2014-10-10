@@ -23,7 +23,12 @@ like this (but with partition names)
 
 container has to be running
 
+    sudo lxc-device -n p1 add /dev/sdb /dev/sdb
     sudo lxc-device -n p1 add /dev/sdb5 /dev/sdb5
+    sudo lxc-device -n p1 add /dev/sdb6 /dev/sdb6
+    sudo lxc-device -n p1 add /dev/sdb7 /dev/sdb7
+
+gparted seems them if I do the above, but can't seem to find a superblock?
 
 https://github.com/lxc/lxc/blob/master/src/lxc/lxc-device
 
