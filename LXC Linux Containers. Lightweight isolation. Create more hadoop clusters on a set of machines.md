@@ -379,7 +379,7 @@ Check the eth0 ip with ifconfig. I have to manually set the /etc/network/interfa
         # Note my network uses a supernetted netmask here. Adjust as necessary
         netmask 255.255.0.0
         # inline comments might break things. don't do that. These are unneeded.
-        # network 172.16.2.0 
+        # network 172.16.0.0 
         # broadcast 172.16.255.255
         gateway 172.16.0.1
         dns-nameservers 172.16.0.200
