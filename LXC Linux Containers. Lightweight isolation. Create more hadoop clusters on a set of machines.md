@@ -478,4 +478,34 @@ You can specify the broadcast if necessary on the same line as the ipv4
 
     lxc.network.ipv4 = 172.16.2.112/16 172.16.2.255.255
 
+### From Gionn ...solving nfs mount issues
+https://gist.github.com/gionn/7585324
+How to enable bind mount inside lxc container
+
+When mount is returning:
+
+STDERR: mount: block device /srv/database-data/postgres is write-protected, mounting read-only
+mount: cannot mount block device /srv/database-data/postgres read-only
+and dmesg shows:
+
+    [ 6944.194280] type=1400 audit(1385049795.420:32): apparmor="DENIED" operation="mount" info="failed type  match" error=-13 parent=6631 profile="lxc-container-default" name="/var/lib/postgresql/9.1/main/" pid=6632 comm="mount" srcname="/srv/database-data/postgres/" flags="rw, bind"
+
+
+AppArmor is blocking mount -o bind inside the LXC container.
+
+To enable id add in /etc/apparmor.d/lxc/lxc-default:
+
+    profile lxc-container-default flags=(attach_disconnected,mediate_deleted) {
+    ...
+        mount options=(rw, bind),
+    ...
+
+Reload apparmor:
+
+    # /etc/init.d/apparmor reload
+
+ 
+To ensure read-only mounts work, you'll want mount options to be:
+
+    mount options=(rw, bind, ro),
 
