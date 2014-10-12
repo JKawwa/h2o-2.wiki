@@ -70,7 +70,9 @@ To activate nvm, you need to source it from your bash shell. the install above s
 
     chmod +x ~/.nvm/nvm.sh
  
-check your .bashrc for this. It might be in your .profile. Or you may have been prompted to add yourself. .profile is probably best. Just have it in one place
+check your .bashrc for this. It might be in your .profile. If so, cut it out into your .bashrc
+Or you may have been prompted to add yourself. 
+I seem to have a problem with .profile not being used when I "bash"..
 
     export NVM_DIR="/home/kevin/.nvm"
     [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"  # This loads nvm
@@ -79,7 +81,12 @@ check your .bashrc for this. It might be in your .profile. Or you may have been 
 
 Get the changes to shell
 
-    source .bashrc (or source .profile ..or just bash a new shell)
+    bash # best to do this for test rather than sourcing something
+    nvm --version
+
+Also try what happens when you do this (to make sure you have the .profile vs .bashrc sorted out)
+
+    su - $USER
     nvm --version
 
 See all the versions
@@ -100,7 +107,14 @@ double check it's getting it from your local dir like we expect
 
 This should have installed npm also
 
-    npm
+    npm --version
+
+I've installed this on all nodes also
+    apt-get install nodejs nodejs-dev
+
+
+other node things seem to be rubygems.. may appear on machines in /usr/bin/nodeattr
+not related to nodejs?
 
 #####Troubleshooting
 
@@ -108,8 +122,28 @@ When you don't have all dependencies installed you can not compile/install node.
 
     rm -rf ~/.nvm/
 
+### Installing bower on ubuntu, if you need it. (shouldn't ?)
+Bower manages javascript dependencies?
+
+    sudo npm install -g bower
+
+### alternative for nodejs install/upgrade for ubuntu
+Maybe this ppa is best for ubuntu for installing nodejs and keeping it up to date with apt-get upgrade. I did this (not sure how my local/bin copy got affected)
+
+    # current release
+    sudo add-apt-repository ppa:chris-lea/node.js 
+    sudo apt-get update
+    sudo apt-get -y install nodejs
+
+    # development release
+    sudo add-apt-repository ppa:chris-lea/node.js-devel
+    sudo apt-get update
+    sudo apt-get -y install nodejs
+
+Check npm version afterwards, 
 
 ### Install  a 64-bit python 2.7 (**don't** on Centos: see separate wiki page)
+
 This is only needed on machines that initiate tests. If you're doing multi-machine testing, you don't need python on all the target machines. (No python is executed on target machines in a cloud).
 
 I don't think we need 64-bit python it's good to be aligned to everything else.
@@ -123,22 +157,26 @@ from https://www.digitalocean.com/community/tutorials/how-to-install-node-js-wit
 
 Nvm is great and makes switching between node versions easy and convenient. However, there's one caveat. If you type:
 
-which node
-you will see something interesting. Nvm installs node.js inside your user's home directory. This is fine for development, but if you want to actually host node applications, you don't want to install the latest new version of node via nvm and discover that you've inadvertently caused your production node app (which can be incompatible with the latest node.js) to stop working. It's best to install one copy of node globally so that other users can access it, and use nvm to switch between your development versions.
+    which node
+
+you will see Nvm installs node.js inside your user's home directory. 
+
+This is fine for development, but if you want to actually host node applications, you don't want to install the latest new version of node via nvm and discover that you've inadvertently caused your production node app (which can be incompatible with the latest node.js) to stop working. It's best to install one copy of node globally so that other users can access it, and use nvm to switch between your development versions.
 
 To do this, run the following command (entering your user's password at the prompt):
 
-n=$(which node);n=${n%/bin/node}; chmod -R 755 $n/bin/*; sudo cp -r $n/{bin,lib,share} /usr/local
+    n=$(which node);n=${n%/bin/node}; chmod -R 755 $n/bin/*; sudo cp -r $n/{bin,lib,share} /usr/local
+
 The above command is a bit complicated, but all it's doing is copying whatever version of node you have active via nvm into the /usr/local/ directory (where user installed global files should live on a linux VPS) and setting the permissions so that all users can access them.
 
 If you ever want to change the version of node that's installed system wide, just do another nvm use vXX.XX.XX to switch your user's node to the version you want, and then re-run the above command to copy it to the system directory.
 To check that it works, become the root user and do another which command to make sure that node is now installed to /usr/local/bin:
 
-sudo -s
-which node
+    which node
+
 You should see:
 
-/usr/local/bin/node
+    /usr/local/bin/node
 
 
 #### on ubuntu
