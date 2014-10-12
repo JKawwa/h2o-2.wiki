@@ -71,8 +71,11 @@ To activate nvm, you need to source it from your bash shell. the install above s
     chmod +x ~/.nvm/nvm.sh
  
 check your .bashrc for this
+
     export NVM_DIR="/home/kevin/.nvm"
     [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"  # This loads nvm
+
+(jenkins should use $HOME for the home dir because it's home dir may not be the same on all machines (/var/lib vs /home4)
 
 Get the changes to shell
 
