@@ -75,7 +75,8 @@ To activate nvm, you need to source it from your bash shell
 
 Get the changes to shell
 
-    bash
+    source .bashrc
+    nvm --version
 
 See all the versions
 
@@ -88,6 +89,10 @@ Install 0.11.14 (latest currently)
     nvm alias default 0.11.14
     nvm use default
     node --version
+
+double check it's getting it from your local dir like we expect
+    $ which node
+    /home/kevin/.nvm/v0.11.14/bin/node
 
 This should have installed npm also
 
