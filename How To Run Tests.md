@@ -109,13 +109,7 @@ This should have installed npm also
 
     npm --version
 
-I've installed this on all nodes also
-    apt-get install nodejs nodejs-dev
-
-
-other node things seem to be rubygems.. may appear on machines in /usr/bin/nodeattr
-not related to nodejs?
-
+ 
 #####Troubleshooting
 
 When you don't have all dependencies installed you can not compile/install node.js. Then you will need to clean up ~/.nvm
@@ -127,7 +121,8 @@ Bower manages javascript dependencies?
 
     sudo npm install -g bower
 
-### alternative for nodejs install/upgrade for ubuntu
+### alternative for nodejs install/upgrade for ubuntu. (global install for machine)
+
 Maybe this ppa is best for ubuntu for installing nodejs and keeping it up to date with apt-get upgrade. I did this (not sure how my local/bin copy got affected)
 
     # current release
@@ -135,12 +130,13 @@ Maybe this ppa is best for ubuntu for installing nodejs and keeping it up to dat
     sudo apt-get update
     sudo apt-get -y install nodejs
 
-    # development release
+    # development release..shouldn't need this ..if so, don't do the above
     sudo add-apt-repository ppa:chris-lea/node.js-devel
     sudo apt-get update
     sudo apt-get -y install nodejs
 
-Check npm version afterwards, 
+Check npm version afterwards. ls /usr/bin/node should exist. /usr/local/bin/node shouldn't.
+same with /usr/bin/npm
 
 ### Install  a 64-bit python 2.7 (**don't** on Centos: see separate wiki page)
 
