@@ -56,6 +56,48 @@ Here's a good page that shows how to do it manually (from the oracle rpms) on ub
 
     http://askubuntu.com/questions/56104/how-can-i-install-sun-oracles-proprietary-java-6-7-jre-or-jdk
 
+### Install javascript using nvm
+
+from https://www.digitalocean.com/community/tutorials/how-to-install-node-js-with-nvm-node-version-manager-on-a-vps
+
+    curl https://raw.githubusercontent.com/creationix/nvm/v0.11.1/install.sh | bash
+
+it probably has these dependencies
+
+    sudo apt-get install build-essential libssl-dev curl git-core
+
+To activate nvm, you need to source it from your bash shell
+
+    echo "\n. ~/.nvm/nvm.sh" >> .bashrc
+
+
+Get the changes to shell
+
+    bash
+
+See all the versions
+
+    nvm ls-remote
+
+Install 0.11.14 (latest currently)
+
+    nvm install 0.11.14
+
+    nvm alias default 0.11.14
+    nvm use default
+    node --version
+
+This should have installed npm also
+
+    npm
+
+#####Troubleshooting
+
+When you don't have all dependencies installed you can not compile/install node.js. Then you will need to clean up ~/.nvm
+
+    rm -rf ~/.nvm/
+
+
 ### Install  a 64-bit python 2.7 (**don't** on Centos: see separate wiki page)
 This is only needed on machines that initiate tests. If you're doing multi-machine testing, you don't need python on all the target machines. (No python is executed on target machines in a cloud).
 
@@ -63,6 +105,30 @@ I don't think we need 64-bit python it's good to be aligned to everything else.
 
 We use some features in unittest that are not available in python 2.6
 so you need python 2.7.
+
+### installing nvm for global use (if user doesn't have version)
+
+from https://www.digitalocean.com/community/tutorials/how-to-install-node-js-with-nvm-node-version-manager-on-a-vps
+
+Nvm is great and makes switching between node versions easy and convenient. However, there's one caveat. If you type:
+
+which node
+you will see something interesting. Nvm installs node.js inside your user's home directory. This is fine for development, but if you want to actually host node applications, you don't want to install the latest new version of node via nvm and discover that you've inadvertently caused your production node app (which can be incompatible with the latest node.js) to stop working. It's best to install one copy of node globally so that other users can access it, and use nvm to switch between your development versions.
+
+To do this, run the following command (entering your user's password at the prompt):
+
+n=$(which node);n=${n%/bin/node}; chmod -R 755 $n/bin/*; sudo cp -r $n/{bin,lib,share} /usr/local
+The above command is a bit complicated, but all it's doing is copying whatever version of node you have active via nvm into the /usr/local/ directory (where user installed global files should live on a linux VPS) and setting the permissions so that all users can access them.
+
+If you ever want to change the version of node that's installed system wide, just do another nvm use vXX.XX.XX to switch your user's node to the version you want, and then re-run the above command to copy it to the system directory.
+To check that it works, become the root user and do another which command to make sure that node is now installed to /usr/local/bin:
+
+sudo -s
+which node
+You should see:
+
+/usr/local/bin/node
+
 
 #### on ubuntu
 
