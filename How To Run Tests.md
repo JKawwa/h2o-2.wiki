@@ -70,7 +70,7 @@ To activate nvm, you need to source it from your bash shell. the install above s
 
     chmod +x ~/.nvm/nvm.sh
  
-check your .bashrc for this
+check your .bashrc for this. It might be in your .profile. Or you may have been prompted to add yourself. .profile is probably best. Just have it in one place
 
     export NVM_DIR="/home/kevin/.nvm"
     [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"  # This loads nvm
