@@ -1,8 +1,8 @@
 ### Assumption
 The assumption is you want to be able to run tests on your laptop. While you'll be able to do something with just 4GB dram, typically you'll want 16GB to run big RF tests. Since we chunk data at 1Mbyte boundaries, chunk boundaries are interesting, and we tend to run with larger datasets, and some bugs only show up with larger datasets.
 
-That said, you can also just run h2o.jars on 192.168.1.151-154, or newer/faster 192.168.1.171-180.
-The 171-175 machines are modern 4-core i5s, with 32 GB dram, the 176-180 are 8 thread, 4 core, i7s. You can add a user account.
+That said, you can also just run h2o.jars on any target machines. Usually linux, but windows targets can be made to work too (if they have ssh, say through cygwin)
+
 
 Many people just copy jars to other machines, and start a H2O cloud, and then use the browser to do testing. This assumes you want to do junit and python testing. (no details on writing junit tests.
 
@@ -68,7 +68,7 @@ it probably has these dependencies
 
 To activate nvm, you need to source it from your bash shell
 
-    echo "\n. ~/.nvm/nvm.sh" >> .bashrc
+    echo "~/.nvm/nvm.sh" >> .bashrc
 
 
 Get the changes to shell
