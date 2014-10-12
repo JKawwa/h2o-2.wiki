@@ -77,7 +77,11 @@ Or you may have been prompted to add yourself.
 
 I seem to have a problem with .profile not being used when I "bash"..
 
-UPDATE: on some machines .bashrc isn't used when I su - kevin. So I ended up putting the lines in both .bashrc and .profile on those machines. Putting it in either wasn't sufficient, for the two test cases: "bash" and "su - kevin" ..followed by "nvm --version" Not exactly sure about the details. On some machines, .bashrc is sufficient.
+UPDATE: on some machines .bashrc isn't used when I su - kevin. So I ended up putting the lines in both .bashrc and .profile on those machines. Putting it in either wasn't sufficient, for the two test cases: 
+
+"bash" and "su - kevin" ..followed by "nvm --version" 
+
+Not exactly sure about the details. On some machines, .bashrc is sufficient.
 
 (jenkins should use $HOME for the home dir because it's home dir may not be the same on all machines (/var/lib vs /home4). This allows the .bashrc to be copied to all jenkins home dirs.
 
