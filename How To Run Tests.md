@@ -62,20 +62,20 @@ from https://www.digitalocean.com/community/tutorials/how-to-install-node-js-wit
 
     curl https://raw.githubusercontent.com/creationix/nvm/v0.11.1/install.sh | bash
 
-it probably has these dependencies
+it probably has these dependencies, but they are already on our ubuntu machines.
 
     sudo apt-get install build-essential libssl-dev curl git-core
 
 To activate nvm, you need to source it from your bash shell. the install above should have added these lines to your .bashrc and chmod'ed nvm.sh
 
-    chmod +x ~/.nvm/nvm.sh
+
+    export NVM_DIR="/home/kevin/.nvm"
+    [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"  # This loads nvm
  
 check your .bashrc for this. It might be in your .profile. If so, cut it out into your .bashrc
 Or you may have been prompted to add yourself. 
 I seem to have a problem with .profile not being used when I "bash"..
 
-    export NVM_DIR="/home/kevin/.nvm"
-    [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"  # This loads nvm
 
 (jenkins should use $HOME for the home dir because it's home dir may not be the same on all machines (/var/lib vs /home4)
 
