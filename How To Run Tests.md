@@ -68,6 +68,7 @@ it probably has these dependencies
 
 To activate nvm, you need to source it from your bash shell
 
+    chmod +x ~/.nvm/nvm.sh
     echo "~/.nvm/nvm.sh" >> .bashrc
 
 
