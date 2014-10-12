@@ -79,7 +79,7 @@ check your .bashrc for this. It might be in your .profile. Or you may have been 
 
 Get the changes to shell
 
-    source .bashrc
+    source .bashrc (or source .profile ..or just bash a new shell)
     nvm --version
 
 See all the versions
