@@ -15,6 +15,10 @@ LXC combines cgroups and namespace support to provide an isolated environment fo
 
 LXC provides operating system-level virtualization through a virtual environment that has its own process and network space, instead of creating a full-fledged virtual machine. LXC relies on the Linux kernel cgroups functionality that was released in version 2.6.24. It also relies on other kinds of namespace-isolation functionality, which were developed and integrated into the mainline Linux kernel.
 
+Oracle has some nice user level documentation here:
+http://docs.oracle.com/cd/E37670_01/E37355/html/ol_containers.html
+
+#### Things I'll explore later
 some deeper stuff with vagrant I might explore
 http://containerops.org/2013/11/19/lxc-networking/
 
@@ -345,19 +349,57 @@ For rapid provisioning, you may wish to customize a canonical container accordin
     # but I have to hardwire the IP's correctly? and hostname maybe
     sudo lxc-clone -o C1 -n C2
 
-### Oh! problem I've run into ..maybe not real? the file may be auto-recreated.
+### Monitoring and Shutting Down Containers (andseeing container processes from host)
 
-To make sure restarting networking in the container inits eth0 (or something else if you aren't using the default name)
+from http://docs.oracle.com/cd/E37670_01/E37355/html/ol_shutdown_containers.html
 
-http://askubuntu.com/questions/277758/after-starting-a-particular-lxc-container-with-a-static-ip-no-default-gateway-r
+To display the containers that are configured, use the lxc-ls (or lxc-ls -f) command on the host.
 
-add
+    [root@host ~]# lxc-ls
+    ol6ctr1
+    ol6ctr2 
 
-    eth0=eth0
+To display the containers that are running on the host system, specify the --active option.
 
-to /run/network/ifstate in the container
+    [root@host ~]# lxc-ls --active
+    ol6ctr1 
+
+To display the state of a container, use the lxc-info command on the host.
+
+    [root@host ~]# lxc-info -n ol6ctr1
+    state:  RUNNING
+    pid:    10171 
+
+To view the state of the processes in the container from the host, either run ps -ef --forest and look for the process tree below the lxc-start process or use the lxc-attach command to run the ps command in the container.
+
+[root@host ~]# ps -ef --forest
+
+If you were logged into the container, the output from the ps -ef command would look similar to the following.
+
+    [root@ol6ctr1 ~]# ps -ef
+    UID        PID  PPID  C STIME TTY          TIME CMD
+    root         1     0  0 07:58 ?        00:00:00 /sbin/init
+    root       183     1  0 07:58 ?        00:00:00 /sbin/dhclient -H ol6ctr1 ...
+    root       206     1  0 07:58 ?        00:00:00 /sbin/rsyslogd -i ...
+    root       247     1  0 07:58 ?        00:00:00 /usr/sbin/sshd
+    root       254     1  0 07:58 lxc/console 00:00:00 /sbin/mingetty /dev/console
+    root       258     1  0 07:58 ?        00:00:00 login -- root
+    root       260     1  0 07:58 lxc/tty2 00:00:00 /sbin/mingetty /dev/tty2
+    root       262     1  0 07:58 lxc/tty3 00:00:00 /sbin/mingetty /dev/tty3
+    root       264     1  0 07:58 lxc/tty4 00:00:00 /sbin/mingetty /dev/tty4
+    root       268   258  0 08:04 lxc/tty1 00:00:00 -bash
+    root       279   268  0 08:04 lxc/tty1 00:00:00 ps -ef
+
+Note that the process numbers differ from those of the same processes on the host, and that they all descend from the process 1, /sbin/init, in the container.
+
+To suspend or resume the execution of a container, use the lxc-freeze and lxc-unfreeze commands on the host.
+
+    [root@host ~]# lxc-freeze -n ol6ctr1
+    [root@host ~]# lxc-unfreeze -n ol6ctr1
 
 
+
+ 
 ### What to change when you log into the container
 
 remove this line from the /etc/hosts
