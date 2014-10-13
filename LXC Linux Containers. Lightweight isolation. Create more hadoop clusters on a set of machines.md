@@ -2,8 +2,8 @@
 
 http://en.wikipedia.org/wiki/LXC
 
-LXC has really only become production worthy in the last year? 2012 was still emerging
-here's a 2013 article talking up container tech: http://www.linuxjournal.com/content/containers%E2%80%94not-virtual-machines%E2%80%94are-future-cloud
+LXC has really only become production worthy in the last year? 
+Here's a 2013 article talking up container tech: http://www.linuxjournal.com/content/containers%E2%80%94not-virtual-machines%E2%80%94are-future-cloud
 
 (This is the same as Docker technology)
 
