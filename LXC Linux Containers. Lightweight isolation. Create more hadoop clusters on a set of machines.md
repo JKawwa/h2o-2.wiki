@@ -558,9 +558,24 @@ Now running lxc-ls -f again will show that our container is setup to autostart:
 ### My current mounts for precise1 container (home-0xdiag-datasets)
 
 This is in /var/lib/lxc/precise1/fstab
+
 home-0xdiag-datasets was bind'ed to /exports for nfs mount reasons, so we can reuse it here (rather than /home/0xdiag/home-0xdiag-datasets. Does it matter?
 
-    /exports/home-0xdiag-datasets /var/lib/lxc/precise1/rootfs/home/0xdiag/home-0xdiag-datasets
+ 
+To create the directory (for the mount) automatically in the container, you can also add the create=dir option in the fstab :
+    
+    /exports/home-0xdiag-datasets /var/lib/lxc/precise1/rootfs/home/0xdiag/home-0xdiag-datasets none bind,create=dir 
 
+ 
+This is specific to LXC. https://lists.linuxcontainers.org/pipermail/lxc-devel/2013-December/006444.html
 
+Just like we already had "optional", this adds two new LXC-specific mount flags:
+
+         create=dir (will do a mkdir_p on the path)
+
+        create=file (will do a mkdir_p on the dirname + a fopen on the path)
+
+This was motivated by some of the needed bind-mounts for the unprivileged containers.
+
+ 
 
