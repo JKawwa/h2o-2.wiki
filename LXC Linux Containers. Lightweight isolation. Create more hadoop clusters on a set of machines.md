@@ -18,7 +18,7 @@ LXC provides operating system-level virtualization through a virtual environment
 some deeper stuff with vagrant I might explore
 http://containerops.org/2013/11/19/lxc-networking/
 
-more powerful use of lxc
+More powerful use of lxc
 https://www.stgraber.org/2013/12/21/lxc-1-0-your-second-container/ 
 
 I'm going to try attaching raw disk devices for use in mapr. Not sure if it will work.
@@ -31,7 +31,7 @@ container has to be running
     sudo lxc-device -n p1 add /dev/sdb6 /dev/sdb6
     sudo lxc-device -n p1 add /dev/sdb7 /dev/sdb7
 
-gparted seems them if I do the above, but can't seem to find a superblock?
+gparted seems them if I do the above, but can't seem to find a superblock? Maybe that won't hurt MapR.
 
 https://github.com/lxc/lxc/blob/master/src/lxc/lxc-device
 
@@ -39,6 +39,7 @@ Didn't seem to work with mapr? libvirt means a disk attach rather than a device 
 
 This page seems to show a method with mounts thru fstab
 http://it.randomthemes.com/2012/07/16/how-to-mount-disk-to-lxc-container/
+Normal nfs mounts to the host would work I guess.
 
 but we need it to be a block device..from
 http://s3hh.wordpress.com/2012/10/22/easily-making-a-blockdev-available-to-a-container/
