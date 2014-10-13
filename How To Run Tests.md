@@ -122,10 +122,15 @@ When you don't have all dependencies installed you can not compile/install node.
 
     rm -rf ~/.nvm/
 
-### Installing bower on ubuntu, if you need it. (shouldn't ?)
+### Installing bower. Apparently we need it
+
 Bower manages javascript dependencies?
 
     sudo npm install -g bower
+
+check 
+
+    bower --version
 
 ### alternative for nodejs install/upgrade for ubuntu. (global install for machine)
 
@@ -152,34 +157,6 @@ I don't think we need 64-bit python it's good to be aligned to everything else.
 
 We use some features in unittest that are not available in python 2.6
 so you need python 2.7.
-
-### installing nvm for global use (if user doesn't have version)
-
-from https://www.digitalocean.com/community/tutorials/how-to-install-node-js-with-nvm-node-version-manager-on-a-vps
-
-Nvm is great and makes switching between node versions easy and convenient. However, there's one caveat. If you type:
-
-    which node
-
-you will see Nvm installs node.js inside your user's home directory. 
-
-This is fine for development, but if you want to actually host node applications, you don't want to install the latest new version of node via nvm and discover that you've inadvertently caused your production node app (which can be incompatible with the latest node.js) to stop working. It's best to install one copy of node globally so that other users can access it, and use nvm to switch between your development versions.
-
-To do this, run the following command (entering your user's password at the prompt):
-
-    n=$(which node);n=${n%/bin/node}; chmod -R 755 $n/bin/*; sudo cp -r $n/{bin,lib,share} /usr/local
-
-The above command is a bit complicated, but all it's doing is copying whatever version of node you have active via nvm into the /usr/local/ directory (where user installed global files should live on a linux VPS) and setting the permissions so that all users can access them.
-
-If you ever want to change the version of node that's installed system wide, just do another nvm use vXX.XX.XX to switch your user's node to the version you want, and then re-run the above command to copy it to the system directory.
-To check that it works, become the root user and do another which command to make sure that node is now installed to /usr/local/bin:
-
-    which node
-
-You should see:
-
-    /usr/local/bin/node
-
 
 #### on ubuntu
 
