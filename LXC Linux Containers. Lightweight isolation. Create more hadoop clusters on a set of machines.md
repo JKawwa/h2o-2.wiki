@@ -414,6 +414,7 @@ or command line only (PST)
     sudo dpkg-reconfigure --frontend noninteractive tzdata
 
 gives
+
     Current default time zone: 'America/Los_Angeles'
     Local time is now:      Wed Oct  8 21:18:11 PDT 2014.
     Universal Time is now:  Thu Oct  9 04:18:11 UTC 2014.
