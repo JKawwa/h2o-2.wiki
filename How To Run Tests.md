@@ -545,7 +545,7 @@ The preferred way to setup the R environment and install necessary packages is n
     ./Rsetup.sh -f
 
 
-The following old info is probably not needed if you use Rsetup.h -f
+**The following old info is probably not needed if you use Rsetup.h -f**
 
 If you want to install the following packages in R in the site-library for R, you may need to be sudo, if you get this message (or use a personal library)
 
@@ -604,6 +604,7 @@ Fix was to create a /var/lib/jenkins/.Renviron for jenkins with this, to avoid t
     R_LIBS_USER="~/.RLibrary"
      
 
+### psutil may need python2.7-dev ?
 
 The next step may need Python.h first, to do the psutil upgrade
 
