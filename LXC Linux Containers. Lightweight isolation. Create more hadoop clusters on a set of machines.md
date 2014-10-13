@@ -509,3 +509,44 @@ To ensure read-only mounts work, you'll want mount options to be:
 
     mount options=(rw, bind, ro),
 
+
+#### Adding Limits
+cribbed from digitalocean, thanks
+https://www.digitalocean.com/community/tutorials/getting-started-with-lxc-on-an-ubuntu-13-04-vps
+
+Besides just isolation, another massive benefit of using LXC is its ability to apply cgroup limits to the processes within a container.
+
+Limits for a container are defined in its config file, which for our container can be found at /var/lib/lxc/test-container/config.
+
+Memory limits can be used to set a maximum RAM usage for container. In this case, we'll limit our container to 50MB of memory:
+
+    lxc.cgroup.memory.limit_in_bytes = 50000000
+
+CPU limits are defined slightly differently; unlike with memory, where physical limits are defined, CPU limits operate with CPU 'shares':
+
+    lxc.cgroup.cpu.shares = 100
+
+These shares are not linked to any physical quantity but instead just represent relative allocations of CPU resources, meaning a container with more shares gets higher CPU access priority. The numbers used are completely arbitrary though, so giving one container 10 and another 20 is the same as giving them 1000 and 2000 respectively, as all it tells us is that the second container has twice the CPU share priority. Just ensure you are consistent with your scale between containers.
+
+Once you've changed the cgroup limits in the config file, you'll need to shutdown and restart the container for the changes to take effect.
+
+Alternatively, limits can be set temporarily on a running container with the lxc-cgroup command:
+
+    lxc-cgroup -n test-container cpu.shares 100
+
+#### Autostart
+
+It is often the case that you'll want the containers to autostart after a reboot, particularly if they are hosting services. By default, containers will not be started after a reboot, even if they were running prior to the shutdown.
+
+To make a container autostart, you simply need to symlink its config file into the /etc/lxc/auto directory:
+
+    ln -s /var/lib/lxc/test-container/config /etc/lxc/auto/test-container.conf
+
+Now running lxc-ls again will show that our container is setup to autostart:
+
+    # lxc-ls
+    NAME            STATE    IPV4        IPV6  AUTOSTART
+    ----------------------------------------------------
+    test-container  RUNNING  10.0.3.143  -     YES
+
+
