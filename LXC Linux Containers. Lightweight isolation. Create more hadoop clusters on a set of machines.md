@@ -543,9 +543,9 @@ To make a container autostart, you simply need to symlink its config file into t
 
     ln -s /var/lib/lxc/test-container/config /etc/lxc/auto/test-container.conf
 
-Now running lxc-ls again will show that our container is setup to autostart:
+Now running lxc-ls -f again will show that our container is setup to autostart:
 
-    # lxc-ls
+    # lxc-ls -f
     NAME            STATE    IPV4        IPV6  AUTOSTART
     ----------------------------------------------------
     test-container  RUNNING  10.0.3.143  -     YES
