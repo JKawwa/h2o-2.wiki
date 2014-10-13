@@ -484,6 +484,7 @@ You can specify the broadcast if necessary on the same line as the ipv4
     lxc.network.ipv4 = 172.16.2.112/16 172.16.2.255.255
 
 ### From Gionn ...solving nfs mount issues
+
 https://gist.github.com/gionn/7585324
 How to enable bind mount inside lxc container
 
@@ -553,5 +554,13 @@ Now running lxc-ls -f again will show that our container is setup to autostart:
     NAME            STATE    IPV4        IPV6  AUTOSTART
     ----------------------------------------------------
     test-container  RUNNING  10.0.3.143  -     YES
+
+### My current mounts for precise1 container (home-0xdiag-datasets)
+
+This is in /var/lib/lxc/precise1/fstab
+home-0xdiag-datasets was bind'ed to /exports for nfs mount reasons, so we can reuse it here (rather than /home/0xdiag/home-0xdiag-datasets. Does it matter?
+
+    /exports/home-0xdiag-datasets /var/lib/lxc/precise1/rootfs/home/0xdiag/home-0xdiag-datasets
+
 
 
