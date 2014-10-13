@@ -699,7 +699,7 @@ Some of the *-recommended might not be needed. I installed in this order until i
  
     sudo apt-get install texlive-generic-recommended # not needed
 
-make also requires these R packages. Best to use h2o/py/test_release/Rsetup.sh though
+make also requires these R packages. Best to use "h2o/py/test_release/Rsetup.sh -f"
 
     make build_rjar 1> target/logs/rjar_build.log
     make -C R PROJECT_VERSION=2.7.0.99999 BUILD_NUMBER=99999 1> target/logs/r_build.log
