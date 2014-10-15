@@ -618,7 +618,7 @@ Just like we already had "optional", this adds two new LXC-specific mount flags:
 
 This was motivated by some of the needed bind-mounts for the unprivileged containers.
 
-# Docker and LXC. Docker now has it's own libcontainer
+## Docker and LXC. Docker now has it's own libcontainer
 
 Docker drops LXC as default execution environment by Chris Swan on Mar 13, 2014 
  
