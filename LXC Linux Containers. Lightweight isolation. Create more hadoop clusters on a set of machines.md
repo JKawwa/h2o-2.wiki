@@ -618,5 +618,16 @@ Just like we already had "optional", this adds two new LXC-specific mount flags:
 
 This was motivated by some of the needed bind-mounts for the unprivileged containers.
 
+# Docker and LXC. Docker now has it's own libcontainer
+
+Docker drops LXC as default execution environment by Chris Swan on Mar 13, 2014 
+ 
+With the release of version 0.9 Docker.io have dropped LXC as the default execution environment, replacing it with their own libcontainer. At the same time Docker now supports a much broader range of isolation tools through the use of execution drivers, which include: OpenVZ, systemd-nspawn, libvirt-lxc, libvirt-sandbox, qemu/kvm, BSD Jails, Solaris Zones, and chroot.
+
+Libcontainer is a library written in Go that provides direct access for Docker to Linux container APIs:
+
+Docker out of the box can now manipulate namespaces, control groups, capabilities, apparmor profiles, network interfaces and firewalling rules - all in a consistent and predictable way, and without depending on LXC or any other userland package. This drastically reduces the number of moving parts, and insulates Docker from the side-effects introduced across versions and distributions of LXC. In fact, libcontainer delivered such a boost to stability that we decided to make it the default. In other words, as of Docker 0.9, LXC is now optional.
+
+LXC itself recently announced the release of version 1.0. Whilst Docker can still be used in combination with LXC it’s likely that most users will run with the new default that omits LXC.
  
 
