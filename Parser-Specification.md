@@ -291,3 +291,35 @@ There are a number of subtle variant definitions that we are currently not compa
 * Non-printable characters in a field are sometimes escaped using one of several c style character escape sequences, \### and \o### Octal, \x## Hex, \d### Decimal, and \u#### Unicode.
 
  
+### Pending H2O issues that need clarification
+
+We support CR, CR+LF, or LF line ending. I'll call those the EOL characters.
+
+We haven't said what h2o does with mixtures of those in a dataset
+
+Since we no longer have the ability to escape EOL characters, because of the unmatched double quote "feature"..
+where we close an enum on a EOL ...to avoid unmatched quotes causing buffer overrun, using multiple rows for that one enum (till you find a closing quote)
+
+I don't know if h2o does this closure assuming any legal EOL or just the current EOL
+
+I think the current h2o treats any of the endings as valid EOL at any time.
+
+Brandon and Tomas have discussed adding a user choice to parse for EOL, like the current column separator
+(EOL separator)
+
+it would have a "guess" value. But then ONLY that value would be used for EOL. That would allow embedded "other" EOLs in enums, for whatever reason, and not mess up the closure for missing quotes.
+
+Also:
+
+brandon says LF+CR is an EOL thing some people support, but we don't support that (not tested)
+Should we add that as legal?
+
+On guessing the "right" EOL symbol for the dataset, how about:
+The first EOL "thing" you run into, is considered "the EOL"
+
+if you hit another EOL thing that's different after that, it's considered an error? (I'm thinking for today, if we don't add the user-controlled EOL thing above).
+
+This would give users feedback on whether their datasets is "correct" relative to the definition of "correct" covered by current h2o tests (which don't mix EOLs in a dataset)
+
+Right now, we don't have any h2o to user feedback (or description) on these issues.
+ 
