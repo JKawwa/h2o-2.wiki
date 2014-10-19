@@ -532,8 +532,9 @@ How to enable bind mount inside lxc container
 
 When mount is returning:
 
-STDERR: mount: block device /srv/database-data/postgres is write-protected, mounting read-only
-mount: cannot mount block device /srv/database-data/postgres read-only
+    STDERR: mount: block device /srv/database-data/postgres is write-protected, mounting read-only
+    mount: cannot mount block device /srv/database-data/postgres read-only
+
 and dmesg shows:
 
     [ 6944.194280] type=1400 audit(1385049795.420:32): apparmor="DENIED" operation="mount" info="failed type  match" error=-13 parent=6631 profile="lxc-container-default" name="/var/lib/postgresql/9.1/main/" pid=6632 comm="mount" srcname="/srv/database-data/postgres/" flags="rw, bind"
