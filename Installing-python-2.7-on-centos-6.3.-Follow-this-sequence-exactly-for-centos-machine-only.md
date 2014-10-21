@@ -123,6 +123,15 @@ If things don't look right, you might need to create a symbolic link in /usr/loc
 
     cd /usr/local/bin
     ls -ltr python*
+
+WARNING: don't do this before checking the $PATH for root. if it has /usr/local/bin before /usr/bin, it will see python2.7 first
+i.e.
+
+    root@openstack h2o]# echo $PATH
+    /usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin:/root/bin
+
+If you add this link, do a "which python" for the user and for root. If root is pointing to /usr/local/bin/python, remove the link you just added, and figure out something else.
+
     ln -s /usr/local/bin/python2.7 /usr/local/bin/python
 
 final check:
