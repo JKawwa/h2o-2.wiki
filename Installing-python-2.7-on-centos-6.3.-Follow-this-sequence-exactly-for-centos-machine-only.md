@@ -165,7 +165,10 @@ After installing Python 2.7.6 you also need to install distribute (setuptools) s
  
 
 The commands above will generate the script /usr/local/bin/easy_install-2.7. Use this script to install packages for your new Python version. You should be able to use "easy_install" if "which easy_install" points to the correct 2.7 versions
-    0xdiag@lg1:~ ] which pip
+
+I'm jumping between two different machine installs here, sorry about that, pay attention to /usr/local/bin vs /usr/bin
+ 
+    0xdiag@lg1$ which pip
     /usr/local/bin/pip
 
     $ which easy_install
@@ -183,6 +186,7 @@ The commands above will generate the script /usr/local/bin/easy_install-2.7. Use
 
 
 I had to rename pip and easy_install in /user/local/bin and create links. The existing ones were 2.6 variants. Check first though if pip and easy_install act right after install. On this system they did:
+
     [root@openstack kevin]# cd /usr/local/bin
     [root@openstack bin]# ls -ltr pip*
     -rwxr-xr-x 1 root root 213 Oct 20 22:55 pip2.7
