@@ -182,8 +182,44 @@ The commands above will generate the script /usr/local/bin/easy_install-2.7. Use
     (for normal user, easy_install should work too, if your PATH gets /usr/local/bin first)
 
 
-I had to rename pip and easy_install in /user/local/bin and create links. The existing ones were 2.6 variants
-i.e.
+I had to rename pip and easy_install in /user/local/bin and create links. The existing ones were 2.6 variants. Check first though if pip and easy_install act right after install. On this system they did:
+    [root@openstack kevin]# cd /usr/local/bin
+    [root@openstack bin]# ls -ltr pip*
+    -rwxr-xr-x 1 root root 213 Oct 20 22:55 pip2.7
+    -rwxr-xr-x 1 root root 213 Oct 20 22:55 pip2
+    -rwxr-xr-x 1 root root 296 Oct 20 22:58 pip3.4
+    -rwxr-xr-x 1 root root 290 Oct 20 22:58 pip
+    -rwxr-xr-x 1 root root 292 Oct 20 22:58 pip3
+
+I think if root uses pip or easy_install it will install into python 2.7, not 2.6 
+maybe that doesn't matter
+ 
+On this system, it's because /usr/local/bin comes before /usr/bin
+
+    [root@openstack bin]# which pip
+    /usr/local/bin/pip
+    [root@openstack bin]# which easy_install
+    /usr/local/bin/easy_install
+
+    [root@openstack bin]# pip --version
+    pip 1.5.6 from /usr/local/lib/python2.7/site-packages (python 2.7)
+    [root@openstack bin]# easy_install --version
+    setuptools 7.0
+    [root@openstack bin]# pip2.7 --version
+    pip 1.5.6 from /usr/local/lib/python2.7/site-packages (python 2.7)
+    [root@openstack bin]# 
+
+
+Fixing the $PATH would make that correct, since the 2.6 gets resolved correctly with /usr/bin
+
+    [root@openstack bin]# /usr/bin/pip --version
+    pip 1.3.1 from /usr/lib/python2.6/site-packages (python 2.6)
+ 
+    root@openstack bin]# /usr/bin/easy_install --version
+    distribute 0.6.10
+
+
+In any case, if this doesn't cause a problem due to $PATH in root or users, you can do this:
 
     cd /usr/local/bin
     mv pip pip2.6
