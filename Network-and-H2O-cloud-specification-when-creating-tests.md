@@ -1,0 +1,57 @@
+There are special command line parameter, config json parameters and build_cloud()/build_cloud_with_hosts() params, that allow a test writer to test different network and cloud configurations and different ways to start the h2o jars on the target nodes.
+
+Here's my interpretation of what h2o needs to be told, to work in various network topologies, and what needs to be tested, to allow the various relaxed specifications to work as per intent.
+
+I start with what works in the most cases, and then introduce relaxations where you can not specify things, rather than starting relaxed and adding requirements when the relaxations don't work (and you don't know why)
+
+I had the insight today that all the hadoop vendors deal with node identification one way (reverse dns has to work) but h2o doesn't say that.
+So a network engineer might ask a h2o engineer "How do I make h2o work, if I know my network is perfect?"
+And "How does h2o define a perfect network?"
+
+First is realizing that depending on your network topology, h2o nodes may not cloud up or some may cloud up and others interfere with that cloud silently. i.e. h2o doesn't help you to create a cloud that works. H2O has requirements and you have to meet these requirements.
+
+Some are network requirements, some are requirements in files (flatfiles) and parameters (-ip, -port, -network, -name)
+
+
+You shouldn't rely on h2o stdout logs for steering you to the right setup for h2o
+
+
+### Rules to understand
+
+A) Every h2o node needs to know the IP address that all nodes in the cloud will use to communicate with it. This needs to be one address and h2o needs to self-identify with that IP address. If there are multiple IP addresses that can be used to point to a single node, and you put those in a flatfile, h2o will incorrectly cloud up with all those multiple IPs. So "one true IP" is an important thing.
+
+1) The starting point is that if you use "java -jar -ip <globally visible ip>" start h2o, things will always work, if the ip meets the A) requirement and the network passes tcp and udp traffic between all node pairs.
+
+2) H2O needs to be able to do mostly-reliable tcp and udp from/to all nodes you want to use, with that list of IPs from 1)
+
+The way to prove this is by doing some iperf -s /iperf -c <server ip>  and iperf -s -u/iperf -u -c <server ip> to show that sustained tcp and udp traffic is possible. Don't rely on h2o udp drop tests or network tests, because if you can't create a cloud correctly, you can't run those tests.
+
+3) You tell H2O what nodes to communicate with, using -flatfile <file>
+This file should have the IPs in 1), along with :<port>.
+
+4) To ease use in laptop or dynamic environments, h2o has a number of mechanisms where you don't need to do 1,2,3. For instance it can self-discover the IP to use for a node in many cases, even with multiple NICs. Bridged environments with differing private and public IPs (say with subnets) can be problematic. It can also self-discover an available port that the OS says is available. However, if you have bridges or firewalls, unless you have all TCP and UDP ports opened between devices, it's recommended that you specify ports, so you can say what needs to be opened thru bridges and firewalls
+
+5) If UDP multicast is supported in your environment, h2o will discover other nodes using it. So you don't need a flatfile, if the UDP multicast reaches to all nodes you care about. TTL is set to 2 for the multicast.
+
+6) -name <cloudname> is used to restrict which h2o nodes cloud up with each other. Every node should be started with the same cloud name. Once you start having multiple clouds, relying on a default cloud name from h2o probably isn't desired
+
+7) If you don't want to tell h2o what ip it is recognized by globally (a public ip),  for instance if your public ip is not static, there is a -network param that can help in some cases. (I don't know which yet? if there's a route thru a bridge, does this get the right public ip if you identify the bridge with this?)
+
+    -network <IPv4network1Specification>[,<IPv4network2Specification> ...]
+        The IP address discovery code will bind to the first interface
+        that matches one of the networks in the comma-separated list.
+        Use instead of -ip when a broad range of addresses is legal.
+        (Example network specification: '10.1.2.0/24' allows 256 legal possibilities.)
+
+
+8) If your cloud has nodes that cloud up with a mix of different subnet ip addresses (like 10.x.x.x with 172.x.x.x) it's unlikely it will cloud because those subnets typically won't route all traffic through bridges that probably exist. You have to use some set of the above 1-7 to get everyone to self-identify with a correct IP that's visible to all nodes
+
+
+9) Again, don't rely on h2o stdout to tell you what's wrong. Use external tools like  iperf, iperf -u and ping. Once you get a cloud built, you can use h2o's udp drop and network test, to test that your network doesn't drop packets or have low performance with h2o's heavy network demands.
+
+
+10) Although we don't know the actual bounds, if you have UDP packet drop in the 5% or greater range in your system, due to loading or buffer sizing, it's likely you will have problems with h2o. H2O is tolerant of some amount of loss in TCP and UDP, but large loss will make it fail.
+
+11) An additional problem is that users need to be able to http browse to the cloud that forms. Ideally this is one of the same ip addresses used above, although it can be different or proxied. The browser (and R) can interact with h2o with a different routed IP, and it doesn't affect cloud formation or other behaviors. (the REST api should work regardless of how it gets to the cloud)
+
+
