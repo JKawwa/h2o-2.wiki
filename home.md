@@ -27,6 +27,7 @@ If you're looking for user or developer information on h2o, go here: http://docs
 * [[Notes-on-Hive-and-S3]]
 * [[Using-windows-cygwin-as-a-target-machine-with-python-test-framework]]
 * [[LXC-Linux-Containers.-Lightweight-isolation.-Create-more-hadoop-clusters-on-a-set-of-machines]]
+* [[Network-and-H2O-cloud-specification-when-creating-tests]]
 
 ### Testing
 
