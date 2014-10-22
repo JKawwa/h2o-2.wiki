@@ -24,7 +24,7 @@ A) Every h2o node needs to know the IP address that all nodes in the cloud will 
 
 2) H2O needs to be able to do mostly-reliable tcp and udp from/to all nodes you want to use, with that list of IPs from 1)
 
-The way to prove this is by doing some iperf -s /iperf -c <server ip>  and iperf -s -u/iperf -u -c <server ip> to show that sustained tcp and udp traffic is possible. Don't rely on h2o udp drop tests or network tests, because if you can't create a cloud correctly, you can't run those tests.
+The way to prove this is by doing some **iperf -s /iperf -c <server ip>**  and **iperf -s -u/iperf -u -c <server ip>** to show that sustained tcp and udp traffic is possible. Don't rely on h2o udp drop tests or network tests, because if you can't create a cloud correctly, you can't run those tests.
 
 3) You tell H2O what nodes to communicate with, using **-flatfile <file>**
 This file should have the IPs in 1), along with :<port>.
@@ -33,7 +33,7 @@ This file should have the IPs in 1), along with :<port>.
 
 5) If UDP multicast is supported in your environment, h2o will discover other nodes using it. So you don't need a flatfile, if the UDP multicast reaches to all nodes you care about. TTL is set to 2 for the multicast.
 
-6) **-name <cloudname> **is used to restrict which h2o nodes cloud up with each other. Every node should be started with the same cloud name. Once you start having multiple clouds, relying on a default cloud name from h2o probably isn't desired
+6) **-name <cloudname>** is used to restrict which h2o nodes cloud up with each other. Every node should be started with the same cloud name. Once you start having multiple clouds, relying on a default cloud name from h2o probably isn't desired
 
 7) If you don't want to tell h2o what ip it is recognized by globally (a public ip),  for instance if your public ip is not static, there is a **-network=<ipv4 network shorthand> **param that can help in some cases. (I don't know which yet? if there's a route thru a bridge, does this get the right public ip if you identify the bridge with this?)
 
