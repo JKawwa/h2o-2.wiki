@@ -27,7 +27,7 @@ A) Every h2o node needs to know the IP address that all nodes in the cloud will 
 The way to prove this is by doing some **iperf -s /iperf -c <server ip>**  and **iperf -s -u/iperf -u -c <server ip>** to show that sustained tcp and udp traffic is possible. Don't rely on h2o udp drop tests or network tests, because if you can't create a cloud correctly, you can't run those tests.
 
 3) You tell H2O what nodes to communicate with, using **-flatfile <file>**
-This file should have the IPs in 1), along with :<port>.
+This file should have the IPs in 1), along with a **:port** suffix, where port is the lower of two sequential ports reserved for h2o. (and is the port used for REST/browser communication
 
 4) To ease use in laptop or dynamic environments, h2o has a number of mechanisms where you don't need to do 1,2,3. For instance it can self-discover the IP to use for a node in many cases, even with multiple NICs. Bridged environments with differing private and public IPs (say with subnets) can be problematic. It can also self-discover an available port that the OS says is available. However, if you have bridges or firewalls, unless you have all TCP and UDP ports opened between devices, it's recommended that you specify ports, so you can say what needs to be opened thru bridges and firewalls
 
