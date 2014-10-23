@@ -1,3 +1,6 @@
+Update: I imply below that I was going to be able to create an h2o cloud across different private subnets, as long as there were public IPs that the nodes could communicate with. I now believe that's not possible. All h2o nodes have to be part of the same private subnet. See "Must be same private subnet" at bottom
+
+### Overview
 There are special command line parameter, config json parameters and build_cloud()/build_cloud_with_hosts() params, that allow a test writer to test different network and cloud configurations and different ways to start the h2o jars on the target nodes.
 
 Here's my interpretation of what h2o needs to be told, to work in various network topologies, and what needs to be tested, to allow the various relaxed specifications to work as per intent.
@@ -66,5 +69,40 @@ Update: I tried -network=172.16.0.0/16 in a bridged environment (from 10.0.0.0/1
 10) Although we don't know the actual bounds, if you have UDP packet drop in the 5% or greater range in your system, due to loading or buffer sizing, it's likely you will have problems with h2o. H2O is tolerant of some amount of loss in TCP and UDP, but large loss will make it fail.
 
 11) An additional problem is that users need to be able to http browse to the cloud that forms. Ideally this is one of the same ip addresses used above, although it can be different or proxied. The browser (and R) can interact with h2o with a different routed IP, and it doesn't affect cloud formation or other behaviors. (the REST api should work regardless of how it gets to the cloud)
+I've updated my wiki to say "H2O can't be made to work with nodes in different private subnets"
+If a customer asked me, that's what I would tell him.
+
+
+### H2O seems to require all nodes to be part of the same private subnet
+
+Here's how it looks to me. I could be wrong, but I tried a lot of things (including changing some H2O.java)
+
+re NAT:
+ 
+well that's what I was doing, I think. The openstack stuff has virtual routers, which do the NAT
+
+So I think h2o is just capable of clouding across private subnets.
+Here's why.
+
+Normally, you think if you can ping and scp between hosts, you can then get h2o to cloud up.
+I can ping and  scp between the hosts I want, but h2o won't cloud.
+And it's not a UDP issue: i can iperf -u and it looks great (UDP bw between nodes)
+
+And I use a flatfile. So it's not multicast.
+
+It's inherent in how h2o identifies nodes.
+
+The local address is used to identify a node. It's also used to create sockets. So it has to be correct from the point of view of "this" node.
+
+BUT: we send heartbeats around that have every node's self-identification. This is that same lcocal ip address.
+
+KEY: we don't use hostnames
+
+So when the information about a potential cloud gets circulated to everyone, it's got local ip addresses in it.
+And even though I could talk to you with the public ip address, you can't use the public ip address to self-identify, because you have to create sockets off of it. And I can't talk to you with the private ip address you send around to identify yourself.
+
+
+I think it's inherent to us using ip addresses to identify nodes, rather than names. If names were used it could work.
+It could also work if the heartbeat/cloud forming packets had the concept of public and private ip's and only circulated public ips.
 
 
