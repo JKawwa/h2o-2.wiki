@@ -15,10 +15,13 @@ Some are network requirements, some are requirements in files (flatfiles) and pa
 
 You shouldn't rely on h2o stdout logs for steering you to the right setup for h2o
 
+### Hadoop clusters
+This information doesn't cover h2o on hadoop clusters. The parameters discussed here are on the java -jar h2o.jar command line, and the user doesn't have direct control over them when dispatching h2o on hadoop. The h2o on hadoop driver has it's own set of params. H2O still has to self-discover it's IP address when runnning on hadoop. It's expected that the self-discovery algortihm is more likely correct in the constrained environment of a single hadoop cluster.
 
 ### Rules to understand
 
 A) Every h2o node needs to know the IP address that all nodes in the cloud will use to communicate with it. This needs to be one address and h2o needs to self-identify with that IP address. If there are multiple IP addresses that can be used to point to a single node, and you put those in a flatfile, h2o will incorrectly cloud up with all those multiple IPs. So "one true IP" is an important thing.
+That driver also needs to communicate back to the machine that is running the h2odriver jar, which might cause issues (see -driverif param there for possible help)
 
 1) The starting point is that if you use "java -jar **-ip <globally visible ip>**" start h2o, things will always work, if the ip meets the A) requirement and the network passes tcp and udp traffic between all node pairs.
 
