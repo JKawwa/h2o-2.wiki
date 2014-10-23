@@ -41,7 +41,7 @@ This file should have the IPs in 1), along with a **:port** suffix, where port i
 
 7) If you don't want to tell h2o what ip it is recognized by globally (a public ip),  for instance if your public ip is not static, there is a **`-network `\<ipv4 network shorthand\>** param that can help in some cases. (I don't know which yet? if there's a route thru a bridge, does this get the right public ip if you identify the bridge with this?)
 
-    -network=\<IPv4network1Specification\>[,\<IPv4network2Specification\> ...]
+    -network=<IPv4network1Specification>[,<IPv4network2Specification> ...]
         The IP address discovery code will bind to the first interface
         that matches one of the networks in the comma-separated list.
         Use instead of -ip when a broad range of addresses is legal.
