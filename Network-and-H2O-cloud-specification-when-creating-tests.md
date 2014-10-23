@@ -47,6 +47,15 @@ This file should have the IPs in 1), along with a **:port** suffix, where port i
         (Example network specification: '10.1.2.0/24' allows 256 legal possibilities.)
 
 
+Update: I tried -network=172.16.0.0/16 in a bridged environment (from 10.0.0.0/16 to 172.16.0.0/16) and it didn't seem to help, because the interface list h2o could see, didn't include the required 172.16.0.0/16 network..i.e. I got this h2o stdout. So I have to specify -ip
+
+    00:57:38.097 main      INFO WATER:     Considering fe80:0:0:0:f816:3eff:fe1c:b550%2 ...
+    00:57:38.097 main      INFO WATER:     Considering 10.0.0.53 ...
+    00:57:38.097 main      INFO WATER:     Considering 0:0:0:0:0:0:0:1%1 ...
+    00:57:38.097 main      INFO WATER:     Considering 127.0.0.1 ...
+    00:57:38.097 main      ERRR WATER: No interface matches the network list from the -network option.      Exiting.
+
+
 8) If your cloud has nodes that cloud up with a mix of different subnet ip addresses (like 10.x.x.x with 172.x.x.x) it's unlikely it will cloud because those subnets typically won't route all traffic through bridges that probably exist. You have to use some set of the above 1-7 to get everyone to self-identify with a correct IP that's visible to all nodes
 
 
