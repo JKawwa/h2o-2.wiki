@@ -10,7 +10,7 @@ And "How does h2o define a perfect network?"
 
 First is realizing that depending on your network topology, h2o nodes may not cloud up or some may cloud up and others interfere with that cloud silently. i.e. h2o doesn't help you to create a cloud that works. H2O has requirements and you have to meet these requirements.
 
-Some are network requirements, some are requirements in files (flatfiles) and parameters (**-ip, -port, -network, -name**)
+Some are network requirements, some are requirements in files (flatfiles) and parameters (**`-ip, -port, -network, -name`**)
 
 
 You shouldn't rely on h2o stdout logs for steering you to the right setup for h2o
@@ -23,22 +23,22 @@ This information doesn't cover h2o on hadoop clusters. The parameters discussed 
 A) Every h2o node needs to know the IP address that all nodes in the cloud will use to communicate with it. This needs to be one address and h2o needs to self-identify with that IP address. If there are multiple IP addresses that can be used to point to a single node, and you put those in a flatfile, h2o will incorrectly cloud up with all those multiple IPs. So "one true IP" is an important thing.
 That driver also needs to communicate back to the machine that is running the h2odriver jar, which might cause issues (see -driverif param there for possible help)
 
-1) The starting point is that if you use "java -jar **-ip <globally visible ip>**" start h2o, things will always work, if the ip meets the A) requirement and the network passes tcp and udp traffic between all node pairs.
+1) The starting point is that if you use "`java -jar `**`-ip `<globally visible ip>**" start h2o, things will always work, if the ip meets the A) requirement and the network passes tcp and udp traffic between all node pairs.
 
 2) H2O needs to be able to do mostly-reliable tcp and udp from/to all nodes you want to use, with that list of IPs from 1)
 
-The way to prove this is by doing some **iperf -s /iperf -c <server ip>**  and **iperf -s -u/iperf -u -c <server ip>** to show that sustained tcp and udp traffic is possible. Don't rely on h2o udp drop tests or network tests, because if you can't create a cloud correctly, you can't run those tests.
+The way to prove this is by doing some **`iperf -s `/`iperf -c` <server ip>**  and **`iperf -s -u`/`iperf -u -c `<server ip>** to show that sustained tcp and udp traffic is possible. Don't rely on h2o udp drop tests or network tests, because if you can't create a cloud correctly, you can't run those tests.
 
-3) You tell H2O what nodes to communicate with, using **-flatfile <file>**
+3) You tell H2O what nodes to communicate with, using **`-flatfile `<file>**
 This file should have the IPs in 1), along with a **:port** suffix, where port is the lower of two sequential port numbers reserved for h2o. (and is the port used for REST/browser communication. Default 54321 (and implied 54322. Make sure the port you use, and the implied port, are open for all TCP and UDP traffic. Some software like Openstack may require UDP to be opened explicitly. 
 
 4) To ease use in laptop or dynamic environments, h2o has a number of mechanisms where you don't need to do 1,2,3. For instance it can self-discover the IP to use for a node in many cases, even with multiple NICs. Bridged environments with differing private and public IPs (say with subnets) can be problematic. It can also self-discover an available port that the OS says is available. However, if you have bridges or firewalls, unless you have all TCP and UDP ports opened between devices, it's recommended that you specify ports, so you can say what needs to be opened thru bridges and firewalls
 
 5) If UDP multicast is supported in your environment, h2o will discover other nodes using it. So you don't need a flatfile, if the UDP multicast reaches to all nodes you care about. TTL is set to 2 for the multicast.
 
-6) **-name <cloudname>** is used to restrict which h2o nodes cloud up with each other. Every node should be started with the same cloud name. Once you start having multiple clouds, relying on a default cloud name from h2o probably isn't desired
+6) **`-name `<cloudname>** is used to restrict which h2o nodes cloud up with each other. Every node should be started with the same cloud name. Once you start having multiple clouds, relying on a default cloud name from h2o probably isn't desired
 
-7) If you don't want to tell h2o what ip it is recognized by globally (a public ip),  for instance if your public ip is not static, there is a **-network=<ipv4 network shorthand> **param that can help in some cases. (I don't know which yet? if there's a route thru a bridge, does this get the right public ip if you identify the bridge with this?)
+7) If you don't want to tell h2o what ip it is recognized by globally (a public ip),  for instance if your public ip is not static, there is a **`-network=`<ipv4 network shorthand> **param that can help in some cases. (I don't know which yet? if there's a route thru a bridge, does this get the right public ip if you identify the bridge with this?)
 
     -network=<IPv4network1Specification>[,<IPv4network2Specification> ...]
         The IP address discovery code will bind to the first interface
