@@ -62,11 +62,13 @@ from https://www.digitalocean.com/community/tutorials/how-to-install-node-js-wit
 
     curl https://raw.githubusercontent.com/creationix/nvm/v0.11.1/install.sh | bash
 
+If you have an existing .nvm directory, you might want to delete it.
+
 it probably has these dependencies, but they are already on our ubuntu machines.
 
     sudo apt-get install build-essential libssl-dev curl git-core
 
-To activate nvm, you need to source it from your bash shell. the install above should have added these lines to your .bashrc and chmod'ed nvm.sh
+To activate nvm, you need to source it from your bash shell. the install above should have added these lines to your .profile  (.bashrc?) and chmod'ed nvm.sh
 
 
     export NVM_DIR="/home/kevin/.nvm"
@@ -79,7 +81,13 @@ I seem to have a problem with .profile not being used when I "bash"..
 
 UPDATE: on some machines .bashrc isn't used when I su - kevin. So I ended up putting the lines in both .bashrc and .profile on those machines. Putting it in either wasn't sufficient, for the two test cases: 
 
-"bash" and "su - kevin" ..followed by "nvm --version" 
+    bash
+    nvm --version
+
+or 
+
+    su - kevin
+  
 
 Not exactly sure about the details. On some machines, .bashrc is sufficient.
 
@@ -108,6 +116,7 @@ Install 0.11.14 (latest currently)
     node --version
 
 double check it's getting it from your local dir like we expect
+
     $ which node
     /home/kevin/.nvm/v0.11.14/bin/node
 
@@ -126,7 +135,7 @@ When you don't have all dependencies installed you can not compile/install node.
 
 Bower manages javascript dependencies?
 
-    sudo npm install -g bower
+    npm install -g bower
 
 check 
 
@@ -148,6 +157,17 @@ Maybe this ppa is best for ubuntu for installing nodejs and keeping it up to dat
 
 Check npm version afterwards. ls /usr/bin/node should exist. /usr/local/bin/node shouldn't.
 same with /usr/bin/npm
+
+     $ ls /usr/local/bin/node
+     ls: cannot access /usr/local/bin/node: No such file or directory
+     $ ls /usr/bin/node
+     /usr/bin/node
+     $ ls /usr/bin/node
+     /usr/bin/node
+     $ ls /usr/local/bin/npm
+     ls: cannot access /usr/local/bin/npm: No such file or directory
+     $ ls /usr/bin/npm
+     /usr/bin/npm
 
 ### Install  a 64-bit python 2.7 (**don't** on Centos: see separate wiki page)
 
