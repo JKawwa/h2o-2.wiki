@@ -135,7 +135,9 @@ When you don't have all dependencies installed you can not compile/install node.
 
 Bower manages javascript dependencies?
 
-    npm install -g bower
+    sudo npm install bower -g
+
+It takes a minute with a spinning "\" ..just wait.
 
 check 
 
