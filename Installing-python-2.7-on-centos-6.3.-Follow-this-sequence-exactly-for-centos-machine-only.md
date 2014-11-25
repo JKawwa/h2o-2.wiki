@@ -87,6 +87,7 @@ You also need a few extra libs installed before compiling Python or else you wil
     yum install bzip2-devel
     yum install openssl-devel
     yum install ncurses-devel
+    yum install sqlite-devel
 
 ###Download, compile and install Python
 
