@@ -6,8 +6,10 @@ looks like I have to specify both the ip address and the gateway in the containe
 I also specify the broadcast, just to be safe
 i.e. for 172.16.2.211
 
-  lxc.network.ipv4 = 172.16.2.211/16 172.16.255.255
-  lxc.network.ipv4.gateway = 172.16.0.1
+
+    lxc.network.ipv4 = 172.16.2.211/16 172.16.255.255
+    lxc.network.ipv4.gateway = 172.16.0.1
+
 
 I also have it correct in the /etc/network/interfaces inside the container
 
