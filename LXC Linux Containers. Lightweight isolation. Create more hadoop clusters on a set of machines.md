@@ -1,3 +1,18 @@
+### Warning
+I was using lxc.network.ipv4.gateway = auto and it stopped working. 'ip route' showed the default route not going to my desired 172.16.0.1 gateway..went to the host machine.
+
+looks like I have to specify both the ip address and the gateway in the container's config..not just /etc/network/interfaces
+
+I also specify the broadcast, just to be safe
+i.e. for 172.16.2.211
+
+  lxc.network.ipv4 = 172.16.2.211/16 172.16.255.255
+  lxc.network.ipv4.gateway = 172.16.0.1
+
+I also have it correct in the /etc/network/interfaces inside the container
+
+now it works
+
 ## Overview
 
 http://en.wikipedia.org/wiki/LXC
