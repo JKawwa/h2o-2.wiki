@@ -58,6 +58,8 @@ Here's a good page that shows how to do it manually (from the oracle rpms) on ub
 
 ### Install javascript using nvm
 
+This is done per-user (say for jenkins and yourself). Not root/sudo
+
 from https://www.digitalocean.com/community/tutorials/how-to-install-node-js-with-nvm-node-version-manager-on-a-vps
 
     curl https://raw.githubusercontent.com/creationix/nvm/v0.11.1/install.sh | bash
@@ -135,7 +137,7 @@ When you don't have all dependencies installed you can not compile/install node.
 
 Bower manages javascript dependencies?
 
-    sudo npm install bower -g
+    npm install bower -g
 
 It takes a minute with a spinning "\" ..just wait.
 
