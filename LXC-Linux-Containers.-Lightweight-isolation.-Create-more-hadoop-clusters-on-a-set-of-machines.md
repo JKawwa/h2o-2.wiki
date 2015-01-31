@@ -52,7 +52,7 @@ container has to be running
     sudo lxc-device -n p1 add /dev/sdb6 /dev/sdb6
     sudo lxc-device -n p1 add /dev/sdb7 /dev/sdb7
 
-gparted seems them if I do the above, but can't seem to find a superblock? Maybe that won't hurt MapR.
+gparted sees them if I do the above, but can't seem to find a superblock? Maybe that won't hurt MapR.
 
 https://github.com/lxc/lxc/blob/master/src/lxc/lxc-device
 
