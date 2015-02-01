@@ -270,11 +270,12 @@ or (change subsequent names to trusty1 if this container is used)
 
     # Network configuration. first 3 lines are unique. kbn 9/9/14
     lxc.utsname = mr-0x10-cntr1
+    lxc.network.hwaddr = 00:16:3e:8d:77:2b
+    lxc.network.ipv4 = 172.16.2.211/16 172.16.255.255
+
+    lxc.network.ipv4.gateway = 172.16.0.1
     lxc.network.type = veth
     lxc.network.link = br0
-    lxc.network.hwaddr = 00:16:3e:8d:77:2b
-    lxc.network.ipv4 = 192.168.1.120/24
-    lxc.network.ipv4.gateway = auto
     # up should be last 
     lxc.network.flags = up
 
@@ -295,7 +296,8 @@ edit /etc/network/interfaces on host. Best to reboot after, but /etc/init.d/netw
     auto lo
     iface lo inet loopback
 
-    # double check that your device is eth0! it might be eth1, eth2 or eth3 due to renaming. Use ifconfig.
+    # double check that your device is eth0! it might be eth1, eth2 or eth3 due to renaming. 
+    # Use ifconfig.
     auto eth0
     iface eth0 inet manual
 
