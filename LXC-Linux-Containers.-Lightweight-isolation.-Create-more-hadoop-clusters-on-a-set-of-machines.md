@@ -535,6 +535,17 @@ web panel config file :  /srv/lwp/lwp.conf
 
 
 ### Make the lxc containers startup automatically at host boot
+current info
+
+http://man7.org/linux/man-pages/man1/lxc-autostart.1.html
+
+says to set lxc.start.auto == 1 
+in the config
+
+can check with lxc-ls --fancy
+
+
+old info:
 To make a container autostart, you simply need to symlink its config file into the /etc/lxc/auto directory:
 
 (I've not checked whether they really restart on reboot with this)
