@@ -434,6 +434,13 @@ The containers /etc/network/interfaces  looks like this..leave it with dhcp. It 
     auto eth0
     iface eth0 inet dhcp
 
+UPDATE: 
+I've been just changing and this works. Have to not race against a dhcp? (first time seems fine..2nd not, without this)
+
+    auto eth0
+    iface eth0 inet manual
+
+old recommendation:
 Check the eth0 ip with ifconfig. I have to manually set the /etc/network/interfaces in the container for some reason. Sometimes it seems like it's the only reliable way to get static ips (regardless of the outside settings) and dns nameservers. Like this:
 
     auto lo
