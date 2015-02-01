@@ -509,10 +509,13 @@ ubuntu 14.04
     apt-get update
     sudo apt-get install software-properties-common
 
+both:
     sudo add-apt-repository ppa:webupd8team/java
     sudo apt-get update
     sudo apt-get install oracle-java7-installer
-
+    sudo apt-get install oracle-java8-installer
+    sudo apt-get install oracle-java8-set-default
+    sudo apt-get install oracle-java7-set-default
 
 htop
 
