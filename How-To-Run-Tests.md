@@ -173,6 +173,8 @@ same with /usr/bin/npm
      $ ls /usr/bin/npm
      /usr/bin/npm
 
+Warning: if you have a /usr/sbin/node it's probably from another package. You should apt-get remove node first, if so.
+
 ### Install  a 64-bit python 2.7 (**don't** on Centos: see separate wiki page)
 
 This is only needed on machines that initiate tests. If you're doing multi-machine testing, you don't need python on all the target machines. (No python is executed on target machines in a cloud).
