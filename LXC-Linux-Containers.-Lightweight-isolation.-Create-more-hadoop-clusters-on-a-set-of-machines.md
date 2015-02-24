@@ -18,7 +18,9 @@ I also have it correct in the /etc/network/interfaces inside the container
 
 now it works
 
-### Update
+### Update (This didn't work though)
+Rather than this, I put hard mounts in /etc/fstab for /mnt thngs to the underlying system's /mnt which is actually autofs. that seemed to work. how to do that is described in another section lower down
+ 
 Using NFS/Autofs in a LXC container
 http://bridge.grumpy-troll.org/2014/03/lxc-routed-on-ubuntu/
 You can mount NFS from outside the container, which is the approach I use with NAT’d containers, although then the container is unaware of the mount-point and you’re not using the same uid space.
