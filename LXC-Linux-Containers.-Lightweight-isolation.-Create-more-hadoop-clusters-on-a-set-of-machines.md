@@ -1,3 +1,6 @@
+
+
+
 ### Warning
 I was using lxc.network.ipv4.gateway = auto and it stopped working. 'ip route' showed the default route not going to my desired 172.16.0.1 gateway..went to the host machine.
 
@@ -14,6 +17,26 @@ i.e. for 172.16.2.211
 I also have it correct in the /etc/network/interfaces inside the container
 
 now it works
+
+### Update
+Using NFS/Autofs in a LXC container
+http://bridge.grumpy-troll.org/2014/03/lxc-routed-on-ubuntu/
+You can mount NFS from outside the container, which is the approach I use with NAT’d containers, although then the container is unaware of the mount-point and you’re not using the same uid space.
+
+To mount NFS inside the container, you need to tell AppArmor to allow this
+
+    # vi /etc/apparmor.d/abstractions/lxc/container-base
+     ...
+    # service apparmor restart
+
+The rules I add are:
+
+    # allow NFS
+    mount fstype=nfs,
+    mount fstype=nfs4,
+    mount fstype=rpc_pipefs,
+
+You can then just add NFS mount-points to the /etc/fstab inside the container’s rootfs.
 
 ## Overview
 
