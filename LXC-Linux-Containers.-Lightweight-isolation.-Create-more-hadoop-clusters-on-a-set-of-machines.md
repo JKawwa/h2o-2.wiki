@@ -1,4 +1,6 @@
-
+### Warning if copying containers to other machines
+I just had a headache with a copied container "working" but then ssh getting interrupted and ntpd binding with ipv6 not working. Also note apparently you can't disable ipv6 or things stop working? 
+It seems like my problem was reusing a mac address I had used on another container, with the new copied container. Something in my network didn't like that (although I think all my ips and macs were unique). Things were nice after I inc'ed the mac address by one. I think the lesson is: treat MAC  + container has one-use ..You create a new container, create a new MAC to use with it..always. I set the mac outside in the lxc config stuff (ipv4 only). so my container /etc/network/interfaces now just say "manual"
 
 
 ### Warning
