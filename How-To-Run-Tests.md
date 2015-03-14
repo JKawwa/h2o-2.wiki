@@ -761,7 +761,11 @@ I do this
     sudo apt-get install liblapack-dev
 
     sudo apt-get install python-numpy python-scipy python-matplotlib python-pandas python-nose
-
+    pip install -U pip
+    pip install -U numpy
+    pip install -U scipy
+    pip install -U pandas
+    pip install -U statsmodels
 
 
 
