@@ -747,6 +747,22 @@ sudo apt-get install npm
 
 sudo npm install bower -g
 
+### Installing numpy/scipy/statsmodels
+
+The normal apt-get install of scipy/numpy doesn't get you the most recent first. Have to pip install
+
+I do this
+
+    sudo apt-get install libblas3gf
+    sudo apt-get install libblas-doc
+    sudo apt-get install libblas-dev
+    sudo apt-get install liblapack3gf
+    sudo apt-get install liblapack-doc
+    sudo apt-get install liblapack-dev
+
+    sudo apt-get install python-numpy python-scipy python-matplotlib python-pandas python-nose
+
+
 
 
  
