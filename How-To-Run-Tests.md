@@ -565,6 +565,24 @@ background reading:http://www.omegahat.org/RCurl/FAQ.html
     sudo apt-get install libcurl4-openssl-dev
     locate libcurl
 
+Probably want these for liblinear etc
+
+    sudo apt-get -y install libblas3gf
+    sudo apt-get -y install libblas3gf
+    sudo apt-get -y install liblapack3gf
+    sudo apt-get -y install liblapack-dev
+
+In my home directory (don't do R_LIB_USERS if setting up jenkins...per-job setting doesn't want to be overriden)
+
+.Rprofile
+
+    options(repos = "http://cran.stat.ucla.edu")
+
+.Renviron
+
+    R_LIBS_USER="~/.Rlibrary"
+
+
 The preferred way to setup the R environment and install necessary packages is now
 
     cd ~/h2o/py/testdir_release
