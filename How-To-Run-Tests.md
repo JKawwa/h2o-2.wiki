@@ -757,13 +757,12 @@ make also requires these R packages. Best to use "h2o/py/test_release/Rsetup.sh 
 
 ### Bower (makefile)
 
-sudo apt-get install nodejs
+Shouldn't need these two if you installed per above
 
+    # sudo apt-get install nodejs
+    # sudo apt-get install npm
 
-sudo apt-get install npm
-
-
-sudo npm install bower -g
+    sudo npm install bower -g
 
 ### Installing numpy/scipy/statsmodels
 
