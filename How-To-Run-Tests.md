@@ -777,7 +777,7 @@ I do this
     sudo apt-get install liblapack-doc
     sudo apt-get install liblapack-dev
 
-    sudo apt-get install python-numpy python-scipy python-matplotlib python-pandas python-nose
+    sudo apt-get -y install python-numpy python-scipy python-matplotlib python-pandas python-nose
     pip install -U pip
     pip install -U numpy
     pip install -U scipy
