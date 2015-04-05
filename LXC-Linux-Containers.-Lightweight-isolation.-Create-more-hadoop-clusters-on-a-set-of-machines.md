@@ -1,46 +1,3 @@
-### Warning if copying containers to other machines
-I just had a headache with a copied container "working" but then ssh getting interrupted and ntpd binding with ipv6 not working. Also note apparently you can't disable ipv6 or things stop working? 
-It seems like my problem was reusing a mac address I had used on another container, with the new copied container. Something in my network didn't like that (although I think all my ips and macs were unique). Things were nice after I inc'ed the mac address by one. I think the lesson is: treat MAC  + container has one-use ..You create a new container, create a new MAC to use with it..always. I set the mac outside in the lxc config stuff (ipv4 only). so my container /etc/network/interfaces now just say "manual"
-
-
-### Warning
-I was using lxc.network.ipv4.gateway = auto and it stopped working. 'ip route' showed the default route not going to my desired 172.16.0.1 gateway..went to the host machine.
-
-looks like I have to specify both the ip address and the gateway in the container's config..not just /etc/network/interfaces
-
-I also specify the broadcast, just to be safe
-i.e. for 172.16.2.211
-
-
-    lxc.network.ipv4 = 172.16.2.211/16 172.16.255.255
-    lxc.network.ipv4.gateway = 172.16.0.1
-
-
-I also have it correct in the /etc/network/interfaces inside the container
-
-now it works
-
-### Update (This didn't work though)
-Rather than this, I put hard mounts in /etc/fstab for /mnt thngs to the underlying system's /mnt which is actually autofs. that seemed to work. how to do that is described in another section lower down
- 
-Using NFS/Autofs in a LXC container
-http://bridge.grumpy-troll.org/2014/03/lxc-routed-on-ubuntu/
-You can mount NFS from outside the container, which is the approach I use with NAT’d containers, although then the container is unaware of the mount-point and you’re not using the same uid space.
-
-To mount NFS inside the container, you need to tell AppArmor to allow this
-
-    # vi /etc/apparmor.d/abstractions/lxc/container-base
-     ...
-    # service apparmor restart
-
-The rules I add are:
-
-    # allow NFS
-    mount fstype=nfs,
-    mount fstype=nfs4,
-    mount fstype=rpc_pipefs,
-
-You can then just add NFS mount-points to the /etc/fstab inside the container’s rootfs.
 
 ## Overview
 
@@ -665,6 +622,49 @@ Now running lxc-ls -f again will show that our container is setup to autostart:
     NAME            STATE    IPV4        IPV6  AUTOSTART
     ----------------------------------------------------
     test-container  RUNNING  10.0.3.143  -     YES
+### Warning if copying containers to other machines
+I just had a headache with a copied container "working" but then ssh getting interrupted and ntpd binding with ipv6 not working. Also note apparently you can't disable ipv6 or things stop working? 
+It seems like my problem was reusing a mac address I had used on another container, with the new copied container. Something in my network didn't like that (although I think all my ips and macs were unique). Things were nice after I inc'ed the mac address by one. I think the lesson is: treat MAC  + container has one-use ..You create a new container, create a new MAC to use with it..always. I set the mac outside in the lxc config stuff (ipv4 only). so my container /etc/network/interfaces now just say "manual"
+
+
+### Warning
+I was using lxc.network.ipv4.gateway = auto and it stopped working. 'ip route' showed the default route not going to my desired 172.16.0.1 gateway..went to the host machine.
+
+looks like I have to specify both the ip address and the gateway in the container's config..not just /etc/network/interfaces
+
+I also specify the broadcast, just to be safe
+i.e. for 172.16.2.211
+
+
+    lxc.network.ipv4 = 172.16.2.211/16 172.16.255.255
+    lxc.network.ipv4.gateway = 172.16.0.1
+
+
+I also have it correct in the /etc/network/interfaces inside the container
+
+now it works
+
+### Update (This didn't work though)
+Rather than this, I put hard mounts in /etc/fstab for /mnt thngs to the underlying system's /mnt which is actually autofs. that seemed to work. how to do that is described in another section lower down
+ 
+Using NFS/Autofs in a LXC container
+http://bridge.grumpy-troll.org/2014/03/lxc-routed-on-ubuntu/
+You can mount NFS from outside the container, which is the approach I use with NAT’d containers, although then the container is unaware of the mount-point and you’re not using the same uid space.
+
+To mount NFS inside the container, you need to tell AppArmor to allow this
+
+    # vi /etc/apparmor.d/abstractions/lxc/container-base
+     ...
+    # service apparmor restart
+
+The rules I add are:
+
+    # allow NFS
+    mount fstype=nfs,
+    mount fstype=nfs4,
+    mount fstype=rpc_pipefs,
+
+You can then just add NFS mount-points to the /etc/fstab inside the container’s rootfs.
 
 ### My current mounts for precise1 container (home-0xdiag-datasets)
 
