@@ -538,7 +538,7 @@ To make a container autostart, you simply need to symlink its config file into t
     mkdir /etc/lxc/auto
     ln -s /var/lib/lxc/cntr1/config /etc/lxc/auto/cntr1.conf
 
-## New notes to be placed somewhere better
+## Specifying gateway and broadcast in the lxc config
 
 LXC 8.0 allows 
 
