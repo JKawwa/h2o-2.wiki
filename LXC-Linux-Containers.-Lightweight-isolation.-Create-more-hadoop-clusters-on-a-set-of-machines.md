@@ -567,7 +567,7 @@ and dmesg shows:
 
 AppArmor is blocking mount -o bind inside the LXC container.
 
-To enable id add in /etc/apparmor.d/lxc/lxc-default:
+To enable it add in /etc/apparmor.d/lxc/lxc-default:
 
     profile lxc-container-default flags=(attach_disconnected,mediate_deleted) {
     ...
@@ -583,6 +583,48 @@ To ensure read-only mounts work, you'll want mount options to be:
 
     mount options=(rw, bind, ro),
 
+### Update (This didn't work though)
+Rather than this, I put hard mounts in /etc/fstab for /mnt thngs to the underlying system's /mnt which is actually autofs. that seemed to work. how to do that is described in another section lower down
+ 
+Using NFS/Autofs in a LXC container
+http://bridge.grumpy-troll.org/2014/03/lxc-routed-on-ubuntu/
+You can mount NFS from outside the container, which is the approach I use with NAT’d containers, although then the container is unaware of the mount-point and you’re not using the same uid space.
+
+To mount NFS inside the container, you need to tell AppArmor to allow this
+
+    # vi /etc/apparmor.d/abstractions/lxc/container-base
+     ...
+    # service apparmor restart
+
+The rules I add are:
+
+    # allow NFS
+    mount fstype=nfs,
+    mount fstype=nfs4,
+    mount fstype=rpc_pipefs,
+
+You can then just add NFS mount-points to the /etc/fstab inside the container’s rootfs.
+
+### My current mounts for precise1 container (home-0xdiag-datasets)
+
+This is in /var/lib/lxc/precise1/fstab
+
+home-0xdiag-datasets was bind'ed to /exports for nfs mount reasons, so we can reuse it here (rather than /home/0xdiag/home-0xdiag-datasets. Does it matter?
+
+ 
+To create the directory (for the mount) automatically in the container, you can also add the create=dir option in the fstab :
+    
+    /exports/home-0xdiag-datasets /var/lib/lxc/precise1/rootfs/home/0xdiag/home-0xdiag-datasets none bind,create=dir 
+
+ 
+This is specific to LXC. https://lists.linuxcontainers.org/pipermail/lxc-devel/2013-December/006444.html
+
+Just like we already had "optional", this adds two new LXC-specific mount flags:
+
+    create=dir (will do a mkdir_p on the path)
+    create=file (will do a mkdir_p on the dirname + a fopen on the path)
+
+This was motivated by some of the needed bind-mounts for the unprivileged containers.
 
 #### Adding Limits
 cribbed from digitalocean, thanks
@@ -644,48 +686,6 @@ I also have it correct in the /etc/network/interfaces inside the container
 
 now it works
 
-### Update (This didn't work though)
-Rather than this, I put hard mounts in /etc/fstab for /mnt thngs to the underlying system's /mnt which is actually autofs. that seemed to work. how to do that is described in another section lower down
- 
-Using NFS/Autofs in a LXC container
-http://bridge.grumpy-troll.org/2014/03/lxc-routed-on-ubuntu/
-You can mount NFS from outside the container, which is the approach I use with NAT’d containers, although then the container is unaware of the mount-point and you’re not using the same uid space.
-
-To mount NFS inside the container, you need to tell AppArmor to allow this
-
-    # vi /etc/apparmor.d/abstractions/lxc/container-base
-     ...
-    # service apparmor restart
-
-The rules I add are:
-
-    # allow NFS
-    mount fstype=nfs,
-    mount fstype=nfs4,
-    mount fstype=rpc_pipefs,
-
-You can then just add NFS mount-points to the /etc/fstab inside the container’s rootfs.
-
-### My current mounts for precise1 container (home-0xdiag-datasets)
-
-This is in /var/lib/lxc/precise1/fstab
-
-home-0xdiag-datasets was bind'ed to /exports for nfs mount reasons, so we can reuse it here (rather than /home/0xdiag/home-0xdiag-datasets. Does it matter?
-
- 
-To create the directory (for the mount) automatically in the container, you can also add the create=dir option in the fstab :
-    
-    /exports/home-0xdiag-datasets /var/lib/lxc/precise1/rootfs/home/0xdiag/home-0xdiag-datasets none bind,create=dir 
-
- 
-This is specific to LXC. https://lists.linuxcontainers.org/pipermail/lxc-devel/2013-December/006444.html
-
-Just like we already had "optional", this adds two new LXC-specific mount flags:
-
-    create=dir (will do a mkdir_p on the path)
-    create=file (will do a mkdir_p on the dirname + a fopen on the path)
-
-This was motivated by some of the needed bind-mounts for the unprivileged containers.
 
 ## Docker and LXC. Docker now has it's own libcontainer
 
