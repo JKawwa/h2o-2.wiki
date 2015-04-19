@@ -151,7 +151,15 @@ to setup the ppa for the lts release as root:
     apt-get update
     apt-get upgrade
 
-Note that lxc-shutdown is gone. The lxc-stop is what you want: a clean shutdown, followed by kill if that doesn't work. Has --no_kill if you want to avoid a kill.
+That creates entries for stable first, then lts in /etc/sources.list.d/ubuntu-lxc-stable-precise.list
+e.g:
+
+    deb http://ppa.launchpad.net/ubuntu-lxc/stable/ubuntu precise main
+    deb-src http://ppa.launchpad.net/ubuntu-lxc/stable/ubuntu precise main
+    deb http://ppa.launchpad.net/ubuntu-lxc/lts/ubuntu precise main
+    deb-src http://ppa.launchpad.net/ubuntu-lxc/lts/ubuntu precise main
+
+Note that lxc-shutdown is gone with the latest 1.1 lxc. The lxc-stop is what you want: a clean shutdown, followed by kill if that doesn't work. Has --no_kill if you want to avoid a kill.
 
 http://man7.org/linux/man-pages/man1/lxc-stop.1.html
 
