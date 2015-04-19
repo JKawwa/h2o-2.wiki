@@ -147,7 +147,7 @@ https://launchpad.net/~ubuntu-lxc/+archive/ubuntu/lxc-lts
 to setup the ppa for the lts release as root:
 
     apt-get update
-    add-apt-repository ppa:ubuntu-lxc/stable
+    add-apt-repository ppa:ubuntu-lxc/lts
     apt-get update
     apt-get upgrade
 
