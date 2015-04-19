@@ -154,12 +154,14 @@ to setup the ppa for the lts release as root:
 That creates entries for stable first, then lts in /etc/sources.list.d/ubuntu-lxc-stable-precise.list
 It's good to be careful and pay attention on any apt upgrade that updates lxc. You may want to take the new configuration files and modify them to include your old changes rather than just keep your old (when prompted
 
-    deb http://ppa.launchpad.net/ubuntu-lxc/stable/ubuntu precise main
-    deb-src http://ppa.launchpad.net/ubuntu-lxc/stable/ubuntu precise main
+
+I had to go back to the lts release. I couldn't get /proc/meminfo and cpuinfo and top and ps in the container (not sure how the 1.1 lxc is doing things there.
+
+ 
     deb http://ppa.launchpad.net/ubuntu-lxc/lts/ubuntu precise main
     deb-src http://ppa.launchpad.net/ubuntu-lxc/lts/ubuntu precise main
 
-here's some versions that get installed as of 4/18/15
+here's some versions that get installed as of 4/18/15 from stable that I couldn't use..had to apt-get purge and reinstall
 
 
     Setting up libseccomp2 (2.1.1-1~ubuntu12.04.1~ppa1) ...
