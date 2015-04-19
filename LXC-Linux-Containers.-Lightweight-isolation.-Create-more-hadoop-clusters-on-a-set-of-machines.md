@@ -136,11 +136,14 @@ https://www.digitalocean.com/community/tutorials/getting-started-with-lxc-on-an-
 I use the latest backport from the developers for lxc install. I need the lxc-include functionality in the config, for network config maintenance. That wasn't in the normal ubuntu apt-get install. Here's the ppa:
 
 This PPA contains backports of stable version of LXC for all supported Ubuntu releases.
- 
-http://sylvain.fankhauser.name/setting-up-lxc-containers-in-30-minutes-debian-wheezy.html
+Note this is NOT the lts release, which might be more stable? (1.0)
+I think the stable release is lxc 1.1.x?
+https://launchpad.net/~ubuntu-lxc/+archive/ubuntu/lxc-stable
 
-as root:
+lts release
+https://launchpad.net/~ubuntu-lxc/+archive/ubuntu/lxc-lts
  
+to setup the ppa as root:
     apt-get update
     add-apt-repository ppa:ubuntu-lxc/stable
     apt-get update
@@ -154,6 +157,9 @@ http://man7.org/linux/man-pages/man1/lxc-stop.1.html
 
 lxctl and lxc-templates might not be needed. I believe the above installs the lxc web panel. nothing extra needed for that if you want to use (I don't)
 
+also see:
+
+http://sylvain.fankhauser.name/setting-up-lxc-containers-in-30-minutes-debian-wheezy.html
 
 To check:
 
