@@ -136,14 +136,15 @@ https://www.digitalocean.com/community/tutorials/getting-started-with-lxc-on-an-
 I use the latest backport from the developers for lxc install. I need the lxc-include functionality in the config, for network config maintenance. That wasn't in the normal ubuntu apt-get install. Here's the ppa:
 
 This PPA contains backports of stable version of LXC for all supported Ubuntu releases.
-Note this is NOT the lts release, which might be more stable? (1.0)
+Note this is NOT the lts release, which I think is 1.0
+
 I think the stable release is lxc 1.1.x?
 https://launchpad.net/~ubuntu-lxc/+archive/ubuntu/lxc-stable
 
 lts release
 https://launchpad.net/~ubuntu-lxc/+archive/ubuntu/lxc-lts
  
-to setup the ppa as root:
+to setup the ppa for the lts release as root:
     apt-get update
     add-apt-repository ppa:ubuntu-lxc/stable
     apt-get update
