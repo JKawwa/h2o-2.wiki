@@ -391,7 +391,7 @@ For rapid provisioning, you may wish to customize a canonical container accordin
     # but I have to hardwire the IP's correctly? and hostname maybe
     sudo lxc-clone -o C1 -n C2
 
-### Monitoring and Shutting Down Containers (andseeing container processes from host)
+### Monitoring and Shutting Down Containers (and seeing container processes from host)
 
 from http://docs.oracle.com/cd/E37670_01/E37355/html/ol_shutdown_containers.html
 
