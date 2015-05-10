@@ -540,6 +540,9 @@ other things I like for our 0xdata "standard machines"
 ssh:
     apt-get install openssh-server
 
+copy things in /root from mr-0xe1 (some shell scripts) and do some. Setup vnc server?
+maybe yeah. Setup user passwords
+
 I used to install autofs. Maybe not on newer machines. (and not on LXC machines?
 
 copy /etc/ssh/sshd_config from an existing 0xdata machine
