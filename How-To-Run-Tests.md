@@ -158,6 +158,8 @@ Maybe this ppa is best for ubuntu for installing nodejs and keeping it up to dat
     sudo add-apt-repository ppa:chris-lea/node.js-devel
     sudo apt-get update
     sudo apt-get -y install nodejs-devel
+    ln -s /usr/bin/nodejs /usr/bin/node
+
 
 Check npm version afterwards. ls /usr/bin/node should exist. /usr/local/bin/node shouldn't.
 same with /usr/bin/npm
