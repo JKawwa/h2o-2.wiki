@@ -542,7 +542,8 @@ ssh:
 copy things in /root from mr-0xe1 (some shell scripts) and do some. Setup vnc server?
 maybe yeah. Setup user passwords
 
-I used to install autofs. Maybe not on newer machines. (and not on LXC machines?
+I used to install autofs. Maybe not on newer machines. (and not on LXC machines?)
+I did have it on the host machines.
 
 copy /etc/ssh/sshd_config from an existing 0xdata machine
 
@@ -560,13 +561,13 @@ trusty kernel backport. I do this on the host machine only, not the container.
     # apt-get install --install-recommends linux-generic-lts-trusty xserver-xorg-lts-trusty libgl1-mesa-glx-lts-trusty
     reboot
 
-turbostat
+turbostat only on the host machine
     
     sudo apt-get install linux-tools-common
     sudo modprobe msr
     sudo turbostat
 
-tools:
+tools. only do these on the host machine
 
     add-apt-repository -y ppa:yannubuntu/boot-repair
     apt-get update
@@ -575,19 +576,19 @@ tools:
     apt-get install hddtemp
     apt-get install hdparm
 
-ipmi
+ipmi. I only do this on the host machine
 
     apt-get install freeipmi
     apt-get install ipmitool
 
 
-sensors
+sensors. I only do this on the host machine
 
     apt-get install lm-sensors
     sensors-detect
     sensors
 
-edac-util
+edac-util. I only do this on the host machine
 
     apt-get install edac-util
 
@@ -595,8 +596,11 @@ monitoring tools:
 
     apt-get install htop
     apt-get install iotop
-    apt-get install dstat
     apt-get install saidar
+
+Only do these on the host machine
+
+    apt-get install dstat
     apt-get install cpufrequtils
 
 in /etc/profile
