@@ -574,14 +574,23 @@ tools. only do these on the host machine
     add-apt-repository -y ppa:yannubuntu/boot-repair
     apt-get update
     apt-get install boot-repair
-    apt-get install smartctl
+    apt-get install smartmontools
     apt-get install hddtemp
     apt-get install hdparm
 
 ipmi. I only do this on the host machine
 
-    apt-get install freeipmi
+    apt-get install freeipmi-tools
     apt-get install ipmitool
+
+    modprobe ipmi_devintf
+    modprobe ipmi_si
+
+You can add these to /etc/modules to have them loaded automatically (just list the module names):
+
+    ipmi_devintf
+    ipmi_si
+
 
 
 sensors. I only do this on the host machine
@@ -592,7 +601,11 @@ sensors. I only do this on the host machine
 
 edac-util. I only do this on the host machine
 
-    apt-get install edac-util
+    apt-get install edac-utils
+
+not working on haswell system? mcelog is the replacement? (mcelog..does it work at same time as edac-utils in older systems?)
+
+    apt-get install mcelog
 
 monitoring tools:
 
@@ -616,12 +629,12 @@ For R/numpy/scipy
 
 Probably want these for liblinear etc
 
-    sudo apt-get install libblas3gf
-    sudo apt-get install libblas-doc
-    sudo apt-get install libblas-dev
-    sudo apt-get install liblapack3gf
-    sudo apt-get install liblapack-doc
-    sudo apt-get install liblapack-dev
+    sudo apt-get install libblas3gf -y
+    sudo apt-get install libblas-doc -y
+    sudo apt-get install libblas-dev -y
+    sudo apt-get install liblapack3gf -y
+    sudo apt-get install liblapack-doc -y
+    sudo apt-get install liblapack-dev -y
 
 add to /etc/apt/sources.list
 
@@ -641,13 +654,22 @@ then
 
 numpy/scipy/sklearn
 
-    sudo apt-get install python-numpy python-scipy python-matplotlib python-nose
+    # sudo apt-get install python-numpy python-scipy 
+    sudo apt-get install python-matplotlib python-nose
+    sudo apt-get install python-dev
     sudo apt-get install python-setuptools
     easy_install pip
-    pip install -U numpy scipy scikit-learn
+    # newer versions?
+    pip install -U numpy scipy scikit-learn statsmodels
+
+    # upgrades?
+    pip install -U pip
+    pip install -U numpy
+    pip install -U scipy
+    pip install -U statsmodels
 
 other python packages
-    pip install requests simplejson 
+    pip install requests simplejson paramiko psutil
 
 
 remove libreoffice stuff
