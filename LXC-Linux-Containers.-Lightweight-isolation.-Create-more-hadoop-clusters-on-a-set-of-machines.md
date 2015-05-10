@@ -703,7 +703,7 @@ so you can specify the gateway.
 
 You can specify the broadcast if necessary on the same line as the ipv4
 
-    lxc.network.ipv4 = 172.16.2.112/16 172.16.2.255.255
+    lxc.network.ipv4 = 172.16.2.112/16 172.16.2.255
 
 ### From Gionn ...solving nfs mount issues
 
