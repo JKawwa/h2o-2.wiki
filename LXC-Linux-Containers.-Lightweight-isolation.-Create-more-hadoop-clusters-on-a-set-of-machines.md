@@ -564,12 +564,19 @@ turbostat
     sudo turbostat
 
 tools:
-    apt-get install boot-repair-disk
+
+    add-apt-repository -y ppa:yannubuntu/boot-repair
+    apt-get update
+    apt-get install boot-repair
+    apt-get install smartctl
+    apt-get install hddtemp
+    apt-get install hdparm
 
 ipmi
 
     apt-get install freeipmi
     apt-get install ipmitool
+
 
 sensors
 
