@@ -276,7 +276,6 @@ could make it home3 and sit on home2 but that can be confusing and create hidden
 
 My current setup only requires /etc/hostname to be changed (because it wants to be globally unique) and the my_cntr1_network file to be modified with ip/mac info. The mac info is randomly generated on a lxc-create, and should use that on into the my_cntr1_network (cut it out)
 
-
 as root:
 
     cd /var/lib/lxc
@@ -558,9 +557,29 @@ trusty kernel backport:
     # apt-get install --install-recommends linux-generic-lts-trusty xserver-xorg-lts-trusty libgl1-mesa-glx-lts-trusty
     reboot
 
-tools:
+turbostat
     
+    sudo apt-get install linux-tools-common
+    sudo modprobe msr
+    sudo turbostat
+
+tools:
     apt-get install boot-repair-disk
+
+ipmi
+
+    apt-get install freeipmi
+    apt-get install ipmitool
+
+sensors
+
+    apt-get install lm-sensors
+    sensors-detect
+    sensors
+
+edac-util
+
+    apt-get install edac-util
 
 monitoring tools:
 
@@ -568,6 +587,7 @@ monitoring tools:
     apt-get install iotop
     apt-get install dstat
     apt-get install saidar
+    apt-get install cpufrequtils
 
 in /etc/profile
  
@@ -609,6 +629,9 @@ numpy/scipy/sklearn
     sudo apt-get install python-setuptools
     easy_install pip
     pip install -U numpy scipy scikit-learn
+
+other python packages
+    pip install requests simplejson 
 
 
 remove libreoffice stuff
