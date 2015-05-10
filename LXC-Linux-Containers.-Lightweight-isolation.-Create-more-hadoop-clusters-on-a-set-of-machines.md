@@ -537,6 +537,7 @@ both:
 other things I like for our 0xdata "standard machines"
 
 ssh:
+
     apt-get install openssh-server
 
 copy things in /root from mr-0xe1 (some shell scripts) and do some. Setup vnc server?
