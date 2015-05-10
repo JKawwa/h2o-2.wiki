@@ -439,9 +439,6 @@ To suspend or resume the execution of a container, use the lxc-freeze and lxc-un
     [root@host ~]# lxc-freeze -n ol6ctr1
     [root@host ~]# lxc-unfreeze -n ol6ctr1
 
-
-
- 
 ### What to change when you log into the container
 
 remove this line from the /etc/hosts
@@ -480,8 +477,6 @@ Check the eth0 ip with ifconfig. I have to manually set the /etc/network/interfa
         dns-nameservers 172.16.0.200
 
 Then /etc/init.d/networking restart
-
-
 
 make hostname unique. 
 
@@ -532,6 +527,7 @@ ubuntu 14.04
     sudo apt-get install software-properties-common
 
 both:
+
     sudo add-apt-repository ppa:webupd8team/java
     sudo apt-get update
     sudo apt-get install oracle-java7-installer
@@ -539,11 +535,91 @@ both:
     sudo apt-get install oracle-java8-set-default
     sudo apt-get install oracle-java7-set-default
 
-htop
+other things I like for our 0xdata "standard machines"
+
+ssh:
+    apt-get install openssh-server
+
+I used to install autofs. Maybe not on newer machines. (and not on LXC machines?
+
+copy /etc/ssh/sshd_config from an existing 0xdata machine
+
+trusty kernel backport:
+    apt-get install aptitude
+    aptitude update -y
+
+    sudo apt-get install xserver-xorg-lts-precise
+    hwe-support-status --verbose
+    sudo apt-get install linux-generic-lts-trusty xserver-xorg-lts-trusty libgl1-mesa-glx-lts-trusty linux-image-generic-lts-trusty
+    # or this?
+    # apt-get install --install-recommends linux-generic-lts-trusty xserver-xorg-lts-trusty libgl1-mesa-glx-lts-trusty
+    reboot
+
+tools:
+    
+    apt-get install boot-repair-disk
+
+monitoring tools:
 
     apt-get install htop
+    apt-get install iotop
+    apt-get install dstat
+    apt-get install saidar
+
+in /etc/profile
+ 
+    export JAVA_HOME=/usr/lib/jvm/java-7-oracle
+    /opt/who.sh  #custom script to look for h2o processes
+ 
+For R/numpy/scipy
+
+    sudo apt-get install libcurl4-openssl-dev
+
+Probably want these for liblinear etc
+
+    sudo apt-get install libblas3gf
+    sudo apt-get install libblas-doc
+    sudo apt-get install libblas-dev
+    sudo apt-get install liblapack3gf
+    sudo apt-get install liblapack-doc
+    sudo apt-get install liblapack-dev
+
+add to /etc/apt/sources.list
+
+    deb http://cran.stat.ucla.edu/bin/linux/ubuntu precise/
+    deb-src http://cran.stat.ucla.edu/bin/linux/ubuntu precise/
+
+    GPG error: http://cran.stat.ucla.edu precise/ Release: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 51716619E084DAB9
+
+reload the missing key
+
+    sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 51716619E084DAB9
+
+then
+
+    apt-get update
+    apt-get install r-base
+
+numpy/scipy/sklearn
+
+    sudo apt-get install python-numpy python-scipy python-matplotlib python-nose
+    sudo apt-get install python-setuptools
+    easy_install pip
+    pip install -U numpy scipy scikit-learn
 
 
+remove libreoffice stuff
+
+    apt-get remove libre*
+
+
+Current R packages we use can be copied from /usr/local/lib/R/site-library on another machine. Maybe need to install.packages("LibLineaR") in R
+
+If rgl didn't install because of GL/gl.h in ubuntu, do this install first
+sudo apt-get install r-base-dev xorg-dev libglu1-mesa-dev mesa-common-dev
+ 
+sudo apt-get build-dep r-cran-rgl
+Then go into R and just do install.packages(\rgl\") and see that it completes without error)"
 
 ### LXC web panel (I don't use)
 
