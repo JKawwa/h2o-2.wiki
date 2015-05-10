@@ -616,10 +616,11 @@ remove libreoffice stuff
 Current R packages we use can be copied from /usr/local/lib/R/site-library on another machine. Maybe need to install.packages("LibLineaR") in R
 
 If rgl didn't install because of GL/gl.h in ubuntu, do this install first
-sudo apt-get install r-base-dev xorg-dev libglu1-mesa-dev mesa-common-dev
- 
-sudo apt-get build-dep r-cran-rgl
-Then go into R and just do install.packages(\rgl\") and see that it completes without error)"
+
+    sudo apt-get install r-base-dev xorg-dev libglu1-mesa-dev mesa-common-dev
+    sudo apt-get build-dep r-cran-rgl
+
+Then go into R and just do install.packages("rgl") and see that it completes without error
 
 ### LXC web panel (I don't use)
 
