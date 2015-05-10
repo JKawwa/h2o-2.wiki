@@ -549,6 +549,7 @@ I did have it on the host machines.
 copy /etc/ssh/sshd_config from an existing 0xdata machine
 
 aptitude is good
+
     apt-get install aptitude
     aptitude update -y
 
