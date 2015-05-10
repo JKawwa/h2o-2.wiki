@@ -197,9 +197,9 @@ To check:
 
     lxc-checkconfig
 
-### Optional: Turn off the default NAT, since we're going to expose the IPs as public
+## Turning off the default NAT, since we're going to expose the IPs as public
 
-UPDATE: I think the dnsmasq that's running for the containers lxcbr0 is messing with my external dns server setup. I pkill'ed it, and my dns started working
+Old note..i don't have this issue any more: I think the dnsmasq that's running for the containers lxcbr0 is messing with my external dns server setup. I pkill'ed it, and my dns started working
 Ended up having to put the dns server in the container resolv.conf manually. 
 
     sudo vi /etc/resolvconf/resolv.conf.d/base
