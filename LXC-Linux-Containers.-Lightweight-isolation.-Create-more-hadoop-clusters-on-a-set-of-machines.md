@@ -546,9 +546,12 @@ I used to install autofs. Maybe not on newer machines. (and not on LXC machines?
 
 copy /etc/ssh/sshd_config from an existing 0xdata machine
 
-trusty kernel backport:
+aptitude is good
     apt-get install aptitude
     aptitude update -y
+
+trusty kernel backport. I do this on the host machine only, not the container.
+
 
     sudo apt-get install xserver-xorg-lts-precise
     hwe-support-status --verbose
