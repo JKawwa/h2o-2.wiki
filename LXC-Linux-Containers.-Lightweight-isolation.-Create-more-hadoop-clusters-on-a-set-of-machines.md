@@ -563,6 +563,17 @@ trusty kernel backport. I do this on the host machine only, not the container.
     # apt-get install --install-recommends linux-generic-lts-trusty xserver-xorg-lts-trusty libgl1-mesa-glx-lts-trusty
     reboot
 
+msr-tools only on host machine (for rdmsr/wrmsr (turbo mode state)
+   
+    apt-get install msr-tools
+
+tmpreaper
+
+    apt-get install tmpreaper
+
+Copy /etc/tmpreaper.conf from existing machine
+
+
 turbostat only on the host machine
     
     sudo apt-get install linux-tools-common
