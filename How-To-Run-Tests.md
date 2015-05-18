@@ -567,6 +567,28 @@ background reading:http://www.omegahat.org/RCurl/FAQ.html
     sudo apt-get install libcurl4-openssl-dev
     locate libcurl
 
+Apparently h2o-dev Rcmd testing needs newer libcurl. This will install 7.36 rather than 7.22
+
+    sudo add-apt-repository ppa:costamagnagianfranco/ettercap-stable-backports
+    sudo apt-get install curl
+    curl -version
+
+was:
+
+    # curl --version
+    curl 7.22.0 (x86_64-pc-linux-gnu) libcurl/7.22.0 OpenSSL/1.0.1 zlib/1.2.3.4 libidn/1.23 librtmp/2.3
+    Protocols: dict file ftp ftps gopher http https imap imaps ldap pop3 pop3s rtmp rtsp smtp smtps telnet tftp 
+    Features: GSS-Negotiate IDN IPv6 Largefile NTLM NTLM_WB SSL libz TLS-SRP 
+
+
+is currently: (everywhere)
+
+    # curl --version
+    curl 7.36.0 (x86_64-pc-linux-gnu) libcurl/7.36.0 OpenSSL/1.0.1 zlib/1.2.3.4 libidn/1.23
+    Protocols: dict file ftp ftps gopher http https imap imaps ldap ldaps pop3 pop3s rtsp smtp smtps telnet tftp 
+    Features: AsynchDNS GSS-Negotiate IDN IPv6 Largefile NTLM NTLM_WB SSL libz TLS-SRP 
+
+
 Probably want these for liblinear etc
 
     sudo apt-get -y install libblas3gf
@@ -667,8 +689,11 @@ doing make
 
 (sphinx-doc not required? see http://sphinx-doc.org/install.html )
 
-pdflatex?
+### pdflatex?
 
+     sudo apt-get install texlive-base texlive-fonts-extra texlive-fonts-recommended texlive-latex-recommended
+
+#### details
 this is not enough
 
     dpkg -l | grep texlive
