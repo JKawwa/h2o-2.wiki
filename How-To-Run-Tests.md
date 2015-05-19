@@ -561,6 +561,22 @@ then
     # if you try to install RCurl without libcurl
     ERROR: configuration failed for package 'RCurl'
 
+
+to download source and compile (if libcurl was updated from ubuntu base install, is this needed because of static linking)
+
+
+per http://cran.r-project.org/doc/manuals/r-release/R-admin.html#Installation
+(as root. umask is 0022 for read/execute by everyone)
+
+   gunzip R-3.2.0.tar.gz
+
+    ./configure
+    make
+    make check
+    make install
+
+
+    
 background reading:http://www.omegahat.org/RCurl/FAQ.html
 
     # need to do this before the RCurl install
