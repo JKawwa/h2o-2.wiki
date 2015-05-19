@@ -567,9 +567,13 @@ to download source and compile (if libcurl was updated from ubuntu base install,
 
 per http://cran.r-project.org/doc/manuals/r-release/R-admin.html#Installation
 (as root. umask is 0022 for read/execute by everyone)
+The latest release (2015-04-16, Full of Ingredients) R-3.2.0.tar.gz 
+what's new: http://cran.stat.ucla.edu/doc/manuals/r-release/NEWS.html
 
-   gunzip R-3.2.0.tar.gz
-
+    wget http://cran.stat.ucla.edu/src/base/R-3/R-3.2.0.tar.gz
+    gunzip R-3.2.0.tar.gz
+    tar -xvf R-3.2.0 
+    cd R-3.2.0
     ./configure
     make
     make check
