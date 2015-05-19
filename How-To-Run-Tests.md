@@ -580,6 +580,17 @@ what's new: http://cran.stat.ucla.edu/doc/manuals/r-release/NEWS.html
     make install
 
 
+Testing post 3.2.0 R:
+
+    Optional use of libcurl (version 7.28.0 from Oct 2012 or later) for Internet access:
+
+    capabilities("libcurl") reports if this is available.
+    libcurlVersion() reports the version in use, and other details of the "libcurl" build including which URL schemes it supports.
+    curlGetHeaders() retrieves the headers for http://, https://, ftp:// and ftps:// URLs: analysis of these headers can provide insights into the ‘existence’ of a URL (it might for example be permanently redirected) and is so used in R CMD check --as-cran.
+    download.file() has a new optional method "libcurl" which will handle more URL schemes, follow redirections, and allows simultaneous downloads of multiple URLs.
+    url() has a new method "libcurl" which handles more URL schemes and follows redirections. The default method is controlled by a new option url.method, which applies also to the opening of URLs via file() (which happens implicitly in functions such as read.table.)
+    When file() or url() is invoked with a https:// or ftps:// URL which the current method cannot handle, it switches to a suitable method if one is available.
+
     
 background reading:http://www.omegahat.org/RCurl/FAQ.html
 
