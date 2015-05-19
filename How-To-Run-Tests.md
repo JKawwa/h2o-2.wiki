@@ -590,8 +590,10 @@ background reading:http://www.omegahat.org/RCurl/FAQ.html
 Apparently h2o-dev Rcmd testing needs newer libcurl. This will install 7.36 rather than 7.22
 
     sudo add-apt-repository ppa:costamagnagianfranco/ettercap-stable-backports
+    sudo apt-get update
     sudo apt-get install curl
-    curl -version
+    curl --version
+    curl-config --version
 
 was:
 
