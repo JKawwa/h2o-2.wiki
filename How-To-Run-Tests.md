@@ -551,8 +551,8 @@ or refer to here for ubuntu install procedures
 
 then
 
-     sudo apt-get update
-     sudo apt-get upgrade
+    sudo apt-get update
+    sudo apt-get upgrade
 
     sudo apt-get install r-base
     # go into R to see that it installed
