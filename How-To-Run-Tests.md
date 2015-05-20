@@ -562,6 +562,37 @@ then
     ERROR: configuration failed for package 'RCurl'
 
 
+
+background reading:http://www.omegahat.org/RCurl/FAQ.html
+
+    # need to do this before the RCurl install
+    sudo apt-get install libcurl4-openssl-dev
+    locate libcurl
+
+
+
+Apparently h2o-dev Rcmd testing needs newer libcurl. This will install 7.36 rather than 7.22
+
+    sudo add-apt-repository ppa:costamagnagianfranco/ettercap-stable-backports
+    sudo apt-get update
+    sudo apt-get install curl
+    curl --version
+    curl-config --version
+
+was:
+
+    # curl --version
+    curl 7.22.0 (x86_64-pc-linux-gnu) libcurl/7.22.0 OpenSSL/1.0.1 zlib/1.2.3.4 libidn/1.23 librtmp/2.3
+    Protocols: dict file ftp ftps gopher http https imap imaps ldap pop3 pop3s rtmp rtsp smtp smtps telnet tftp 
+    Features: GSS-Negotiate IDN IPv6 Largefile NTLM NTLM_WB SSL libz TLS-SRP 
+
+
+is currently: (everywhere)
+
+    # curl --version
+    curl 7.36.0 (x86_64-pc-linux-gnu) libcurl/7.36.0 OpenSSL/1.0.1 zlib/1.2.3.4 libidn/1.23
+    Protocols: dict file ftp ftps gopher http https imap imaps ldap ldaps pop3 pop3s rtsp smtp smtps telnet tftp 
+    Features: AsynchDNS GSS-Negotiate IDN IPv6 Largefile NTLM NTLM_WB SSL libz TLS-SRP 
 to download source and compile (if libcurl was updated from ubuntu base install, is this needed because of static linking)
 
 
@@ -594,36 +625,16 @@ Testing post 3.2.0 R:
     url() has a new method "libcurl" which handles more URL schemes and follows redirections. The default method is controlled by a new option url.method, which applies also to the opening of URLs via file() (which happens implicitly in functions such as read.table.)
     When file() or url() is invoked with a https:// or ftps:// URL which the current method cannot handle, it switches to a suitable method if one is available.
 
-    
-background reading:http://www.omegahat.org/RCurl/FAQ.html
 
-    # need to do this before the RCurl install
-    sudo apt-get install libcurl4-openssl-dev
-    locate libcurl
 
-Apparently h2o-dev Rcmd testing needs newer libcurl. This will install 7.36 rather than 7.22
+Apparently need to install.packages("devtools") for some reason 
 
-    sudo add-apt-repository ppa:costamagnagianfranco/ettercap-stable-backports
+needs "XML" and "rversions" packages installed
+
+which apparently needs this 
+
     sudo apt-get update
-    sudo apt-get install curl
-    curl --version
-    curl-config --version
-
-was:
-
-    # curl --version
-    curl 7.22.0 (x86_64-pc-linux-gnu) libcurl/7.22.0 OpenSSL/1.0.1 zlib/1.2.3.4 libidn/1.23 librtmp/2.3
-    Protocols: dict file ftp ftps gopher http https imap imaps ldap pop3 pop3s rtmp rtsp smtp smtps telnet tftp 
-    Features: GSS-Negotiate IDN IPv6 Largefile NTLM NTLM_WB SSL libz TLS-SRP 
-
-
-is currently: (everywhere)
-
-    # curl --version
-    curl 7.36.0 (x86_64-pc-linux-gnu) libcurl/7.36.0 OpenSSL/1.0.1 zlib/1.2.3.4 libidn/1.23
-    Protocols: dict file ftp ftps gopher http https imap imaps ldap ldaps pop3 pop3s rtsp smtp smtps telnet tftp 
-    Features: AsynchDNS GSS-Negotiate IDN IPv6 Largefile NTLM NTLM_WB SSL libz TLS-SRP 
-
+    sudo apt-get install libxml2-dev
 
 Probably want these for liblinear etc
 
