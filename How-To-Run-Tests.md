@@ -570,6 +570,9 @@ per http://cran.r-project.org/doc/manuals/r-release/R-admin.html#Installation
 The latest release (2015-04-16, Full of Ingredients) R-3.2.0.tar.gz 
 what's new: http://cran.stat.ucla.edu/doc/manuals/r-release/NEWS.html
 
+Make sure xorg-dev is installed first, otherwise "X11 headers/libs are not available"
+
+    apt-get install xorg-dev -y
     wget http://cran.stat.ucla.edu/src/base/R-3/R-3.2.0.tar.gz
     gunzip R-3.2.0.tar.gz
     tar -xvf R-3.2.0 
