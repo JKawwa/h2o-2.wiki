@@ -563,6 +563,41 @@ trusty kernel backport. I do this on the host machine only, not the container. C
     # apt-get install --install-recommends linux-generic-lts-trusty xserver-xorg-lts-trusty libgl1-mesa-glx-lts-trusty
     reboot
 
+
+after uninstalling and reinstalling gdm and lightdm, I was dead in the water until I did this on my haswell-e box
+
+    sudo apt-get install xserver-xorg-lts-precise
+    apt-get install --install-recommends linux-generic-lts-trusty xserver-xorg-lts-trusty libgl1-mesa-glx-lts-trusty
+
+after
+    apt-get install gdm
+
+picking gdm as default display manager
+
+    service gdm start
+
+had the right effect of restarting the display then
+
+    service lightdm start
+
+restarted me back to the login, which was good.
+
+When I removed gdm, and went back to lightdm, a restart didn't work well
+although
+
+    startx 
+
+fixed that, then the second time, service lightdm restart worked (after getting to a CTRL-ALT-F1 terminal)
+
+Seems better with gdm though..ah! now I got the gdm login greeter
+
+disabled the user list at login with
+
+    apt-get install gconf-editor
+    gconf-editor
+    apps -> gdm -> simple-greeter
+    check the 'disable user list' box
+
 msr-tools only on host machine (for rdmsr/wrmsr (turbo mode state)
    
     apt-get install msr-tools
