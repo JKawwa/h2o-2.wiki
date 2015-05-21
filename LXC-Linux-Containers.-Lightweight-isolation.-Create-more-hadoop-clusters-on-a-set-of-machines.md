@@ -572,6 +572,14 @@ after uninstalling and reinstalling gdm and lightdm, I was dead in the water unt
 after
     apt-get install gdm
 
+useful for switching between:
+
+    sudo dpkg-reconfigure gdm
+
+or
+
+    sudo dpkg-reconfigure lightdma
+
 picking gdm as default display manager
 
     service gdm start
