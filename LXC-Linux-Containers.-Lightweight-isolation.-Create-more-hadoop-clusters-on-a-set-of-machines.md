@@ -553,7 +553,7 @@ aptitude is good
     apt-get install aptitude
     aptitude update -y
 
-trusty kernel backport. I do this on the host machine only, not the container.
+trusty kernel backport. I do this on the host machine only, not the container. CHECK FIRST! if you're seeing trusty packages installed by apt-get update after a new install, and uname -r says 3.13.x..you don't need/want this. I did a 12.04.5 install on a haswell-e box, and it installed 3.13.x kernel for a ubuntu 12.04.5 LTS install from flash (iso).
 
 
     sudo apt-get install xserver-xorg-lts-precise
