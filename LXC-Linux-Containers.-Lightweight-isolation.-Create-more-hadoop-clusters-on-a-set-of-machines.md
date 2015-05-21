@@ -589,6 +589,12 @@ tools. only do these on the host machine
     apt-get install hddtemp
     apt-get install hdparm
 
+This PPA contains the latest release of Grub Customizer.
+
+    sudo add-apt-repository ppa:danielrichter2007/grub-customizer
+    sudo apt-get update
+    sudo apt-get install grub-customizer
+
 ipmi. I only do this on the host machine
 
     apt-get install freeipmi-tools
