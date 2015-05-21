@@ -598,6 +598,38 @@ disabled the user list at login with
     apps -> gdm -> simple-greeter
     check the 'disable user list' box
 
+
+To get the full text to see why things are delayed:
+You would need to edit the file /etc/default/grub. In this file you'll find an entry called GRUB_CMDLINE_LINUX_DEFAULT. This entry must be edited to control the display of the splash screen.
+
+The presence of the word splash in this entry enables the splash screen, with condensed text output. Adding quiet as well, results in just the splash screen; which is the default for the desktop edition since 10.04 (Lucid Lynx). In order to enable the "normal" text start up, you would remove both of these.
+
+So, the default for the desktop, (i.e. splash screen only):
+
+    GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
+
+For the traditional, text display:
+
+    GRUB_CMDLINE_LINUX_DEFAULT=
+
+After editing the file, you need to run update-grub.
+
+     sudo update-grub
+
+
+To reduce the network timeout delays for dhcp (why can't I disable dhcp when I'm static everywhere??)
+you can try to set 
+In /etc/dhcp/dhclient.conf.
+
+    timeout 10;
+    backoff-cutoff 0;
+    initial-interval 0;
+    retry 15;
+
+
+See dhclient.conf manpage (man dhclient.conf) for
+reference. 
+
 msr-tools only on host machine (for rdmsr/wrmsr (turbo mode state)
    
     apt-get install msr-tools
