@@ -859,5 +859,48 @@ I do this
     pip install -U statsmodels
 
 
+### Gradle ...what version?
+
+I notice the default ubuntu gradle install I get is rev 1.something
+The gradle build I have actually was built with java 1.6 it's so old.
+
+saw this announce of Gradle 2.4
+
+#### Gradlew 2.4
+
+The Gradle team is pleased to announce the release of Gradle 2.4. Check it out at http://gradle.org/downloads.
+
+The big story for Gradle 2.4 is the improved performance.
+While it's not unusual for a new Gradle release to be the fastest Gradle yet, Gradle 2.4 is significantly faster.
+Many early testers of Gradle 2.4 have reported that overall build times have improved by 20% up to 40%.
+
+There are two main components to the improved performance; general configuration time optimizations,
+and the class reuse with the Gradle Daemon.
+As such, using the Gradle Daemon now provides an even greater performance advantage.
+
+If you are using Gradle to build native code (e.g. C/C++), the news gets even better with the introduction of parallel compilation.
+
+Memory consumption has also been reduced when compiling Java source code with Java 7 and 8, which can significantly improve compile times for large Java projects.
+
+I would probably install a ppa on ubuntu
+https://launchpad.net/~cwchien/+archive/ubuntu/gradle
+
+looks like Cheng-Wei Chien has a PPA for up to 2.4..with the last one always installing latest/greatest
+
+Ubuntu 12.04.3 has an old version of Gradle (1.0-milestone-3 from September 2011) installed by default.  To upgrade to a later version of Gradle, you can use Cheng-Wei Chien's PPA for Gradle at https://launchpad.net/~cwchien/+archive/gradle by issuing the following commands:
+
+    sudo add-apt-repository ppa:cwchien/gradle
+    sudo apt-get update
+
+Then, to install Gradle 1.6, 1.7, 1.8, 1.9, 1.10, 1.11, 2.0, 2.1, 2.2, 2.3 or 2.4 you would run a command like:
+
+    sudo apt-get install gradle-2.2
+
+Or, to install the latest version
+
+    sudo apt-get install gradle-ppa
 
  
+I'm wondering if I should do this on our ubuntu systems and whether h2o3 gradlew works with whatever gradle version is installed.
+
+
