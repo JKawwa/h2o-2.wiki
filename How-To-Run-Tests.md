@@ -8,6 +8,23 @@ Many people just copy jars to other machines, and start a H2O cloud, and then us
 
 If you're running windows, the stuff below assumes you will run Windows Python (in a Cmd.exe). If you want to run within Cygwin, there's another page covering the Python install: https://github.com/0xdata/h2o/wiki/Installing-Python-inside-Cygwin
 
+### Notes on what's missing
+Keep some notes here on what failed on my new machine build after I "thought" I did everything
+
+gradle build:
+:h2o-py:buildDistTraceback (most recent call last):
+  File "setup.py", line 5, in <module>
+    import h2o
+  File "/home4/jenkins/jobs/rpeck_runit_small/workspace/h2o-py/h2o/__init__.py", line 407, in <module>
+    from h2o import *
+  File "/home4/jenkins/jobs/rpeck_runit_small/workspace/h2o-py/h2o/h2o.py", line 13, in <module>
+    import tabulate
+ImportError: No module named tabulate
+ FAILED
+
+need to 
+pip install tabulate
+
 ### Setup git
 typically you'll want to put the ssh key of your machine in the git profile.
 
