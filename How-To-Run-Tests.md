@@ -985,11 +985,11 @@ and I think it's running. didn't fully pass yet, but seems to be doing okay (whe
 I would go so far as saying these commands MUST return these versions, otherwise the python h2o package isn't supported
  
 
-# pip --version
- pip 7.0.3 from /usr/local/lib/python2.7/dist-packages (python 2.7)
+    pip --version
+    pip 7.0.3 from /usr/local/lib/python2.7/dist-packages (python 2.7)
 
-# easy_install --version
- setuptools 17.0
+    easy_install --version
+    setuptools 17.0
  
 
 We don't test any other versions. So it's guessing, if we say other versions are supported
