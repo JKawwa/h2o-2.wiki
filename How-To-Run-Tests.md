@@ -967,3 +967,30 @@ as they say
 On Linux, pip will generally be available for the system install of python using the system package manager, although often the latest version will be unavailable.
 "
 
+
+I just did this on mr-0xf1 and mr-0xf2
+
+and kicked off the mapr 4.1 jenkins build
+
+and I think it's running. didn't fully pass yet, but seems to be doing okay (where it failed with bdist_wheel command problem to setup.py for h2o package before)
+
+ .
+ apt-get install python-pip
+ pip install pip --upgrade --force-reinstall
+
+ wget https://bootstrap.pypa.io/ez_setup.py -O - | sudo python
+ pip install  setuptools --upgrade
+
+
+I would go so far as saying these commands MUST return these versions, otherwise the python h2o package isn't supported
+ 
+
+# pip --version
+ pip 7.0.3 from /usr/local/lib/python2.7/dist-packages (python 2.7)
+
+# easy_install --version
+ setuptools 17.0
+ 
+
+We don't test any other versions. So it's guessing, if we say other versions are supported
+ 
