@@ -974,13 +974,11 @@ and kicked off the mapr 4.1 jenkins build
 
 and I think it's running. didn't fully pass yet, but seems to be doing okay (where it failed with bdist_wheel command problem to setup.py for h2o package before)
 
- .
- apt-get install python-pip
- pip install pip --upgrade --force-reinstall
+   apt-get install python-pip
+   pip install pip --upgrade --force-reinstall
 
- wget https://bootstrap.pypa.io/ez_setup.py -O - | sudo python
- pip install  setuptools --upgrade
-
+   wget https://bootstrap.pypa.io/ez_setup.py -O - | sudo python
+   pip install  setuptools --upgrade
 
 I would go so far as saying these commands MUST return these versions, otherwise the python h2o package isn't supported
  
