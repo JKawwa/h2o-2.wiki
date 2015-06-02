@@ -921,3 +921,49 @@ Or, to install the latest version
 I'm wondering if I should do this on our ubuntu systems and whether h2o3 gradlew works with whatever gradle version is installed.
 
 
+
+## pip and setuptools
+
+spencer clued me into a useful pip install thing..forcing reinstall
+you have to use it with upgrade to get the reinstall
+
+i.e.
+
+    pip install pip --upgrade --force-reinstall
+
+will reinstall the latest pip (or any python package for that matter)
+I'm thinking maybe we want people to install the latest setuptools also,
+
+doing both the pip install and upgrade (we should warn that the default platform builds, like for apt-get install python-pip, you don't get the latest pip and have to do
+pip install pip --upgrade
+
+I like the reinstall, because it makes sure everything's clean and you can see the version.
+setuptools is platform dependent install see here: https://pypi.python.org/pypi/setuptools
+platform dependent ways of installing pip are at https://pip.pypa.io/en/latest/installing.html
+
+on ubuntu
+
+    sudo apt-get install python-pip
+    pip install pip --upgrade
+
+I suppose on ubuntu
+at-get install python-setuptools
+should work
+
+not sure what version you get
+better to do
+
+Note that you will may need to invoke the command with superuser privileges to install to the system Python:
+
+    wget https://bootstrap.pypa.io/ez_setup.py -O - | sudo python
+
+And it's all different if you have virtualenv or private place for python packages?
+ 
+also we should note that this is all just for python 2.7
+python 3.0 instructions are different
+
+as they say
+"
+On Linux, pip will generally be available for the system install of python using the system package manager, although often the latest version will be unavailable.
+"
+
