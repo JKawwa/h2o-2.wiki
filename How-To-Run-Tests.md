@@ -934,8 +934,13 @@ i.e.
 will reinstall the latest pip (or any python package for that matter)
 I'm thinking maybe we want people to install the latest setuptools also,
 
-doing both the pip install and upgrade (we should warn that the default platform builds, like for apt-get install python-pip, you don't get the latest pip and have to do
-pip install pip --upgrade
+doing both the pip install and upgrade (we should warn that the default platform builds, like for 
+
+    apt-get install python-pip
+
+you don't get the latest pip and have to do
+
+    pip install pip --upgrade
 
 I like the reinstall, because it makes sure everything's clean and you can see the version.
 setuptools is platform dependent install see here: https://pypi.python.org/pypi/setuptools
