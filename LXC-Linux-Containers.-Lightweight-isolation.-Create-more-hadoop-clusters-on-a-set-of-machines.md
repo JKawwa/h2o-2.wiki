@@ -560,10 +560,7 @@ monitoring tools:
     apt-get install iotop
     apt-get install saidar
 
-Only do these on the host machine
 
-    apt-get install dstat
-    apt-get install cpufrequtils
 
 in /etc/profile
  
@@ -1019,3 +1016,8 @@ edac-util. I only do this on the host machine
 not working on haswell system? mcelog is the replacement? (mcelog..does it work at same time as edac-utils in older systems?)
 
     apt-get install mcelog
+
+Only do these on the host machine
+
+    apt-get install dstat
+    apt-get install cpufrequtils
