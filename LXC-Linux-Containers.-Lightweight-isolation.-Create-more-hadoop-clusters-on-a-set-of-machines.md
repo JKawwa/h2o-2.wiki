@@ -632,6 +632,7 @@ on ubuntu
     pip install pip --upgrade
 
 to reinstall the latest pip (or any python package for that matter)
+
     pip install pip --upgrade --force-reinstall
 
 I'm thinking maybe we want people to install the latest setuptools also,
