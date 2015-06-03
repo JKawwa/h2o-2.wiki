@@ -25,6 +25,42 @@ ImportError: No module named tabulate
 need to 
 pip install tabulate
 
+#### phantomjs 2.0.0
+
+best to build it from source to get latest
+ 
+http://phantomjs.org/build.html
+First, install the development packages of the following tools and libraries: GNU C++ compiler, bison, flex, gperf, Perl, Ruby, SQLite, FreeType, FontConfig, OpenSSL, and ICU. The actual package names may vary from one distribution to another.
+
+On Debian-based distro (tested on Ubuntu 14.04), run:
+
+sudo apt-get install build-essential g++ flex bison gperf ruby perl \
+  libsqlite3-dev libfontconfig1-dev libicu-dev libfreetype6 libssl-dev \
+  libpng-dev libjpeg-dev python
+
+mkdir ~/phantomjs_dir
+cd ~phantomjs_dir
+export PHANTOM_JS="phantomjs-2.0.0-linux-x86_64"
+
+# this is a binary?
+wget https://bitbucket.org/ariya/phantomjs/downloads/$PHANTOM_JS.tar.bz2
+sudo tar xvjf $PHANTOM_JS.tar.bz
+
+sudo mv $PHANTOM_JS /usr/local/share
+sudo ln -sf /usr/local/share/$PHANTOM_JS/bin/phantomjs /usr/local/bin
+
+#**********************************************************
+# better to get the source
+wget https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-2.0.0-source.zip
+sudo tar xvjf phantomjs-2.0.0-source.zip
+cd phantomjs-2.0.0
+
+./build.sh
+make install
+#***********************************************************
+
+phantomjs --version
+
 ### Setup git
 typically you'll want to put the ssh key of your machine in the git profile.
 
