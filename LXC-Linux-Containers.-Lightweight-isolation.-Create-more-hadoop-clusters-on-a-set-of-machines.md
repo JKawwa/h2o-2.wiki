@@ -751,7 +751,45 @@ then
     apt-get update
     apt-get install r-base
 
-numpy/scipy/sklearn
+## pip and setuptools
+
+setuptools is platform dependent install see here:
+https://pypi.python.org/pypi/setuptoo
+
+I suppose on ubuntu
+
+    at-get install python-setuptools
+
+should work. But not sure what version you get. Better to do
+ 
+    wget https://bootstrap.pypa.io/ez_setup.py -O - | sudo python
+
+
+platform dependent ways of installing pip are at
+https://pip.pypa.io/en/latest/installing.html
+
+on ubuntu
+
+    sudo apt-get install python-pip
+    pip install pip --upgrade
+
+to reinstall the latest pip (or any python package for that matter)
+    pip install pip --upgrade --force-reinstall
+
+I'm thinking maybe we want people to install the latest setuptools also,
+
+doing both the pip install and upgrade (we should warn that the default platform builds, like for apt-get install python-pip, you don't get the latest pip and have to do
+
+I like the reinstall, because it makes sure everything's clean and you can see the version.
+And it's all different if you have virtualenv or private place for python packages?
+
+also we should note that this is all just for python 2.7
+python 3.0 instructions are different
+
+as they say " On Linux, pip will generally be available for the system install of python using the system package manager, although often the latest version will be unavailable."
+
+
+### numpy/scipy/sklearn
 
     # sudo apt-get install python-numpy python-scipy 
     sudo apt-get install python-matplotlib python-nose
