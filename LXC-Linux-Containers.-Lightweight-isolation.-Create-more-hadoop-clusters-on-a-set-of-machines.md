@@ -653,9 +653,18 @@ apparently want to update distribute too. Got this from the pip list after above
 
 So I make sure that's most recent too
 
-    pip install distribute --upgrade --force-reinstall
-    pip list | egrep '(distribute|pip|setuptools)'
+But this wipes out setuptools and means distribute can't install again
 
+    pip install distribute --upgrade --force-reinstall
+
+so just do 
+
+    pip install distribute --upgrade
+ 
+    #  pip list | egrep '(distribute|pip|setuptools)'
+    distribute (0.7.3)
+    pip (7.0.3)
+    setuptools (17.0)
  
 See, I'm thinking maybe we want people to install the latest setuptools also
 
