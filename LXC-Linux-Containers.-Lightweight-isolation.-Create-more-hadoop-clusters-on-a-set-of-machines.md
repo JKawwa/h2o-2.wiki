@@ -693,12 +693,13 @@ as they say " On Linux, pip will generally be available for the system install o
     pip install -U numpy scipy scikit-learn statsmodels
 
     # upgrades?
-    pip install -U pip
-    pip install -U numpy
-    pip install -U scipy
-    pip install -U statsmodels
+    # already done above
+    # pip install -U pip
+    pip install -U numpy scipy statsmodels
+  
 
 other python packages
+
     pip install requests simplejson paramiko psutil
 
 
