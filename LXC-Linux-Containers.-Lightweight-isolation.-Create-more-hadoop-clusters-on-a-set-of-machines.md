@@ -631,11 +631,33 @@ on ubuntu
     sudo apt-get install python-pip
     pip install pip --upgrade
 
-to reinstall the latest pip (or any python package for that matter)
+weird..that leaves pip not visible. it changed paths. Need to start a new shell to see the new path
 
-    pip install pip --upgrade --force-reinstall
+    # pip install pip --upgrade
+    bash: /usr/bin/pip: No such file or directory
 
-I'm thinking maybe we want people to install the latest setuptools also,
+this fixes it
+
+    apt-get install python-pip --reinstall
+    # you can't do --force-reinstall with the version installed above.. just upgrade first
+    pip install pip --upgrade
+    # complains about /usr/bin/pip. It's at /usr/local/bin/pip ..force the path to make it work
+    # probably need to start a new shell to get path right
+    bash
+    /usr/local/bin/pip install pip --upgrade --force-reinstall
+
+To check version
+apparently want to update distribute too. Got this from the pip list after above
+
+    Warning: cannot find svn location for distribute===0.6.24dev-r0
+
+So I make sure that's most recent too
+
+    pip install distribute --upgrade --force-reinstall
+    pip list | egrep '(distribute|pip|setuptools)'
+
+ 
+See, I'm thinking maybe we want people to install the latest setuptools also
 
 doing both the pip install and upgrade (we should warn that the default platform builds, like for apt-get install python-pip, you don't get the latest pip and have to do
 
