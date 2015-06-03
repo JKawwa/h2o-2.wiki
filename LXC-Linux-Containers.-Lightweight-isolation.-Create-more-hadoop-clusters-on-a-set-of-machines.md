@@ -554,152 +554,6 @@ aptitude is good
     apt-get install aptitude
     aptitude update -y
 
-trusty kernel backport. I do this on the host machine only, not the container. CHECK FIRST! if you're seeing trusty packages installed by apt-get update after a new install, and uname -r says 3.13.x..you don't need/want this. I did a 12.04.5 install on a haswell-e box, and it installed 3.13.x kernel for a ubuntu 12.04.5 LTS install from flash (iso).
-
-
-    sudo apt-get install xserver-xorg-lts-precise
-    hwe-support-status --verbose
-    sudo apt-get install linux-generic-lts-trusty xserver-xorg-lts-trusty libgl1-mesa-glx-lts-trusty linux-image-generic-lts-trusty
-    # or this?
-    # apt-get install --install-recommends linux-generic-lts-trusty xserver-xorg-lts-trusty libgl1-mesa-glx-lts-trusty
-    reboot
-
-
-after uninstalling and reinstalling gdm and lightdm, I was dead in the water until I did this on my haswell-e box
-
-    sudo apt-get install xserver-xorg-lts-precise
-    apt-get install --install-recommends linux-generic-lts-trusty xserver-xorg-lts-trusty libgl1-mesa-glx-lts-trusty
-
-after
-    apt-get install gdm
-
-useful for switching between:
-
-    sudo dpkg-reconfigure gdm
-
-or
-
-    sudo dpkg-reconfigure lightdma
-
-picking gdm as default display manager
-
-    service gdm start
-
-had the right effect of restarting the display then
-
-    service lightdm start
-
-restarted me back to the login, which was good.
-
-When I removed gdm, and went back to lightdm, a restart didn't work well
-although
-
-    startx 
-
-fixed that, then the second time, service lightdm restart worked (after getting to a CTRL-ALT-F1 terminal)
-
-Seems better with gdm though..ah! now I got the gdm login greeter
-
-disabled the user list at login with
-
-    apt-get install gconf-editor
-    gconf-editor
-    apps -> gdm -> simple-greeter
-    check the 'disable user list' box
-
-
-To get the full text to see why things are delayed:
-You would need to edit the file /etc/default/grub. In this file you'll find an entry called GRUB_CMDLINE_LINUX_DEFAULT. This entry must be edited to control the display of the splash screen.
-
-The presence of the word splash in this entry enables the splash screen, with condensed text output. Adding quiet as well, results in just the splash screen; which is the default for the desktop edition since 10.04 (Lucid Lynx). In order to enable the "normal" text start up, you would remove both of these.
-
-So, the default for the desktop, (i.e. splash screen only):
-
-    GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
-
-For the traditional, text display:
-
-    GRUB_CMDLINE_LINUX_DEFAULT=
-
-After editing the file, you need to run update-grub.
-
-     sudo update-grub
-
-
-To reduce the network timeout delays for dhcp (why can't I disable dhcp when I'm static everywhere??)
-you can try to set 
-In /etc/dhcp/dhclient.conf.
-
-    timeout 10;
-    backoff-cutoff 0;
-    initial-interval 0;
-    retry 15;
-
-
-See dhclient.conf manpage (man dhclient.conf) for
-reference. 
-
-msr-tools only on host machine (for rdmsr/wrmsr (turbo mode state)
-   
-    apt-get install msr-tools
-
-tmpreaper
-
-    apt-get install tmpreaper
-
-Copy /etc/tmpreaper.conf from existing machine
-
-
-turbostat only on the host machine
-    
-    sudo apt-get install linux-tools-common
-    sudo modprobe msr
-    sudo turbostat
-
-tools. only do these on the host machine
-
-    add-apt-repository -y ppa:yannubuntu/boot-repair
-    apt-get update
-    apt-get install boot-repair
-    apt-get install smartmontools
-    apt-get install hddtemp
-    apt-get install hdparm
-
-This PPA contains the latest release of Grub Customizer.
-
-    sudo add-apt-repository ppa:danielrichter2007/grub-customizer
-    sudo apt-get update
-    sudo apt-get install grub-customizer
-
-ipmi. I only do this on the host machine
-
-    apt-get install freeipmi-tools
-    apt-get install ipmitool
-
-    modprobe ipmi_devintf
-    modprobe ipmi_si
-
-You can add these to /etc/modules to have them loaded automatically (just list the module names):
-
-    ipmi_devintf
-    ipmi_si
-
-
-
-sensors. I only do this on the host machine
-
-    apt-get install lm-sensors
-    sensors-detect
-    sensors
-
-edac-util. I only do this on the host machine
-
-    apt-get install edac-utils
-
-not working on haswell system? mcelog is the replacement? (mcelog..does it work at same time as edac-utils in older systems?)
-
-    apt-get install mcelog
-
 monitoring tools:
 
     apt-get install htop
@@ -794,8 +648,11 @@ as they say " On Linux, pip will generally be available for the system install o
     # sudo apt-get install python-numpy python-scipy 
     sudo apt-get install python-matplotlib python-nose
     sudo apt-get install python-dev
-    sudo apt-get install python-setuptools
-    easy_install pip
+
+    # this should have been done above
+    # sudo apt-get install python-setuptools
+    # easy_install pip
+
     # newer versions?
     pip install -U numpy scipy scikit-learn statsmodels
 
@@ -1015,3 +872,150 @@ Docker out of the box can now manipulate namespaces, control groups, capabilitie
 
 LXC itself recently announced the release of version 1.0. Whilst Docker can still be used in combination with LXC it’s likely that most users will run with the new default that omits LXC.
  
+### Things I install on the host machine
+
+trusty kernel backport. I do this on the host machine only, not the container. CHECK FIRST! if you're seeing trusty packages installed by apt-get update after a new install, and uname -r says 3.13.x..you don't need/want this. I did a 12.04.5 install on a haswell-e box, and it installed 3.13.x kernel for a ubuntu 12.04.5 LTS install from flash (iso).
+
+
+    sudo apt-get install xserver-xorg-lts-precise
+    hwe-support-status --verbose
+    sudo apt-get install linux-generic-lts-trusty xserver-xorg-lts-trusty libgl1-mesa-glx-lts-trusty linux-image-generic-lts-trusty
+    # or this?
+    # apt-get install --install-recommends linux-generic-lts-trusty xserver-xorg-lts-trusty libgl1-mesa-glx-lts-trusty
+    reboot
+
+
+after uninstalling and reinstalling gdm and lightdm, I was dead in the water until I did this on my haswell-e box
+
+    sudo apt-get install xserver-xorg-lts-precise
+    apt-get install --install-recommends linux-generic-lts-trusty xserver-xorg-lts-trusty libgl1-mesa-glx-lts-trusty
+
+after
+    apt-get install gdm
+
+useful for switching between:
+
+    sudo dpkg-reconfigure gdm
+
+or
+
+    sudo dpkg-reconfigure lightdma
+
+picking gdm as default display manager
+
+    service gdm start
+
+had the right effect of restarting the display then
+
+    service lightdm start
+
+restarted me back to the login, which was good.
+
+When I removed gdm, and went back to lightdm, a restart didn't work well
+although
+
+    startx 
+
+fixed that, then the second time, service lightdm restart worked (after getting to a CTRL-ALT-F1 terminal)
+
+Seems better with gdm though..ah! now I got the gdm login greeter
+
+disabled the user list at login with
+
+    apt-get install gconf-editor
+    gconf-editor
+    apps -> gdm -> simple-greeter
+    check the 'disable user list' box
+
+
+To get the full text to see why things are delayed:
+You would need to edit the file /etc/default/grub. In this file you'll find an entry called GRUB_CMDLINE_LINUX_DEFAULT. This entry must be edited to control the display of the splash screen.
+
+The presence of the word splash in this entry enables the splash screen, with condensed text output. Adding quiet as well, results in just the splash screen; which is the default for the desktop edition since 10.04 (Lucid Lynx). In order to enable the "normal" text start up, you would remove both of these.
+
+So, the default for the desktop, (i.e. splash screen only):
+
+    GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
+
+For the traditional, text display:
+
+    GRUB_CMDLINE_LINUX_DEFAULT=
+
+After editing the file, you need to run update-grub.
+
+     sudo update-grub
+
+
+To reduce the network timeout delays for dhcp (why can't I disable dhcp when I'm static everywhere??)
+you can try to set 
+In /etc/dhcp/dhclient.conf.
+
+    timeout 10;
+    backoff-cutoff 0;
+    initial-interval 0;
+    retry 15;
+
+
+See dhclient.conf manpage (man dhclient.conf) for
+reference. 
+
+msr-tools only on host machine (for rdmsr/wrmsr (turbo mode state)
+   
+    apt-get install msr-tools
+
+tmpreaper
+
+    apt-get install tmpreaper
+
+Copy /etc/tmpreaper.conf from existing machine
+
+
+turbostat only on the host machine
+    
+    sudo apt-get install linux-tools-common
+    sudo modprobe msr
+    sudo turbostat
+
+tools. only do these on the host machine
+
+    add-apt-repository -y ppa:yannubuntu/boot-repair
+    apt-get update
+    apt-get install boot-repair
+    apt-get install smartmontools
+    apt-get install hddtemp
+    apt-get install hdparm
+
+This PPA contains the latest release of Grub Customizer.
+
+    sudo add-apt-repository ppa:danielrichter2007/grub-customizer
+    sudo apt-get update
+    sudo apt-get install grub-customizer
+
+ipmi. I only do this on the host machine
+
+    apt-get install freeipmi-tools
+    apt-get install ipmitool
+
+    modprobe ipmi_devintf
+    modprobe ipmi_si
+
+You can add these to /etc/modules to have them loaded automatically (just list the module names):
+
+    ipmi_devintf
+    ipmi_si
+
+
+
+sensors. I only do this on the host machine
+
+    apt-get install lm-sensors
+    sensors-detect
+    sensors
+
+edac-util. I only do this on the host machine
+
+    apt-get install edac-utils
+
+not working on haswell system? mcelog is the replacement? (mcelog..does it work at same time as edac-utils in older systems?)
+
+    apt-get install mcelog
