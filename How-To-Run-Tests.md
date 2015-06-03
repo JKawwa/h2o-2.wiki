@@ -58,7 +58,10 @@ On Debian-based distro (tested on Ubuntu 14.04), run:
     cd phantomjs-2.0.0
 
     ./build.sh
+    # does this work?
     make install
+    sudo cp -p bin/phantomjs /usr/local/bin
+ 
     ***********************************************************
 
     phantomjs --version
