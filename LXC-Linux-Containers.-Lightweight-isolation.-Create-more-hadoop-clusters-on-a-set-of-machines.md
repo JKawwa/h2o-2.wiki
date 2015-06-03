@@ -705,7 +705,7 @@ other python packages
 
 remove libreoffice stuff
 
-    apt-get remove libre*
+    apt-get remove libreoffice*
 
 
 Current R packages we use can be copied from /usr/local/lib/R/site-library on another machine. Maybe need to install.packages("LibLineaR") in R
@@ -714,6 +714,17 @@ If rgl didn't install because of GL/gl.h in ubuntu, do this install first
 
     sudo apt-get install r-base-dev xorg-dev libglu1-mesa-dev mesa-common-dev
     sudo apt-get build-dep r-cran-rgl
+
+probably need to add universe and multiverse repos first
+/etc/apt/sources.list
+
+    deb http://us.archive.ubuntu.com/ubuntu/ precise universe
+    deb-src http://us.archive.ubuntu.com/ubuntu/ precise universe
+    deb http://us.archive.ubuntu.com/ubuntu/ precise-updates universe
+    deb-src http://us.archive.ubuntu.com/ubuntu/ precise-updates universe
+
+    apt-get update
+    apt-get install r-cran-rgl
 
 Then go into R and just do install.packages("rgl") and see that it completes without error
 
