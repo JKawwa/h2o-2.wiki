@@ -513,6 +513,13 @@ Can install ntp if you want
 
     apt-get install ntp
 
+because of typing 'y' or 'yes' to lots of parallel machines and getting wedged if the machine was not in sync with the others and didn't expect 'y' or 'yes' (y repeatedly outputs y)
+I add this to the .bashrc for root and maybe kevin and jenkins
+
+    alias y=/bin/ls
+    alias yes=/bin/ls
+
+
 Install java with ppa
 per http://www.webupd8.org/2012/01/install-oracle-java-jdk-7-in-ubuntu-via.html
 
