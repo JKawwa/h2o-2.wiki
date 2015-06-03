@@ -12,15 +12,16 @@ If you're running windows, the stuff below assumes you will run Windows Python (
 Keep some notes here on what failed on my new machine build after I "thought" I did everything
 
 gradle build:
-:h2o-py:buildDistTraceback (most recent call last):
-  File "setup.py", line 5, in <module>
-    import h2o
-  File "/home4/jenkins/jobs/rpeck_runit_small/workspace/h2o-py/h2o/__init__.py", line 407, in <module>
-    from h2o import *
-  File "/home4/jenkins/jobs/rpeck_runit_small/workspace/h2o-py/h2o/h2o.py", line 13, in <module>
-    import tabulate
-ImportError: No module named tabulate
- FAILED
+
+    :h2o-py:buildDistTraceback (most recent call last):
+      File "setup.py", line 5, in <module>
+        import h2o
+      File "/home4/jenkins/jobs/rpeck_runit_small/workspace/h2o-py/h2o/__init__.py", line 407, in <module>
+        from h2o import *
+      File "/home4/jenkins/jobs/rpeck_runit_small/workspace/h2o-py/h2o/h2o.py", line 13, in <module>
+        import tabulate
+    ImportError: No module named tabulate
+     FAILED
 
 need to 
 pip install tabulate
