@@ -728,6 +728,31 @@ probably need to add universe and multiverse repos first
 
 Then go into R and just do install.packages("rgl") and see that it completes without error
 
+### forcing mtu==1500 for localhost (hack..see confluence page for description)
+
+    apt-get install traceroute6.iputils
+    # should be bigger than 1500 by default
+    tracepath localhost
+
+add this to /etc/network/interfaces (under localhost)
+and reboot
+
+    auto lo
+    iface lo inet loopback
+    # see explanation of 1500 mtu issue at https://0xdata.atlassian.net/wiki/pages/viewpage.action?pageId=31916232
+        post-up /sbin/ethtool --offload lo tso off
+        post-up /sbin/ethtool --offload lo ufo off
+        post-up /sbin/ethtool --offload lo gso off
+        post-up /sbin/ethtool --offload lo gro off
+        post-up /sbin/ifconfig lo mtu 1500
+
+test after reboot. should see 1500
+
+    tracepath localhost
+
+
+
+
 ### LXC web panel (I don't use)
 
 open browser
