@@ -24,7 +24,77 @@ gradle build:
      FAILED
 
 need to 
-pip install tabulate
+
+    pip install tabulate
+
+### make sure pip and setuptools are up to date when installing most anything nowadays! (wheel!)
+
+    sudo apt-get install python-pip
+    pip install pip --upgrade --force-reinstall
+
+then go to a new shell (path changes for pip)
+
+    bash
+    # setuptools. This should update distribute too or no?
+    wget https://bootstrap.pypa.io/ez_setup.py -O - | sudo python 
+    pip install setuptools --upgrade
+    pip install distribute --upgrade
+
+    pip list | egrep '(distribute|setuptools|pip)'
+
+    distribute (0.7.3)
+    pip (7.0.3)
+    setuptools (17.0)
+
+### ndg-httpsclient
+
+Python starts to complain about InsecurePlatformWarning with latest installs. To get past
+      Successfully uninstalled matplotlib-1.4.0
+Successfully installed matplotlib-1.4.3 nose-1.3.7
+/usr/local/lib/python2.7/dist-packages/pip/_vendor/requests/packages/urllib3/util/ssl_.py:90: InsecurePlatformWarning: A true SSLContext object is not available. This prevents urllib3 from configuring SSL appropriately and may cause certain SSL connections to fail. For more information, see https://urllib3.readthedocs.org/en/latest/security.html#insecureplatformwarning.
+  InsecurePlatformWarning
+
+someone says "Oooops! I had convinced myself that pyOpenSSL was installed, but it wasn't.
+If I install ndg-httpsclient along with requests I no longer see the warnings."
+
+
+ 
+https://github.com/cedadev/ndg_httpsclient/
+
+A HTTPS client implementation for httplib and urllib2 based on PyOpenSSL. PyOpenSSL provides a more fully featured SSL implementation over the default provided with Python and importantly enables full verification of the SSL peer.
+
+This has been developed and tested for Python 2.6 and 2.7 with pyOpenSSL 0.13 and 0.14.
+Version 0.4.0 tested with pyOpenSSL 0.15.1 and Python 2.7 and 3.4. Note that proxy support is only available from Python 2.6.2 onwards. pyasn1 is required for correct SSL verification with subjectAltNames.
+
+Installation can be performed using easy_install or pip.
+
+
+pip install ndg-httpsclient
+.py", line 1058, in run_setup
+      raise DistutilsError("Setup script exited with %s" % (v.args[0],))
+
+ 
+  ----------------------------------------
+  Failed building wheel for cryptography
+  Running setup.py bdist_wheel for pyasn1
+  Stored in directory: /root/.cache/pip/wheels/31/fb/ce/b94769f0481f94180f1e92307e22b9bf8b9be418ff2e21a36b
+ 
+http://stackoverflow.com/questions/22073516/failed-to-install-python-cryptography-package-with-pip-and-setup-py
+
+For Debian and Ubuntu, the following command will ensure that the required dependencies are installed:
+
+    sudo apt-get install build-essential libssl-dev libffi-dev python-dev
+ 
+
+You should now be able to build and install cryptography with the usual.
+
+    pip install cryptography
+
+then
+
+    pip install ndg-httpsclient
+
+
 
 #### phantomjs 2.0.0
 
