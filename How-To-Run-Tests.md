@@ -898,11 +898,11 @@ I do this
     sudo apt-get install liblapack-dev -y
 
     sudo apt-get -y install python-numpy python-scipy python-matplotlib python-pandas python-nose
-    pip install -U pip
-    pip install -U numpy
-    pip install -U scipy
-    pip install -U pandas
-    pip install -U statsmodels
+    pip install -U pip -y
+    pip install -U numpy -y
+    pip install -U scipy -y
+    pip install -U pandas -y
+    pip install -U statsmodels -y
 
 
 ### Gradle ...what version?
