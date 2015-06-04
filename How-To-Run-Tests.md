@@ -41,7 +41,7 @@ On Debian-based distro (tested on Ubuntu 14.04), run:
       libpng-dev libjpeg-dev python
 
     mkdir ~/phantomjs_dir
-    cd ~phantomjs_dir
+    cd ~/phantomjs_dir
     export PHANTOM_JS="phantomjs-2.0.0-linux-x86_64"
 
     # this is a binary?
