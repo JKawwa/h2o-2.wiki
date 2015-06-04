@@ -88,11 +88,11 @@ For Debian and Ubuntu, the following command will ensure that the required depen
 
 You should now be able to build and install cryptography with the usual.
 
-    pip install cryptography
+    pip install cryptography --upgrade
 
 then
 
-    pip install ndg-httpsclient
+    pip install ndg-httpsclient --upgrade
 
 
 
