@@ -38,7 +38,8 @@ then go to a new shell (path changes for pip)
     bash
     # setuptools. This should update distribute too or no?
     wget https://bootstrap.pypa.io/ez_setup.py -O - | sudo python 
-    pip install setuptools --upgrade
+    pip install setuptools --upgrade --force-reinstall
+    # if you don't the above and in this order, you sometimes get stuck with distribute 0.6.24dev-r0
     pip install distribute --upgrade
 
     pip list | egrep '(distribute|setuptools|pip)'
@@ -46,6 +47,11 @@ then go to a new shell (path changes for pip)
     distribute (0.7.3)
     pip (7.0.3)
     setuptools (17.0)
+
+
+Then you can install wheel. (reinstall to be sure
+
+    pip install wheel --upgrade --force-reinstall
 
 ### ndg-httpsclient
 
