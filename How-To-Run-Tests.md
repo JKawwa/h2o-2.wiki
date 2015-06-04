@@ -130,6 +130,10 @@ maybe need this first before the /root/pip_upgrade_all.py. Only do these if you 
     apt-get install libsmbclient-dev -y
     apt-get install libcups2-dev -y
 
+some machines have problems with limbxml 
+
+    sudo apt-get install libxml2-dev libxslt-dev python-dev lib32z1-dev -y
+
 pip_upgrade_all.py does:
 
     #!/usr/bin/python
@@ -139,6 +143,7 @@ pip_upgrade_all.py does:
 
     for dist in pip.get_installed_distributions():
         call("pip install --upgrade " + dist.project_name, shell=True)
+
 
 #### phantomjs 2.0.0
 
