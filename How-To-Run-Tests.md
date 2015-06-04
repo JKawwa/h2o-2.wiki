@@ -119,7 +119,7 @@ rpy/rpy2 seems to not want to upgrade, but that's okay..don't use it
 pycups and psymbc (what's the package name?) too, but don't care.
 
 
-  smbc/smbcmodule.h:27:26: fatal error: libsmbclient.h: No such file or directory
+    smbc/smbcmodule.h:27:26: fatal error: libsmbclient.h: No such file or directory
 
 pycups complains about
 
