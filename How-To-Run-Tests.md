@@ -106,11 +106,11 @@ then
 These are left over on older machines. Not sure if we end up using. Fails pip install --upgrade
 seems it needs
 
-   apt-get install swig
+    apt-get install swig
 
 first, then
 
-   pip install M2Crypto --upgrade
+    pip install M2Crypto --upgrade
 
 Might be a side-effect of starting to use available wheel installs, now that wheel is available.
 rpy/rpy2 seems to not want to upgrade, but that's okay..don't use it 
