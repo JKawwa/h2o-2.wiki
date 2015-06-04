@@ -101,6 +101,35 @@ then
     pip install ndg-httpsclient --upgrade
 
 
+#### swig/M2Crypto
+
+These are left over on older machines. Not sure if we end up using. Fails pip install --upgrade
+seems it needs
+
+   apt-get install swig
+
+first, then
+
+   pip install M2Crypto --upgrade
+
+Might be a side-effect of starting to use available wheel installs, now that wheel is available.
+rpy/rpy2 seems to not want to upgrade, but that's okay..don't use it 
+pycups and psymbc (what's the package name?) too, but don't care.
+  smbc/smbcmodule.h:27:26: fatal error: libsmbclient.h: No such file or directory
+
+maybe need this first before the /root/pip_upgrade_all.py
+
+    apt-get install libsmbclient-dev
+
+pip_upgrade_all.py does:
+
+    #!/usr/bin/python
+    # http://stackoverflow.com/questions/2720014/upgrading-all-packages-with-pip
+    import pip
+    from subprocess import call
+
+    for dist in pip.get_installed_distributions():
+        call("pip install --upgrade " + dist.project_name, shell=True)
 
 #### phantomjs 2.0.0
 
