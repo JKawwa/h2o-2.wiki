@@ -165,6 +165,7 @@ probably need to add universe and multiverse repos first /etc/apt/sources.list
     apt-get install r-cran-rgl
 
     # seems like these links are the only way to get the .so.3 that some R packages need
+    # if they exist already, these won't wipe them out..just say already existing.
     sudo ln -s /usr/lib/liblapack.so.3gf /usr/lib/liblapack.so.3
     sudo ln -s /usr/lib/libblas.so.3gf /usr/lib/libblas.so.3
 
