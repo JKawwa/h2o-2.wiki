@@ -55,6 +55,8 @@ Then you can install wheel. (reinstall to be sure
 
 ### ndg-httpsclient
 
+This stuff showed up while upgrading all python packages..more a system maintenance issue.
+
 Python starts to complain about InsecurePlatformWarning with latest installs.  
 
 
@@ -104,7 +106,7 @@ then
 #### swig/M2Crypto
 
 These are left over on older machines. Not sure if we end up using. Fails pip install --upgrade
-seems it needs
+seems it needs this. Only do if you see the M2Crypto errors?
 
     apt-get install swig
 
@@ -117,9 +119,14 @@ rpy/rpy2 seems to not want to upgrade, but that's okay..don't use it
 pycups and psymbc (what's the package name?) too, but don't care.
   smbc/smbcmodule.h:27:26: fatal error: libsmbclient.h: No such file or directory
 
-maybe need this first before the /root/pip_upgrade_all.py
+pycups complains about
+
+    cupsmodule.c:23:23: fatal error: cups/cups.h: No such file or directory
+
+maybe need this first before the /root/pip_upgrade_all.py. Only do these if you see the above errors
 
     apt-get install libsmbclient-dev
+    apt-get install libcups2-dev
 
 pip_upgrade_all.py does:
 
