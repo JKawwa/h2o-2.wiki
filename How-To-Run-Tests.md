@@ -164,6 +164,10 @@ probably need to add universe and multiverse repos first /etc/apt/sources.list
     # yeah, it finds it after the sources.list is updated
     apt-get install r-cran-rgl
 
+    # seems like these links are the only way to get the .so.3 that some R packages need
+    sudo ln -s /usr/lib/liblapack.so.3gf /usr/lib/liblapack.so.3
+    sudo ln -s /usr/lib/libblas.so.3gf /usr/lib/libblas.so.3
+
 Then go into R and just do install.packages("rgl") and see that it completes without error
 other interesting packages to library("")
 quadprog relations expm foreach codetools kernlab
