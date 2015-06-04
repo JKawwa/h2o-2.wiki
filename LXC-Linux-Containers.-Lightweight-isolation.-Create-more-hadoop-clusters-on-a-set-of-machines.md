@@ -583,9 +583,17 @@ Probably want these for liblinear etc
     sudo apt-get install libblas3gf -y
     sudo apt-get install libblas-doc -y
     sudo apt-get install libblas-dev -y
-    sudo apt-get install liblapack3gf -y
+
+    sudo apt-get install liblapack3gf -y --reinstall
+    sudo apt-get install liblapack3gf-base -y --reinstall
     sudo apt-get install liblapack-doc -y
-    sudo apt-get install liblapack-dev -y
+    sudo apt-get install liblapack-dev -y --reinstall
+
+    sudo ln -s /usr/lib/liblapack.so.3gf /usr/lib/liblapack.so.3
+    sudo ln -s /usr/lib/libblas.so.3gf /usr/lib/libblas.so.3
+
+seem to required these links..can't find something that installs them right and some r packages look for them
+
 
 add to /etc/apt/sources.list
 
