@@ -144,6 +144,29 @@ pip_upgrade_all.py does:
     for dist in pip.get_installed_distributions():
         call("pip install --upgrade " + dist.project_name, shell=True)
 
+### Repeat of some R stuff, since noticed some packages weren't installed right
+
+Current R packages we use can be copied from /usr/local/lib/R/site-library on another machine. Maybe need to install.packages("LibLineaR") in R
+
+If rgl didn't install because of GL/gl.h in ubuntu, do this install first
+
+    sudo apt-get install r-base-dev xorg-dev libglu1-mesa-dev mesa-common-dev
+    sudo apt-get build-dep r-cran-rgl
+
+probably need to add universe and multiverse repos first /etc/apt/sources.list
+
+    deb http://us.archive.ubuntu.com/ubuntu/ precise universe
+    deb-src http://us.archive.ubuntu.com/ubuntu/ precise universe
+    deb http://us.archive.ubuntu.com/ubuntu/ precise-updates universe
+    deb-src http://us.archive.ubuntu.com/ubuntu/ precise-updates universe
+
+    apt-get update
+    # yeah, it finds it after the sources.list is updated
+    apt-get install r-cran-rgl
+
+Then go into R and just do install.packages("rgl") and see that it completes without error
+other interesting packages to library("")
+quadprog relations expm foreach codetools kernlab
 
 #### phantomjs 2.0.0
 
@@ -1007,15 +1030,24 @@ Definitely don't mess up the nice ppa'ed latest version nodejs with this!!
 
 The normal apt-get install of scipy/numpy doesn't get you the most recent first. Have to pip install
 
+    sudo apt-cache search liblapack.so
+    liblapack3gf - library of linear algebra routines 3 - shared version
+    libatlas3gf-base - Automatically Tuned Linear Algebra Software, generic shared
+
 I do this
 
     sudo apt-get install libblas3gf -y
     sudo apt-get install libblas-doc -y
     sudo apt-get install libblas-dev -y
-    sudo apt-get install liblapack3gf -y
-    sudo apt-get install liblapack-doc -y
-    sudo apt-get install liblapack-dev -y
 
+    sudo apt-get install liblapack3gf -y --reinstall
+    sudo apt-get install liblapack3gf-base -y --reinstall
+    sudo apt-get install liblapack-doc -y
+    sudo apt-get install liblapack-dev -y --reinstall
+ 
+    sudo ln -s /usr/lib/liblapack.so.3gf /usr/lib/liblapack.so.3
+    sudo ln -s /usr/lib/libblas.so.3gf /usr/lib/libblas.so.3
+ 
     sudo apt-get -y install python-numpy python-scipy python-matplotlib python-pandas python-nose
     pip install -U pip
     pip install -U numpy
