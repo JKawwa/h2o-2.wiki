@@ -91,7 +91,7 @@ http://stackoverflow.com/questions/22073516/failed-to-install-python-cryptograph
 
 For Debian and Ubuntu, the following command will ensure that the required dependencies are installed:
 
-    sudo apt-get install build-essential libssl-dev libffi-dev python-dev
+    sudo apt-get install build-essential libssl-dev libffi-dev python-dev -y
  
 
 You should now be able to build and install cryptography with the usual.
