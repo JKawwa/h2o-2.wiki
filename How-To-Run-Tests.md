@@ -8,7 +8,8 @@ Many people just copy jars to other machines, and start a H2O cloud, and then us
 
 If you're running windows, the stuff below assumes you will run Windows Python (in a Cmd.exe). If you want to run within Cygwin, there's another page covering the Python install: https://github.com/0xdata/h2o/wiki/Installing-Python-inside-Cygwin
 
-### Notes on what's missing
+### Notes on what's missing lately..(this should be at the bottom)
+
 Keep some notes here on what failed on my new machine build after I "thought" I did everything
 
 gradle build:
@@ -61,8 +62,6 @@ Python starts to complain about InsecurePlatformWarning with latest installs.
 
 someone says" "Oooops! I had convinced myself that pyOpenSSL was installed, but it wasn't.
 If I install ndg-httpsclient along with requests I no longer see the warnings."
-
-
  
 https://github.com/cedadev/ndg_httpsclient/
 
@@ -71,11 +70,7 @@ A HTTPS client implementation for httplib and urllib2 based on PyOpenSSL. PyOpen
 This has been developed and tested for Python 2.6 and 2.7 with pyOpenSSL 0.13 and 0.14.
 Version 0.4.0 tested with pyOpenSSL 0.15.1 and Python 2.7 and 3.4. Note that proxy support is only available from Python 2.6.2 onwards. pyasn1 is required for correct SSL verification with subjectAltNames.
 
-Installation can be performed using easy_install or pip.
-
-
-pip install ndg-httpsclient
-.py", line 1058, in run_setup
+    pip install ndg-httpsclient.py", line 1058, in run_setup
       raise DistutilsError("Setup script exited with %s" % (v.args[0],))
 
  
