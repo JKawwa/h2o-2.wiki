@@ -77,9 +77,11 @@ If you don't want to always type in passwords when pulling from git:
     https://help.github.com/articles/generating-ssh-keys
 
 This will create 'h2o' dir (legacy: was hexbase?)
+
     git clone git@github.com:0xdata/h2o.git
 
 or thru http
+
     git clone https://github.com/0xdata/h2o.git
 
 
