@@ -857,11 +857,9 @@ Finally got make to work after installing these
 
 Some of the *-recommended might not be needed. I installed in this order until it worked
 
-    sudo apt-get install texlive-base # yes
-    sudo apt-get install texlive-fonts-extra # yes
-    sudo apt-get install texlive-fonts-recommended # yes
-    sudo apt-get install texlive-latex-recommended # yes
- 
+    sudo apt-get install texlive-base texlive-fonts-extra texlive-fonts-recommended texlive-latex-recommended 
+    sudo apt-get install texinfo
+
     sudo apt-get install texlive-generic-recommended # not needed
 
 make also requires these R packages. Best to use "h2o/py/test_release/Rsetup.sh -f"
