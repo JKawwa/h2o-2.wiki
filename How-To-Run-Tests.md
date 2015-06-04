@@ -48,10 +48,10 @@ then go to a new shell (path changes for pip)
 
 ### ndg-httpsclient
 
-Python starts to complain about 
+Python starts to complain about InsecurePlatformWarning with latest installs.  
 
-    InsecurePlatformWarning with latest installs. To get past
-      Successfully uninstalled matplotlib-1.4.0
+
+    Successfully uninstalled matplotlib-1.4.0
     Successfully installed matplotlib-1.4.3 nose-1.3.7
     /usr/local/lib/python2.7/dist-packages/pip/_vendor/requests/packages/urllib3/util/ssl_.py:90:    
     InsecurePlatformWarning: A true SSLContext object is not available. This prevents urllib3 from 
