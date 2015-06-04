@@ -290,20 +290,6 @@ Note that you will may need to invoke the command with superuser privileges to i
 
 Seems like they have newer/easier instructions at https://pypi.python.org/pypi/setuptools/0.9.8 for various OSes. Go there.  Looks like they say ez_setup.py can do windows setup cleanly now?
 
-Here are our old instructions:
-
-Download the egg file for your version of python (for this example, 2.7) from the Setup Tools Downloads page.
-
-    http://pypi.python.org/pypi/setuptools#files
-
-To install setup tools just run the egg file like any other shell script:
-
-    sudo sh setuptools-0.6c11-py2.7.egg
-
-For windows, you can download the setuptools*exe for python 2.7 at that link and install it.
-i.e 
-
-    http://pypi.python.org/packages/2.7/s/setuptools/setuptools-0.6c11.win32-py2.7.exe
 
 ####Windows issues with path and finding python and easy_install from the cmd prompt.
 You may need to add the path to the install dir (C:\Python27) to PATH, if typing 'python" at the cmd commandline results in 'python not found'. 
