@@ -910,6 +910,8 @@ I do this
 I notice the default ubuntu gradle install I get is rev 1.something
 The gradle build I have actually was built with java 1.6 it's so old.
 
+Tom says it doesn't matter: that gradlew gets the version it wants.
+
 saw this announce of Gradle 2.4
 
 #### Gradlew 2.4
