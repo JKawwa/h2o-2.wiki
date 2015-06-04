@@ -877,6 +877,7 @@ make also requires these R packages. Best to use "h2o/py/test_release/Rsetup.sh 
 ### Bower (makefile)
 
 Shouldn't need these two if you installed per above
+Definitely don't mess up the nice ppa'ed latest version nodejs with this!!
 
     # sudo apt-get install nodejs
     # sudo apt-get install npm
