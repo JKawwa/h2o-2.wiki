@@ -108,7 +108,7 @@ then
 These are left over on older machines. Not sure if we end up using. Fails pip install --upgrade
 seems it needs this. Only do if you see the M2Crypto errors?
 
-    apt-get install swig
+    apt-get install swig -y
 
 first, then
 
@@ -127,8 +127,8 @@ pycups complains about
 
 maybe need this first before the /root/pip_upgrade_all.py. Only do these if you see the above errors
 
-    apt-get install libsmbclient-dev
-    apt-get install libcups2-dev
+    apt-get install libsmbclient-dev -y
+    apt-get install libcups2-dev -y
 
 pip_upgrade_all.py does:
 
