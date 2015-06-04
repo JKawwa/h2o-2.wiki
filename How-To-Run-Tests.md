@@ -55,7 +55,7 @@ On Debian-based distro (tested on Ubuntu 14.04), run:
 
     # better to get the source
     wget https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-2.0.0-source.zip
-    sudo tar xvjf phantomjs-2.0.0-source.zip
+    sudo tar xvf phantomjs-2.0.0-source.zip
     cd phantomjs-2.0.0
 
     ./build.sh
