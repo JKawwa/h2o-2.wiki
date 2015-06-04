@@ -1024,6 +1024,9 @@ I would go so far as saying these commands MUST return these versions, otherwise
     easy_install --version
     setuptools 17.0
  
+then
+
+    pip install wheel --upgrade --force-reinstall
 
 We don't test any other versions. So it's guessing, if we say other versions are supported
  
