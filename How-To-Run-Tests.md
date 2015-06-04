@@ -890,12 +890,12 @@ The normal apt-get install of scipy/numpy doesn't get you the most recent first.
 
 I do this
 
-    sudo apt-get install libblas3gf
-    sudo apt-get install libblas-doc
-    sudo apt-get install libblas-dev
-    sudo apt-get install liblapack3gf
-    sudo apt-get install liblapack-doc
-    sudo apt-get install liblapack-dev
+    sudo apt-get install libblas3gf -y
+    sudo apt-get install libblas-doc -y
+    sudo apt-get install libblas-dev -y
+    sudo apt-get install liblapack3gf -y
+    sudo apt-get install liblapack-doc -y
+    sudo apt-get install liblapack-dev -y
 
     sudo apt-get -y install python-numpy python-scipy python-matplotlib python-pandas python-nose
     pip install -U pip
