@@ -555,6 +555,7 @@ I used to install autofs. Maybe not on newer machines. (and not on LXC machines?
 I did have it on the host machines.
 
 copy /etc/ssh/sshd_config from an existing 0xdata machine
+(details about max starts/sessions
 
 aptitude is good
 
