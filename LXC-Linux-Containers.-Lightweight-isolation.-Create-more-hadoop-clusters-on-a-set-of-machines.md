@@ -594,6 +594,8 @@ then
     
     service ssh restart
 
+It's possible the initial lxc container setup, then changing the dns, leaves a bad dns or something in /etc/resolve.conf or somewhere? not sure.
+
  
 I used to install autofs. Maybe not on newer machines. (and not on LXC machines?)
 I did have it on the host machines.
