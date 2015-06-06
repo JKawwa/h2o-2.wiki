@@ -378,9 +378,16 @@ Stopping (this does clean stop. Kills if necessary. This is in the new lxc (you 
 
     lxc-stop -n cntr1
 
+lxc-restart exists in the old lxc, which combines stop and start. But the release I've installed above, doesn't have it. Don't install lxc with apt-get if prompted. You want to use lxc-stop and lxc-start insted
+
+
 I never use this console attach
 
     lxc-console -n cntr1
+
+I do use this to get to the command line in the container if networking is broken there and no ssh. You do this from the host, and it gets you to the container command line
+
+    lxc-attach -n cntr1
 
 ### Cloning containers
 
@@ -571,6 +578,22 @@ ssh:
 copy things in /root from mr-0xe1 (some shell scripts) and do some. Setup vnc server?
 maybe yeah. Setup user passwords
 
+#### dealing with slow ssh login
+
+http://askubuntu.com/questions/246323/why-does-sshs-password-prompt-take-so-long-to-appear
+I turn off reverse dns lookup on ssh login
+
+There are several things that can go wrong. Add -vvv to make ssh print a detailed trace of what it's doing, and see where it's pausing.
+
+I turn off reverse DNS lookup in /etc/ssh/sshd_config
+
+    UseDNS no
+
+then
+    
+    service ssh restart
+
+ 
 I used to install autofs. Maybe not on newer machines. (and not on LXC machines?)
 I did have it on the host machines.
 
