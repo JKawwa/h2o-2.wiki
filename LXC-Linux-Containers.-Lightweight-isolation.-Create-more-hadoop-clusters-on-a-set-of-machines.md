@@ -519,6 +519,17 @@ I add this to the .bashrc for root and maybe kevin and jenkins
     alias y=/bin/ls
     alias yes=/bin/ls
 
+I shorten the failsafe timeout to get fast boot
+http://tech.pedersen-live.com/2012/05/disable-waiting-for-network-configuration-messages-on-ubuntu-boot/
+
+    vi /etc/init/failsafe.conf
+
+    change the first sleep 20 :question: to sleep 5
+    change the sleep 40 to sleep 15
+    change the sleep 59 to sleep 15
+
+This is about waiting for the network to be 'configured'
+
 
 Install java with ppa
 per http://www.webupd8.org/2012/01/install-oracle-java-jdk-7-in-ubuntu-via.html
