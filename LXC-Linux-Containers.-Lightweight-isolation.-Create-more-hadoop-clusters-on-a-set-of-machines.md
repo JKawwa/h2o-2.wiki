@@ -585,9 +585,10 @@ I turn off reverse dns lookup on ssh login
 
 There are several things that can go wrong. Add -vvv to make ssh print a detailed trace of what it's doing, and see where it's pausing.
 
-I turn off reverse DNS lookup in /etc/ssh/sshd_config
+I turn off reverse DNS lookup in /etc/ssh/sshd_config. And GSSAPI while you're at it.
 
     UseDNS no
+    GSSAPIAuthentication no 
 
 then
     
