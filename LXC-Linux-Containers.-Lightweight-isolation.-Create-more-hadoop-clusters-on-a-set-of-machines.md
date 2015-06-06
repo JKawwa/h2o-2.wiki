@@ -530,6 +530,15 @@ http://tech.pedersen-live.com/2012/05/disable-waiting-for-network-configuration-
 
 This is about waiting for the network to be 'configured'
 
+need showmount
+
+    apt-get install nfs-common
+
+so I can do this 
+
+    showmount -e mr-0xs3
+    Export list for mr-0xs3:
+    /mnt/mr-0xs3-pool/hdp2.1_hdfs_datasets (everyone)
 
 Install java with ppa
 per http://www.webupd8.org/2012/01/install-oracle-java-jdk-7-in-ubuntu-via.html
