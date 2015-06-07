@@ -603,6 +603,10 @@ I did have it on the host machines.
 copy /etc/ssh/sshd_config from an existing 0xdata machine
 (details about max starts/sessions
 
+in case you need to get stuff from s3
+
+    apt-get install s3cmd
+
 aptitude is good
 
     apt-get install aptitude
