@@ -605,7 +605,16 @@ copy /etc/ssh/sshd_config from an existing 0xdata machine
 
 in case you need to get stuff from s3
 
+# this is only version 1.0. don't install (different path)
     apt-get install s3cmd
+
+# latest from source forge..as of 6/15 at http://sourceforge.net/projects/s3tools/files/s3cmd/1.5.2/
+
+    wget http://sourceforge.net/projects/s3tools/files/s3cmd/1.5.2/s3cmd-1.5.2.tar.gz
+    tar -xvzf s3cmd*tar.gz
+    cd s3cmd*
+    python ./setup.py install
+    s3cmd --version
 
 aptitude is good
 
