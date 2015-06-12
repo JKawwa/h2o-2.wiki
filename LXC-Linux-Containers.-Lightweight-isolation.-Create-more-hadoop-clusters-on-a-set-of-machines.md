@@ -612,6 +612,9 @@ aptitude is good
     apt-get install aptitude
     aptitude update -y
 
+path resolution 
+    apt-get install realpath
+
 monitoring tools:
 
     apt-get install htop
