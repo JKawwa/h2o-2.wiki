@@ -1043,7 +1043,7 @@ useful for switching between:
 
 or
 
-    sudo dpkg-reconfigure lightdma
+    sudo dpkg-reconfigure lightdm
 
 picking gdm as default display manager
 
@@ -1071,6 +1071,7 @@ disabled the user list at login with
     apps -> gdm -> simple-greeter
     check the 'disable user list' box
 
+(look at the ubuntu install notes on confluence under network infrastructure for more details about how to get this in lightdm conf correctly on ubuntu 14.04)
 
 To get the full text to see why things are delayed:
 You would need to edit the file /etc/default/grub. In this file you'll find an entry called GRUB_CMDLINE_LINUX_DEFAULT. This entry must be edited to control the display of the splash screen.
