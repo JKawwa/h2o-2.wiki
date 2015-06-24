@@ -341,7 +341,7 @@ When you don't have all dependencies installed you can not compile/install node.
 
     rm -rf ~/.nvm/
 
-### Installing bower. Apparently we need it
+### Installing bower. No longer needed 
 
 Bower manages javascript dependencies?
 
