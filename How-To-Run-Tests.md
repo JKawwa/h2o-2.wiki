@@ -833,7 +833,6 @@ which apparently needs this
 Probably want these for liblinear etc
 
     sudo apt-get -y install libblas3gf
-    sudo apt-get -y install libblas3gf
     sudo apt-get -y install liblapack3gf
     sudo apt-get -y install liblapack-dev
 
@@ -1047,11 +1046,19 @@ I do this
 
     sudo apt-get install liblapack3gf -y --reinstall
     sudo apt-get install liblapack3gf-base -y --reinstall
-    sudo apt-get install liblapack-doc -y
+    sudo apt-get install liblapack-doc -y --reinstall
     sudo apt-get install liblapack-dev -y --reinstall
  
     sudo ln -s /usr/lib/liblapack.so.3gf /usr/lib/liblapack.so.3
     sudo ln -s /usr/lib/libblas.so.3gf /usr/lib/libblas.so.3
+
+    On one machine I was missing these links (the libRlapack.so and libRblas.so)
+
+    mr-0xb4:/usr/lib# ls -ltr | grep libR
+    lrwxrwxrwx  1 root root           13 Jul  1 13:10 libR.so -> R/lib/libR.so
+    lrwxrwxrwx  1 root root           34 Jul  2 21:49 libRlapack.so -> /usr/local/lib/R/lib/libRlapack.so
+    lrwxrwxrwx  1 root root           38 Jul  2 21:49 libRblas.so -> /usr/local/lib/R/lib/R/lib/libRblas.so
+
  
     sudo apt-get -y install python-numpy python-scipy python-matplotlib python-pandas python-nose
     pip install -U pip
