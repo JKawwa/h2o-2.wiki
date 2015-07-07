@@ -798,6 +798,19 @@ what's new: http://cran.stat.ucla.edu/doc/manuals/r-release/NEWS.html
 Make sure xorg-dev is installed first, otherwise "X11 headers/libs are not available"
 
     apt-get install xorg-dev -y
+    apt-get install zlibc zlib1g zlib1g-dev
+not enough?
+checking if zlib version >= 1.2.5... no
+checking whether zlib support suffices... configure: error: zlib library and headers are required
+
+apparently that gets me zlib 1.2.3.4
+root@mr-0x10:~/R_dev.3.2.1/R-devel# dpkg -l | grep zlib
+ii  zlib1g                                   1:1.2.3.4.dfsg-3ubuntu4                             compression library - runtime
+ii  zlib1g:i386                              1:1.2.3.4.dfsg-3ubuntu4                             compression library - runtime
+ii  zlib1g-dev                               1:1.2.3.4.dfsg-3ubuntu4                             compression library - development
+ii  zlibc                                    0.9k-4.1                                            An on-fly auto-uncompressing C library
+
+
     wget http://cran.stat.ucla.edu/src/base/R-3/R-3.2.0.tar.gz
     gunzip R-3.2.0.tar.gz
     tar -xvf R-3.2.0 
