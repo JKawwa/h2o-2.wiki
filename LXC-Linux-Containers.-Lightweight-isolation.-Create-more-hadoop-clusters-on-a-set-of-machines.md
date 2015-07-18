@@ -688,7 +688,7 @@ https://pypi.python.org/pypi/setuptoo
 
 I suppose on ubuntu
 
-    at-get install python-setuptools
+    apt-get install python-setuptools
 
 should work. But not sure what version you get. Better to do
  
