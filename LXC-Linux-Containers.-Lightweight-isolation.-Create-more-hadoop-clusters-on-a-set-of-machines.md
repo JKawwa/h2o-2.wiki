@@ -622,6 +622,7 @@ aptitude is good
     aptitude update -y
 
 path resolution 
+
     apt-get install realpath
 
 monitoring tools:
