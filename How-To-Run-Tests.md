@@ -264,7 +264,7 @@ Here's a good page that shows how to do it manually (from the oracle rpms) on ub
 
     http://askubuntu.com/questions/56104/how-can-i-install-sun-oracles-proprietary-java-6-7-jre-or-jdk
 
-### Install javascript using nvm
+### Install javascript using nvm (don't do this. Use the nodejs install down below)
 
 This is done per-user (say for jenkins and yourself). Not root/sudo
 
@@ -766,6 +766,7 @@ background reading:http://www.omegahat.org/RCurl/FAQ.html
 
 
 Apparently h2o-dev Rcmd testing needs newer libcurl. This will install 7.36 rather than 7.22
+Don't do this for ubuntu 14.04..already at 7.35.0 for ubuntu 14.04
 
     sudo add-apt-repository ppa:costamagnagianfranco/ettercap-stable-backports
     sudo apt-get update
@@ -1033,7 +1034,7 @@ make also requires these R packages. Best to use "h2o/py/test_release/Rsetup.sh 
     tar (child): Error is not recoverable: exiting now
  
 
-### Bower (makefile)
+### Bower (makefile) Don't do this any more!
 
 Shouldn't need these two if you installed per above
 Definitely don't mess up the nice ppa'ed latest version nodejs with this!!
@@ -1090,7 +1091,7 @@ Tom says it doesn't matter: that gradlew gets the version it wants.
 
 saw this announce of Gradle 2.4
 
-#### Gradlew 2.4
+#### Gradlew 2.4 Don't do this!
 
 The Gradle team is pleased to announce the release of Gradle 2.4. Check it out at http://gradle.org/downloads.
 
