@@ -130,7 +130,7 @@ maybe need this first before the /root/pip_upgrade_all.py. Only do these if you 
     apt-get install libsmbclient-dev -y
     apt-get install libcups2-dev -y
 
-some machines have problems with limbxml 
+some machines have problems with libxml 
 
     sudo apt-get install libxml2-dev libxslt-dev python-dev lib32z1-dev -y
 
