@@ -658,6 +658,16 @@ Probably want these for liblinear etc
 
 seem to required these links..can't find something that installs them right and some r packages look for them
 
+If I copy the /usr/local/lib/R/site-library and try to do library("LiblineaR")  or others in R...sometimes it can't find libRblas.so
+
+seems like if I copy these two files to /usr/local/libR/lib and create links to them in /usr/lib things are okay. But not sure why my install didn't set them up right. Do I have old copies of packages and this would go right if I install.packages("..") them in R rather than copying the site-library? or ??\
+
+  cd /usr/local/lib/R
+  scp -p -r <another machine's copy> /usr/local/lib/R/lib .
+  cd /usr/lib
+  ln -s /usr/local/lib/R/lib/libRlapack.so
+  ln -s /usr/local/lib/R/lib/libRblas.so
+ 
 
 add to /etc/apt/sources.list
 
