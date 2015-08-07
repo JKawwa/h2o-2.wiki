@@ -1073,13 +1073,18 @@ I do this
     lrwxrwxrwx  1 root root           34 Jul  2 21:49 libRlapack.so -> /usr/local/lib/R/lib/libRlapack.so
     lrwxrwxrwx  1 root root           38 Jul  2 21:49 libRblas.so -> /usr/local/lib/R/lib/R/lib/libRblas.so
 
- 
-    sudo apt-get -y install python-numpy python-scipy python-matplotlib python-pandas python-nose
+    # don't use this any more??
+    # sudo apt-get -y install python-numpy python-scipy python-matplotlib python-pandas python-nose
+
+    # just use this?
     pip install -U pip
     pip install -U numpy
     pip install -U scipy
+    pip install -U scikit-learn
     pip install -U pandas
     pip install -U statsmodels
+    # hank wanted to use this: http://stanford.edu/~mwaskom/software/seaborn/installing.html#installing
+    pip install -U seaborn
 
 
 ### Gradle ...what version?
