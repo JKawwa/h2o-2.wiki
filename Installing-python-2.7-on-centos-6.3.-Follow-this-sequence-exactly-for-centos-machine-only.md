@@ -1,3 +1,6 @@
+    yum install centos-release-SCL
+    yum install python27
+
 Okay for centos 6.4 also
 On apu.0xdata.loc, after this install was done
 
@@ -251,4 +254,3 @@ result in /usr/bin
  
      ls -ltr /usr/bin/easy_install
     -rwxr-xr-x 1 root root 323 Nov 11  2010 /usr/bin/easy_install
-
