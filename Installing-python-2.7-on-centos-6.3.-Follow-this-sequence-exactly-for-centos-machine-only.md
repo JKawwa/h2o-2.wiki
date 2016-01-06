@@ -1,5 +1,5 @@
-    yum install centos-release-SCL
-    yum install python27
+    yum install -y centos-release-SCL
+    yum install -y python27
 
 Okay for centos 6.4 also
 On apu.0xdata.loc, after this install was done
