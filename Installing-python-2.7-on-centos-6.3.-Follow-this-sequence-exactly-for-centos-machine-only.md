@@ -1,6 +1,6 @@
     yum install -y centos-release-SCL
     yum install -y python27
-    scl enable python27 bash # this line fixed it for me 
+
 Okay for centos 6.4 also
 On apu.0xdata.loc, after this install was done
 
