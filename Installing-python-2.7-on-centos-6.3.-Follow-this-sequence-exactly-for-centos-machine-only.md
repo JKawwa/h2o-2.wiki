@@ -163,7 +163,7 @@ final check:
 After installing Python 2.7.6 you also need to install distribute (setuptools) so you can easily install new packages in the right location.
 
  
-    wget https://bitbucket.org/pypa/setuptools/raw/bootstrap/ez_setup.py
+    wget --no-check-certificate https://bootstrap.pypa.io/ez_setup.py
     sudo /usr/local/bin/python2.7 ez_setup.py
     sudo /usr/local/bin/easy_install-2.7 pip
  
