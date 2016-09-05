@@ -86,11 +86,7 @@ In order to compile Python you must first install the development tools:
 
 You also need a few extra libs installed before compiling Python or else you will run into problems later when trying to install various packages:
 
-    yum install zlib-devel
-    yum install bzip2-devel
-    yum install openssl-devel
-    yum install ncurses-devel
-    yum install sqlite-devel
+    yum install zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel
 
 ###Download, compile and install Python
 
